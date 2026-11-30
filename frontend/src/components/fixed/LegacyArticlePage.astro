@@ -7,11 +7,6 @@ import "../../styles/pages.css";
 import { extractLegacyContentByPath } from "../../lib/fixedPageSource";
 import { migratedPosts } from "../../lib/postSource";
 
-const recentPosts = [...migratedPosts]
-  .filter((p) => p.date)
-  .sort((a, b) => (a.date < b.date ? 1 : -1))
-  .slice(0, 10);
-
 interface Props {
   path: string;
   eyebrow?: string;
@@ -27,13 +22,19 @@ interface Props {
   /** Medical-school directory pages: apply the .fixed-page--directory styling
    *  + 五十音 tab builder so the university link lists render as tabbed grids. */
   directory?: boolean;
+  newsCategory?: "国公立医学部" | "私立医学部";
   /** Keep the original Elementor layout (tables/card grids). Requires the page
    *  to import styles/legacy-elementor.css (kit + post CSS from the WP site);
    *  skips the block-flow normalizer and the lap-sec colour-coding. */
   raw?: boolean;
 }
 
-const { path, eyebrow = "INFORMATION", fromHeading, title, description, heading, directory = false, raw = false, transformContent } = Astro.props;
+const { path, eyebrow = "INFORMATION", fromHeading, title, description, heading, directory = false, newsCategory, raw = false, transformContent } = Astro.props;
+const recentPosts = migratedPosts
+  .filter((post) => post.date && (!newsCategory || post.categories.includes(newsCategory)))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 10);
+const appendNews = newsCategory === "私立医学部" && recentPosts.length > 0;
 const page = extractLegacyContentByPath(path);
 if (!page) throw new Error(`LegacyArticlePage: no legacy content for ${path}`);
 
@@ -75,16 +76,23 @@ const bodyClass = raw
     <section class={bodyWrapClass}>
       <slot name="before-content" />
       <div class={bodyClass} set:html={body} />
+      <div class:list={[appendNews && "legacy-article-body"]} hidden={!appendNews}>
+        <section
+          class:list={[appendNews && "lap-sec lap-sec--b"]}
+          aria-labelledby={appendNews ? "directory-news-title" : undefined}
+        >
+          {appendNews && <h2 id="directory-news-title">更新情報</h2>}
+          <ul class="lap-news" data-legacy-recent-posts>
+            {recentPosts.map((post) => (
+              <li>
+                <a href={post.path}>{post.title}</a>
+                <time datetime={post.date.slice(0, 10)}>{post.date.slice(0, 10)}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </section>
-
-    <ul class="lap-news" hidden>
-      {recentPosts.map((p) => (
-        <li>
-          <a href={p.path}>{p.title}</a>
-          <time>{(p.date || "").slice(0, 10)}</time>
-        </li>
-      ))}
-    </ul>
 
     <section class="access-guide legacy-guide">
       <div class="content access-guide__grid">
@@ -261,8 +269,8 @@ const bodyClass = raw
                     (el.closest(".elementor-widget-text-editor") || el).remove();
                   }
                 });
-                const news = document.querySelector(".lap-news");
-                if (news) { news.hidden = false; sec.appendChild(news); }
+                const news = root.parentElement?.querySelector("[data-legacy-recent-posts]");
+                if (news?.closest("[hidden]") && news.childElementCount) sec.appendChild(news);
               }
             }
             i++;

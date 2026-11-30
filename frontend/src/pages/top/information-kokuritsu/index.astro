@@ -1,10 +1,231 @@
 ---
 import LegacyArticlePage from "../../../components/fixed/LegacyArticlePage.astro";
+import { migratedPosts } from "../../../lib/postSource";
+
+const links = [
+  { label: "大学別の入試情報", id: "national-university-guide", image: "/assets/optimized/shiritsu-guide-university.webp" },
+  { label: "面接・志望理由のヒント", id: "national-interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp" },
+  { label: "二次試験の傾向と対策", id: "national-exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp" },
+];
+const sectionIds = new Map([
+  ["大学基本情報", "national-university-guide"],
+  ["国公立医学部情報二次試験の傾向・難易度と合格ライン", "national-exam-strategy"],
+]);
+const addSectionAnchors = (body: string) =>
+  body.replace(/(<h2\b[^>]*?)>([\s\S]*?)<\/h2>/gi, (heading, opening: string, text: string) => {
+    const id = sectionIds.get(text.replace(/<[^>]+>|\s+/g, ""));
+    return id ? opening + ' id="' + id + '" tabindex="-1">' + text + "</h2>" : heading;
+  });
+
+const interviewArticles = migratedPosts.flatMap((post) => {
+  if (
+    post.template !== "interview-prep-guide" ||
+    !post.categories.includes("国公立医学部") ||
+    !post.infoItems?.some(({ label, value }) => label === "テーマ" && value === "大学の特徴・志望理由")
+  ) return [];
+  const name = post.infoItems.find((item) => item.label === "大学")?.value;
+  return name ? [{ name, path: post.path }] : [];
+}).sort((a, b) => a.name.localeCompare(b.name, "ja"));
 ---
 
 <LegacyArticlePage
   path="/top/information-kokuritsu/"
   eyebrow="NATIONAL MED SCHOOLS"
   heading="国公立医学部情報"
+  transformContent={addSectionAnchors}
+  newsCategory="国公立医学部"
   directory
-/>
+>
+  <div slot="before-content" class="national-medical-intro">
+    <nav class="national-medical-guide" aria-labelledby="national-guide-title">
+      <h2 id="national-guide-title">大学別の情報・対策</h2>
+      <ul>
+        {links.map(({ label, id, image }) => (
+          <li>
+            <a href={"#" + id}>
+              <span class="national-medical-guide__thumbnail" aria-hidden="true">
+                <img src={image} alt="" width="96" height="50" decoding="async" />
+              </span>
+              <span>{label}</span>
+              <span class="national-medical-guide__arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="national-interview" aria-labelledby="national-interview-guide">
+      <h2 id="national-interview-guide" tabindex="-1">面接・志望理由のヒント</h2>
+      <p>大学の教育や特徴を知り、志望理由を考えるヒントにできます。</p>
+      <div class="national-interview__choice">
+        <label for="national-interview-school">大学を選ぶ</label>
+        <select id="national-interview-school" autocomplete="off">
+          <option value="" selected>大学名</option>
+          {interviewArticles.map(({ name, path }) => <option value={path}>{name}</option>)}
+        </select>
+        <a class="national-interview__article" hidden>記事を読む</a>
+      </div>
+    </section>
+  </div>
+</LegacyArticlePage>
+
+<script>
+  const school = document.querySelector<HTMLSelectElement>("#national-interview-school");
+  const article = document.querySelector<HTMLAnchorElement>(".national-interview__article");
+  if (school && article) {
+    const updateArticle = () => {
+      article.hidden = !school.value;
+      if (school.value) article.setAttribute("href", school.value);
+      else article.removeAttribute("href");
+    };
+    school.addEventListener("change", updateArticle);
+    window.addEventListener("pageshow", updateArticle);
+    updateArticle();
+  }
+</script>
+
+<style>
+  .national-medical-intro {
+    width: min(720px, calc(100% - 32px));
+    margin: 0 auto 22px;
+  }
+
+  .national-medical-guide,
+  .national-interview {
+    border: 1px solid #dcd2c2;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .national-medical-guide {
+    overflow: hidden;
+  }
+
+  .national-medical-guide h2 {
+    margin: 0;
+    padding: 9px 14px;
+    background: #edf3ed;
+    color: #204b3a;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .national-medical-guide ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .national-medical-guide li + li {
+    border-top: 1px solid #eee8df;
+  }
+
+  .national-medical-guide a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 6px 14px;
+    color: #302922;
+    font-size: clamp(0.84rem, 2.9vw, 1rem);
+    font-weight: 750;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .national-medical-guide a:hover,
+  .national-medical-guide a:focus-visible {
+    background: #f3f7f3;
+    color: #204b3a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .national-medical-guide__thumbnail {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    aspect-ratio: 96 / 50;
+    border-radius: 6px;
+    background: #edf3ed;
+  }
+
+  .national-medical-guide__thumbnail img {
+    width: 78%;
+    height: 86%;
+    object-fit: contain;
+  }
+
+  .national-medical-guide__arrow {
+    color: #5e4939;
+    font-size: 1.05rem;
+  }
+
+  .national-interview {
+    margin-top: 18px;
+    padding: 14px;
+  }
+
+  .national-interview h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .national-interview p {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .national-interview__choice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    align-items: center;
+  }
+
+  .national-interview__choice label {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .national-interview__choice select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 1px solid #adbbb0;
+    border-radius: 6px;
+    background: #fff;
+    color: #302922;
+    font-size: 1rem;
+  }
+
+  .national-interview__article:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    color: #204b3a;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  :global(.legacy-article-section:has(.national-medical-guide) :is(#national-university-guide, #national-interview-guide, #national-exam-strategy)) {
+    scroll-margin-top: 110px;
+  }
+
+  @media (max-width: 680px) {
+    .national-medical-guide a {
+      gap: 9px;
+      min-height: 54px;
+      padding-inline: 10px;
+    }
+
+    .national-medical-guide__thumbnail {
+      width: 76px;
+    }
+  }
+</style>
