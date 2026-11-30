@@ -8,14 +8,20 @@ export interface ArticleTocItem {
 interface Props {
   items?: ArticleTocItem[];
   alignEntries?: boolean;
+  returnLink?: boolean;
 }
 
-const { items = [], alignEntries = false } = Astro.props;
+const { items = [], alignEntries = false, returnLink = false } = Astro.props;
 const visibleItems = items.filter((item) => item.id && item.text);
 ---
 
 {visibleItems.length > 0 && (
-  <nav class:list={["article-toc", alignEntries && "article-toc--aligned"]} aria-label="記事の目次">
+  <nav
+    class:list={["article-toc", alignEntries && "article-toc--aligned"]}
+    id={returnLink ? "article-toc" : undefined}
+    tabindex={returnLink ? -1 : undefined}
+    aria-label="記事の目次"
+  >
     <p class="article-toc__title">目次</p>
     <ol>
       {visibleItems.map((item) => (
@@ -27,6 +33,24 @@ const visibleItems = items.filter((item) => item.id && item.text);
   </nav>
 )}
 
+{returnLink && visibleItems.length > 0 && (
+  <a class="article-toc__return" href="#article-toc" hidden>
+    <img
+      class="article-toc__return-mascot"
+      src="/assets/optimized/lexus-kun-toc.webp"
+      alt=""
+      width="160"
+      height="160"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="article-toc__return-text">
+      <span class="article-toc__return-label"><span aria-hidden="true">↑</span> 目次へ戻る</span>
+      <span class="article-toc__return-brand" aria-hidden="true">レクサス教育センター</span>
+    </span>
+  </a>
+)}
+
 <script>
   for (const toc of document.querySelectorAll<HTMLElement>(".article-toc--aligned")) {
     const entries = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).flatMap((link) => {
@@ -35,6 +59,9 @@ const visibleItems = items.filter((item) => item.id && item.text);
       return heading ? [{ heading, link }] : [];
     });
     if (!entries.length) continue;
+
+    const backLink = toc.parentElement?.querySelector<HTMLAnchorElement>(".article-toc__return");
+    const article = backLink ? toc.closest(".article-page")?.querySelector(".article-main") : null;
 
     let active: HTMLAnchorElement | null = null;
     let frame = 0;
@@ -55,6 +82,11 @@ const visibleItems = items.filter((item) => item.id && item.text);
     const selectFromScroll = () => {
       frame = 0;
       const topPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (backLink && article) {
+        backLink.hidden =
+          toc.getBoundingClientRect().bottom > topPadding ||
+          article.getBoundingClientRect().bottom <= topPadding;
+      }
       let current = entries[0];
       for (const entry of entries) {
         const margin = parseFloat(getComputedStyle(entry.heading).scrollMarginTop) || 0;
@@ -66,10 +98,15 @@ const visibleItems = items.filter((item) => item.id && item.text);
 
     for (const { link } of entries) link.addEventListener("click", () => select(link));
     window.addEventListener("hashchange", () => { if (!selectFromHash()) selectFromScroll(); });
-    window.addEventListener("scroll", () => {
+    const scheduleScrollUpdate = () => {
       if (!frame) frame = requestAnimationFrame(selectFromScroll);
-    }, { passive: true });
-    if (!selectFromHash()) selectFromScroll();
+    };
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    if (backLink) window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+    if (backLink || !selectFromHash()) {
+      selectFromScroll();
+      selectFromHash();
+    }
   }
 </script>
 
@@ -89,6 +126,61 @@ const visibleItems = items.filter((item) => item.id && item.text);
     outline-offset: 2px;
     border-radius: 4px;
     background-color: #f7eedf;
+  }
+
+  .article-toc__return:not([hidden]) {
+    position: fixed;
+    z-index: 19;
+    inset-inline-end: max(14px, env(safe-area-inset-right, 0px));
+    inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 48px;
+    padding: 4px 10px 4px 6px;
+    border: 1px solid #0c2a4d;
+    border-radius: 12px;
+    background: #123c68;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .article-toc__return-mascot {
+    flex: none;
+    width: 40px;
+    height: 41px;
+    border-radius: 7px;
+    background: #fff3d3;
+    object-fit: contain;
+  }
+
+  .article-toc__return-text {
+    display: grid;
+    gap: 3px;
+    line-height: 1.2;
+  }
+
+  .article-toc__return-label {
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  .article-toc__return-brand {
+    color: #c6d2df;
+    font-size: 0.625rem;
+    font-weight: 500;
+  }
+
+  @media (hover: hover) {
+    .article-toc__return:hover {
+      background: #255789;
+    }
+  }
+
+  .article-toc__return:focus-visible {
+    outline: 2px solid #16436f;
+    outline-offset: 3px;
   }
 
   .article-toc--aligned li {
