@@ -35,7 +35,19 @@ const visibleItems = items.filter((item) => item.id && item.text);
 
 {returnLink && visibleItems.length > 0 && (
   <a class="article-toc__return" href="#article-toc" hidden>
-    <span aria-hidden="true">↑</span>目次へ戻る
+    <img
+      class="article-toc__return-mascot"
+      src="/assets/legacy/wp-content/uploads/2025/02/新レクサスくん-指さし-2_20240826143701-899x1024.png"
+      alt=""
+      width="899"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="article-toc__return-text">
+      <span class="article-toc__return-label"><span aria-hidden="true">↑</span> 目次へ戻る</span>
+      <span class="article-toc__return-brand" aria-hidden="true">レクサス教育センター</span>
+    </span>
   </a>
 )}
 
@@ -123,17 +135,45 @@ const visibleItems = items.filter((item) => item.id && item.text);
     inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 6px 14px;
+    gap: 7px;
+    min-height: 48px;
+    padding: 4px 10px 4px 6px;
     border: 1px solid #16436f;
-    border-radius: 8px;
-    background: #16436f;
+    border-radius: 12px;
+    background: #fffaf0;
     box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
-    color: #fff;
+    color: #16436f;
+    text-decoration: none;
+  }
+
+  .article-toc__return-mascot {
+    flex: none;
+    width: 36px;
+    height: 41px;
+    object-fit: contain;
+  }
+
+  .article-toc__return-text {
+    display: grid;
+    gap: 3px;
+    line-height: 1.2;
+  }
+
+  .article-toc__return-label {
     font-size: 0.875rem;
     font-weight: 800;
-    text-decoration: none;
+  }
+
+  .article-toc__return-brand {
+    color: #725027;
+    font-size: 0.625rem;
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .article-toc__return:hover {
+      background: #fff0d4;
+    }
   }
 
   .article-toc__return:focus-visible {
