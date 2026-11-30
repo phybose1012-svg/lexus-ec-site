@@ -596,7 +596,7 @@ export const privateMedicalSpecialAdmissionsUniversities2027: PrivateMedicalSpec
       ],
       sourceUrls: [
         "https://www.tohoku-mpu.ac.jp/admission/medicine-application/",
-        "https://www.tohoku-mpu.ac.jp/wp/wp-content/uploads/2026/05/963a4d3c20d5c1e17605bf8aa1e7293c-1.pdf",
+        "https://www.tohoku-mpu.ac.jp/doc/application_omnibus_2026.pdf",
         "https://www.tohoku-mpu.ac.jp/about/information/admissions_policy/",
         "https://www.tohoku-mpu.ac.jp/medicine/scholarship/",
       ],
@@ -1260,7 +1260,7 @@ export const privateMedicalSpecialAdmissionsUniversities2027: PrivateMedicalSpec
         ],
         sourceUrls: [
           "https://www.juntendo.ac.jp/admission/exam/nyushi/med/exam_info/boshu_youkou.html",
-          "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+          "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
           "https://www.juntendo.ac.jp/kenkyui/",
         ],
         note: "小論文は一次合否には使いませんが、未受験者は一次選抜対象外となり、二次合否の判定に使われます。面接・プレゼンテーションの実施時刻は一次試験合格発表時に通知されます。地域枠以外の本学医学部方式とは併願できますが、研究医特別選抜に合格した場合は本方式で入学手続を行います。入学検定料は出願登録後2日以内、かつ出願期間内の納入が必要です。入学手続期間は2月20日12:00～2月26日17:00です。",
@@ -1434,7 +1434,7 @@ export const privateMedicalSpecialAdmissionsUniversities2027: PrivateMedicalSpec
           event("procedure-deadline", "2026-12-08", "入学手続締切", { time: "12:00", deadlineRule: "必着" }),
         ],
         sourceUrls: [
-          "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00072419.pdf",
+          "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
           "https://adm.showa-u.ac.jp/admission/info/web-apply.html",
           "https://adm.showa-u.ac.jp/admission/info/schedule.html",
         ],
@@ -1470,7 +1470,7 @@ export const privateMedicalSpecialAdmissionsUniversities2027: PrivateMedicalSpec
           event("procedure-deadline", "2026-12-08", "入学手続締切", { time: "12:00", deadlineRule: "必着" }),
         ],
         sourceUrls: [
-          "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00072419.pdf",
+          "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
           "https://adm.showa-u.ac.jp/admission/info/web-apply.html",
           "https://adm.showa-u.ac.jp/admission/info/schedule.html",
         ],

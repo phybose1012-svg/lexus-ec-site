@@ -821,7 +821,7 @@ const structuredData = {
 
     <section class="venue-guide-updates" id="updates" aria-labelledby="updates-title">
       <div class="content">
-        <header class="admissions-section-heading"><p>UPDATE HISTORY</p><h2 id="updates-title">更新履歴</h2><p>受験生にとって変わった内容を記録します。</p></header>
+        <header class="admissions-section-heading"><p>UPDATE HISTORY</p><h2 id="updates-title">更新履歴</h2><p>試験会場や受験当日の案内の変更を確認できます。</p></header>
         <div class="venue-guide-list-toolbar">
           <p><strong>{updateHistory.length}件</strong> 新しい更新から順に掲載</p>
           <span>一覧を縦にスクロール <b aria-hidden="true">↕</b></span>
@@ -980,8 +980,8 @@ const structuredData = {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={venue.officialUrlLabel}
-                    aria-label={`${venue.officialUrlLabel ?? "施設公式"}を開く`}
-                  >{venue.officialUrlLabel ? "大学公式の会場一覧" : "施設公式"} ↗</a>
+                    aria-label={`会場・アクセス情報を見る（${venue.officialUrlLabel ?? venue.name}）`}
+                  >会場・アクセス情報を見る ↗</a>
                   </div>
                 <div class="venue-guide-venue__facts">
                   <dl>

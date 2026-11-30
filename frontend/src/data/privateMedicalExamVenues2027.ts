@@ -1387,10 +1387,10 @@ for (const seed of jichiVenueRelationSeeds2027) {
                 postalCode: "880-0001",
                 address: "宮崎県宮崎市橘通西4丁目6番3号",
                 nearestStations: ["JR日豊本線・日南線 宮崎駅"],
-                officialUrl: "https://www.mrt.jp/event/contents/2026radio_fes/",
-                officialUrlLabel: "MRT宮崎放送 公式イベント案内（会場営業確認）",
+                officialUrl: "https://www.tm-japan.jp/access/",
+                officialUrlLabel: "MRT micc 公式アクセス",
                 accessNote:
-                  "宮崎県から出願する受験者の2027年1月25日（月）の学力試験会場です。受付は8:20〜8:40、試験は9:00〜14:10で、自治医科大学の2027年度募集要項は会場を『MRT micc・ダイヤモンドホール（2階）』、住所を宮崎市橘通西4丁目6番3号と公表しています。MRT宮崎放送の2026年公式イベント案内でダイヤモンドホールの営業継続を確認し、宮崎県の近年の公式行事案内も同じ住所の2階ダイヤモンドホールとしています。ただし、2027年入試の受付位置、受験生入口、待機場所、使用するエレベーター・階段、指定動線は未公表です。一般催事の入口や館内動線を入試動線と推定せず、受験票、宮崎県から交付される試験専用案内、当日掲示を確認してください。旧会場サイトのURLは現在会場案内ではない別サイトへ転送されるため、過去の階数・フロア情報を2027年入試に流用していません。翌1月26日（火）の面接は宮崎県庁防災庁舎7階の防71号室という別会場です。",
+                  "宮崎県から出願した方の学力試験は、2027年1月25日（月）にMRT miccのダイヤモンドホール（2階）で行われます。受付は8:20〜8:40、試験は9:00〜14:10です。当日の入口・受付場所は受験票と宮崎県の試験案内で確認してください。学力試験を通過した方の翌26日（火）の面接は、宮崎県庁防災庁舎7階の防71号室です。",
                 verifiedAt: "2026-08-19T00:00:00+09:00",
               }
           : seed.venueId === "venue-jichi-first-miyazaki-disaster-71"
@@ -2741,7 +2741,7 @@ setPlans(
     evidenceLocator: "PDF 7・13〜26・39ページ",
     knowledgeBaseIds: ["fact:hyogo-medical--2027--fact--first-exam--general-a-b"],
     reviewState: "needs_review",
-    note: "都市と出願条件は公表済みですが、この台帳では会場施設・住所の最終照合中です。",
+    note: "試験都市と出願条件は大学の案内で確認できます。会場名と住所は、大学の最新案内や受験票で確認してください。",
   },
 );
 setPlans(
@@ -2989,7 +2989,7 @@ officialVenuePlan(["iwate-medical--general--general"], "second", {
   note: "矢巾キャンパスは正式会場として公表済みです。二次試験日は2月12日・13日から受験者が1日を選び、面接時刻は大学が指定します。東京・大阪の正式施設と試験地の最終指定は、9月末までに公開予定の学生募集要項および受験票で確認してください。",
 });
 
-const tohokuVenueUrl = "https://www.tohoku-mpu.ac.jp/doc/application_medicine.pdf";
+const tohokuVenueUrl = "https://www.tohoku-mpu.ac.jp/doc/application_omnibus_2026.pdf";
 officialVenuePlan(["tohoku-med-pharm--general--general"], "first", {
   venueLinks: [
     link("venue-tohoku-med-pharm-komatsushima-campus", "choice"),
@@ -3003,7 +3003,7 @@ officialVenuePlan(["tohoku-med-pharm--general--general"], "first", {
   conditions: ["applicant_preference", "admission_ticket"],
   officialAdmissionUrl: tohokuVenueUrl,
   evidenceLabel: "令和9年度学生募集要項 医学部一般選抜",
-  evidenceLocator: "PDF 3・13ページ（冊子1・医-6ページ）",
+  evidenceLocator: "医学部 一般選抜「選抜方法・一次試験」",
   reviewState: "verified",
   verifiedAt: HTML_GUIDELINE_VERIFIED_AT,
   note: "出願時に選択した試験場で受験します。検定料納入後の受験地変更はできません。2月4日は8:20開場、8:50までに集合、英語9:30開始です。東京会場はベルサール新宿グランドで、渋谷ガーデンや五反田TOCではありません。要項は東京会場の使用階・室・受付入口までは指定していないため、受験票と当日案内を確認してください。",
@@ -3150,7 +3150,7 @@ officialVenuePlan(["keio--general--general"], "second", {
   note: "二次は3月1日（月）、8:45集合、9:00から小論文です。面接の最終組は17:00終了予定ですが、延びる場合があります。昼休みに外出できないため昼食と飲み物を持参し、受験票で指定教室を確認してください。",
 });
 
-const showaVenueUrl = "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00072419.pdf";
+const showaVenueUrl = "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf";
 const showaRoutes = ["showa-medical--general--general-phase-1", "showa-medical--general--general-phase-1-phase-2"];
 officialVenuePlan(showaRoutes, "first", {
   venueLinks: [
@@ -3214,7 +3214,7 @@ officialVenuePlan(["tokyo-medical--common--common-test"], "first", {
   evidenceLabel: "2027年度一般選抜・共通テスト利用選抜 学生募集要項",
   evidenceLocator: "PDF 13・15ページ（冊子12・14ページ）「試験会場」「試験日程」",
   reviewState: "verified",
-  note: "共通テスト本試験会場はこの台帳の対象外です。大学が実施する2/6の小論文会場のみ収録しています。",
+  note: "このページで案内するのは、東京医科大学が2月6日に行う小論文の会場です。共通テスト本試験の会場は、共通テストの受験票で確認してください。",
 });
 officialVenuePlan(["tokyo-medical--general--general", "tokyo-medical--common--common-test"], "second", {
   venueLinks: [link("venue-tokyo-medical-shinjuku-campus")],

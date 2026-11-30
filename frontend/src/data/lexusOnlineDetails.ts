@@ -5,7 +5,7 @@ export const lexusOnlineDetailPages = [
   {
     label: "開発ポリシー詳細",
     href: "/lexus-online/policy/",
-    summary: "共有スライドの思想を、実際の開発判断に落とし込んだページ。",
+    summary: "現場で使いやすい仕組みづくりと、データやAIの取り扱いに関する開発方針をご紹介します。",
   },
   {
     label: "アプリケーション開発の流れ",

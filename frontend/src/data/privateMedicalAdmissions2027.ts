@@ -298,7 +298,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "2/14〜16（①〜③の希望をもとに大学が指定・希望どおりにならない場合あり）（一般A・共テ前期の双方で一次合格した場合は二次を1回のみ受験）",
         result: "一次 2/10 12:00・最終 2/20 12:00",
         procedure: "2/20 12:00〜2/26 17:00",
-        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
       }),
       officialRoute({
         name: "一般選抜 B方式",
@@ -308,7 +308,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "3/2（小論文・英作文）・3/3（面接）（両日受験。一般B・共テ併用・共テ後期で複数一次合格した場合は、この2日間の二次試験を1組として受験）",
         result: "一次 2/20 12:00・最終 3/6 12:00",
         procedure: "3/6 12:00〜3/12 17:00",
-        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
       }),
       officialRoute({
         name: "共通テスト利用 前期",
@@ -318,7 +318,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "2/14〜16（①〜③の希望をもとに大学が指定・希望どおりにならない場合あり）（一般A・共テ前期の双方で一次合格した場合は二次を1回のみ受験）",
         result: "一次 2/10 12:00・最終 2/20 12:00",
         procedure: "2/20 12:00〜2/26 17:00",
-        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
       }),
       officialRoute({
         name: "共通テスト・一般併用選抜",
@@ -328,7 +328,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "3/2（小論文・英作文）・3/3（面接）（両日受験。一般B・共テ併用・共テ後期で複数一次合格した場合は、この2日間の二次試験を1組として受験）",
         result: "一次 2/20 12:00・最終 3/6 12:00",
         procedure: "3/6 12:00〜3/12 17:00",
-        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
       }),
       officialRoute({
         name: "共通テスト利用 後期",
@@ -338,7 +338,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "3/2（小論文・英作文）・3/3（面接）（両日受験。一般B・共テ併用・共テ後期で複数一次合格した場合は、この2日間の二次試験を1組として受験）",
         result: "一次 2/20 12:00・最終 3/6 12:00",
         procedure: "3/6 12:00〜3/12 17:00",
-        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+        sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
       }),
     ],
   },
@@ -358,7 +358,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         result: "一次 2/10 12:00・最終 2/15 12:00",
         procedure:
           "入学手続・分納第1段階 2/22 12:00まで（納付・書類必着）。分納対象者の残額は3月3日12:00まで。入学金負担軽減の申請対象者は3月5日書類必着",
-        sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00073368.pdf",
+        sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
         procedureDateDetails: ["入学手続・分納第1段階 12:00（書類必着）"],
         supplementalScheduleEvents: [
           { date: "2027-03-05", column: "procedureDeadline", detail: "対象者のみ：入学金の負担軽減申請書類必着", conditional: true },
@@ -373,7 +373,7 @@ const privateMedicalUniversitiesSource2027: PrivateMedicalUniversity[] = [
         secondExam: "3/13",
         result: "一次 3/10 12:00・最終 3/15 12:00",
         procedure: "3/23 12:00まで（書類必着・学生納付金等の納入完了）",
-        sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00073368.pdf",
+        sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
       }),
     ],
   },
@@ -2012,7 +2012,7 @@ export const applicationDeadlineEntries2027: ApplicationDeadlineEntry2027[] = [
     routes: "一般A・B／共テ前期・後期／共テ・一般併用",
     webDeadline: "1/15（終了時刻は要項に記載なし）",
     documentDeadline: "1/15 必着",
-    sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+    sourceUrl: "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
   },
   {
     date: "1/15",
@@ -2197,7 +2197,7 @@ export const applicationDeadlineEntries2027: ApplicationDeadlineEntry2027[] = [
     routes: "一般Ⅰ期",
     webDeadline: "1/21（終了時刻は要項に記載なし）",
     documentDeadline: "1/21 必着",
-    sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00073368.pdf",
+    sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
   },
   {
     date: "1/21",
@@ -2360,7 +2360,7 @@ export const applicationDeadlineEntries2027: ApplicationDeadlineEntry2027[] = [
     routes: "一般Ⅱ期",
     webDeadline: "2/23（終了時刻は要項に記載なし）",
     documentDeadline: "2/23 必着",
-    sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00073368.pdf",
+    sourceUrl: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
   },
   {
     date: "2/24",

@@ -510,9 +510,10 @@ test("自治医科大学一次は47都道府県の学力・面接94関係を正�
       assert.match(venue.accessNote ?? "", /使用館・階・室名/u);
     } else if (venue.venueId === "venue-jichi-first-miyazaki-mrt-micc") {
       assert.deepEqual(venue.nearestStations, ["JR日豊本線・日南線 宮崎駅"]);
-      assert.match(venue.officialUrlLabel ?? "", /MRT宮崎放送 公式イベント案内/u);
+      assert.equal(venue.officialUrl, "https://www.tm-japan.jp/access/");
+      assert.match(venue.officialUrlLabel ?? "", /MRT micc 公式アクセス/u);
       assert.match(venue.accessNote ?? "", /ダイヤモンドホール（2階）/u);
-      assert.match(venue.accessNote ?? "", /旧会場サイト/u);
+      assert.match(venue.accessNote ?? "", /受験票と宮崎県の試験案内/u);
     } else if (venue.venueId === "venue-jichi-first-miyazaki-disaster-71") {
       assert.deepEqual(venue.nearestStations, [
         "JR日豊本線・日南線 宮崎駅",
@@ -663,7 +664,7 @@ test("公式更新と未公表条件を前年情報で補完しない", () => {
   );
   assert.equal(
     tohokuGeneralFirst?.officialAdmissionUrl,
-    "https://www.tohoku-mpu.ac.jp/doc/application_medicine.pdf",
+    "https://www.tohoku-mpu.ac.jp/doc/application_omnibus_2026.pdf",
   );
   const tohokuGeneralSecond = assignmentFor("tohoku-med-pharm--general--general", "second");
   assert.deepEqual(tohokuGeneralSecond?.conditions, [

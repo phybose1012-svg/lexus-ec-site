@@ -10,8 +10,8 @@ export const novemberGuidelines2027 = {
   tohoUnified: "https://www.toho-u.ac.jp/info_exam/med_2027tnyushi.pdf",
   jikei: "https://www.jikei.ac.jp/wp-content/uploads/2026/10/Application_Guidelines_for_Admission_2027.pdf",
   kitasato: "https://www.kitasato-u.ac.jp/jp/goukaku/albums/abm.php?f=abm00050193.pdf&n=2027%E5%B9%B4%E5%BA%A6%E4%B8%80%E8%88%AC%E9%81%B8%E6%8A%9C%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_%E5%85%A8%E9%A0%81.pdf",
-  kurume: "https://storage.googleapis.com/p_638f0121169658622e1dd8f6/bca25fbe-80c8-4d37-9ec6-edec393ee1ab/2027%E4%B8%80%E8%88%AC%E5%85%B1%E3%83%86_%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85_%E5%85%B1%E9%80%9A.pdf",
-  showa: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00073368.pdf",
+  kurume: "https://best.kurume-u.ac.jp/admissions/description/",
+  showa: "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
   fujita: "https://www.fujita-hu.ac.jp/admission/vsfo8q0000007l3n-att/tedb9e000000p7j6.pdf",
 } as const;
 

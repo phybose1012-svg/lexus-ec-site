@@ -512,7 +512,7 @@ test("東北医科薬科大学は令和9年度公式資料の総合型1方式と
   ]);
   assert.deepEqual(selection.sourceUrls, [
     "https://www.tohoku-mpu.ac.jp/admission/medicine-application/",
-    "https://www.tohoku-mpu.ac.jp/wp/wp-content/uploads/2026/05/963a4d3c20d5c1e17605bf8aa1e7293c-1.pdf",
+    "https://www.tohoku-mpu.ac.jp/doc/application_omnibus_2026.pdf",
     "https://www.tohoku-mpu.ac.jp/about/information/admissions_policy/",
     "https://www.tohoku-mpu.ac.jp/medicine/scholarship/",
   ]);
@@ -1048,7 +1048,7 @@ test("順天堂大学は2027年度公式要項の対象4方式・二次免除経
   assert.match(researchDoctor.restrictions.join(" "), /地域枠選抜との併願不可/u);
   assert.deepEqual(researchDoctor.sourceUrls, [
     "https://www.juntendo.ac.jp/admission/exam/nyushi/med/exam_info/boshu_youkou.html",
-    "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_NyugakuShikenYoukou.pdf",
+    "https://www.juntendo.ac.jp/assets/2027_Juntendo_Med_GakuseiBoshuYoukou.pdf",
     "https://www.juntendo.ac.jp/kenkyui/",
   ]);
 
@@ -4583,7 +4583,7 @@ test("昭和医科大学の2027年度推薦2方式を公式要項どおり保持
   ]);
 
   const officialSources = [
-    "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00072419.pdf",
+    "https://adm.showa-u.ac.jp/albums/abm.php?d=2405&f=abm00074504.pdf",
     "https://adm.showa-u.ac.jp/admission/info/web-apply.html",
     "https://adm.showa-u.ac.jp/admission/info/schedule.html",
   ];
