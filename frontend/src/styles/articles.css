@@ -1145,6 +1145,11 @@
     line-height: 1.28;
   }
 
+  .article-hero--interview .article-hero__title--compact {
+    /* Leave room for both title lines at narrow phone widths. */
+    font-size: clamp(1.15rem, calc((100vw - 32px) / 15), 2.24rem);
+  }
+
   .article-hero__message {
     padding-top: 14px;
     font-size: 1.14rem;

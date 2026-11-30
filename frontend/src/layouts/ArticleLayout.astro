@@ -139,7 +139,7 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
               {allCategories.slice(0, 4).map((item) => <li>{item}</li>)}
             </ul>
           )}
-          <h1 aria-label={resolvedDisplayTitle}>
+          <h1 class:list={[pathname === "/kannsaiika-interview-guide/" && "article-hero__title--compact"]} aria-label={resolvedDisplayTitle}>
             {resolvedDisplayTitleLines.length > 0 ? (
               resolvedDisplayTitleLines.map((line) => <span class="article-hero__title-line">{line}</span>)
             ) : (
