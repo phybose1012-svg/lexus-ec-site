@@ -1145,6 +1145,14 @@
     line-height: 1.28;
   }
 
+  .article-hero--interview .article-hero__title--fit-guide {
+    font-size: clamp(1rem, calc((100vw - 30px) / var(--interview-title-length)), 2.24rem);
+  }
+
+  .article-page--university-interview-heading-fit :is(.article-content h2, .article-content h3, .article-content h4, .article-toc a) {
+    text-wrap: balance;
+  }
+
   .article-hero__message {
     padding-top: 14px;
     font-size: 1.14rem;
@@ -1198,6 +1206,13 @@
   .article-cta,
   .article-tags {
     border-radius: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .article-page--university-interview-heading-fit .article-content h2 {
+    font-size: 1.2rem;
+    word-break: normal;
   }
 }
 

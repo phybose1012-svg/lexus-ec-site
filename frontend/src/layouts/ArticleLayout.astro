@@ -80,6 +80,7 @@ const pathname = new URL(canonical, "https://lexus-ec.com").pathname;
 const isPrivateMedicalOverview = hasPrivateMedicalUniversityOverview(pathname);
 const isUniversityInterviewGuide =
   template === "interview-prep-guide" && /-interview-guide(?:-\d+)?\/$/.test(pathname);
+const useInterviewHeadingLayout = isUniversityInterviewGuide && pathname !== "/kannsaiika-interview-guide/";
 const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide;
 const admissionsLayout = isPrivateMedicalOverview ? null : getPrivateAdmissionsLayout(pathname);
 const isOsakaikaTabs = admissionsLayout?.variant === "osakaika";
@@ -106,6 +107,10 @@ const resolvedHeroImage = heroImage ?? (isOniHero ? defaultOniHeroImage : undefi
 const isCharacterHeroImage = resolvedHeroImage?.src.startsWith("/illustrations/characters/") ?? false;
 const resolvedDisplayTitle = displayTitle ?? title;
 const resolvedDisplayTitleLines = displayTitleLines.length > 0 ? displayTitleLines : [];
+const interviewTitleLength =
+  useInterviewHeadingLayout && resolvedDisplayTitleLines.length === 2
+    ? Math.max(...resolvedDisplayTitleLines.map((line) => Array.from(line).length))
+    : 0;
 const resolvedHeroBadge = heroBadge ?? (isOniHero ? "HOT" : isInterviewHero ? "INTERVIEW" : "");
 const resolvedHeroMessageLines =
   heroMessageLines?.length
@@ -136,7 +141,7 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
 
 <SiteLayout title={title} description={description} canonical={canonical} ogImage={ogImage ?? resolvedHeroImage?.src}>
   <Fragment slot="head"><slot name="head" /></Fragment>
-  <main class={`article-page article-page--${template} article-page--tone-${templateDefinition.visualTone}${isOsakaikaTabs ? " article-page--osakaika-tabs" : ""}${isPrivateTabs ? " article-page--private-admissions-tabs" : ""}`} >
+  <main class={`article-page article-page--${template} article-page--tone-${templateDefinition.visualTone}${isOsakaikaTabs ? " article-page--osakaika-tabs" : ""}${isPrivateTabs ? " article-page--private-admissions-tabs" : ""}${useInterviewHeadingLayout ? " article-page--university-interview-heading-fit" : ""}`} >
     <header class={`article-hero article-hero--${resolvedHeroVariant}${isCharacterHeroImage ? " article-hero--character" : ""}`}>
       <div class="article-container article-hero__inner">
         <div class="article-hero__copy">
@@ -147,7 +152,11 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
               {allCategories.slice(0, 4).map((item) => <li>{item}</li>)}
             </ul>
           )}
-          <h1 aria-label={resolvedDisplayTitle}>
+          <h1
+            class:list={[interviewTitleLength > 0 && "article-hero__title--fit-guide"]}
+            style={interviewTitleLength > 0 ? "--interview-title-length: " + interviewTitleLength : undefined}
+            aria-label={resolvedDisplayTitle}
+          >
             {resolvedDisplayTitleLines.length > 0 ? (
               resolvedDisplayTitleLines.map((line) => <span class="article-hero__title-line">{line}</span>)
             ) : (
@@ -223,7 +232,11 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
       </article>
 
       {!hasAdmissionsTabs && <aside class="article-sidebar">
-        <ArticleToc items={toc} alignEntries={isPrivateMedicalOverview || template === "interview-prep-guide"} />
+        <ArticleToc
+          items={toc}
+          alignEntries={isPrivateMedicalOverview || template === "interview-prep-guide"}
+          returnLink={useInterviewHeadingLayout}
+        />
         <ArticleCta variant={resolvedCtaVariant} />
         {showArticleDetails && tags.length > 0 && (
           <section class="article-tags" aria-label="タグ">

@@ -8,14 +8,20 @@ export interface ArticleTocItem {
 interface Props {
   items?: ArticleTocItem[];
   alignEntries?: boolean;
+  returnLink?: boolean;
 }
 
-const { items = [], alignEntries = false } = Astro.props;
+const { items = [], alignEntries = false, returnLink = false } = Astro.props;
 const visibleItems = items.filter((item) => item.id && item.text);
 ---
 
 {visibleItems.length > 0 && (
-  <nav class:list={["article-toc", alignEntries && "article-toc--aligned"]} aria-label="記事の目次">
+  <nav
+    class:list={["article-toc", alignEntries && "article-toc--aligned"]}
+    id={returnLink ? "article-toc" : undefined}
+    tabindex={returnLink ? -1 : undefined}
+    aria-label="記事の目次"
+  >
     <p class="article-toc__title">目次</p>
     <ol>
       {visibleItems.map((item) => (
@@ -27,6 +33,12 @@ const visibleItems = items.filter((item) => item.id && item.text);
   </nav>
 )}
 
+{returnLink && visibleItems.length > 0 && (
+  <a class="article-toc__return" href="#article-toc" hidden>
+    <span aria-hidden="true">↑</span>目次へ戻る
+  </a>
+)}
+
 <script>
   for (const toc of document.querySelectorAll<HTMLElement>(".article-toc--aligned")) {
     const entries = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).flatMap((link) => {
@@ -35,6 +47,9 @@ const visibleItems = items.filter((item) => item.id && item.text);
       return heading ? [{ heading, link }] : [];
     });
     if (!entries.length) continue;
+
+    const backLink = toc.parentElement?.querySelector<HTMLAnchorElement>(".article-toc__return");
+    const article = backLink ? toc.closest(".article-page")?.querySelector(".article-main") : null;
 
     let active: HTMLAnchorElement | null = null;
     let frame = 0;
@@ -55,6 +70,11 @@ const visibleItems = items.filter((item) => item.id && item.text);
     const selectFromScroll = () => {
       frame = 0;
       const topPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (backLink && article) {
+        backLink.hidden =
+          toc.getBoundingClientRect().bottom > topPadding ||
+          article.getBoundingClientRect().bottom <= topPadding;
+      }
       let current = entries[0];
       for (const entry of entries) {
         const margin = parseFloat(getComputedStyle(entry.heading).scrollMarginTop) || 0;
@@ -66,10 +86,15 @@ const visibleItems = items.filter((item) => item.id && item.text);
 
     for (const { link } of entries) link.addEventListener("click", () => select(link));
     window.addEventListener("hashchange", () => { if (!selectFromHash()) selectFromScroll(); });
-    window.addEventListener("scroll", () => {
+    const scheduleScrollUpdate = () => {
       if (!frame) frame = requestAnimationFrame(selectFromScroll);
-    }, { passive: true });
-    if (!selectFromHash()) selectFromScroll();
+    };
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    if (backLink) window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+    if (backLink || !selectFromHash()) {
+      selectFromScroll();
+      selectFromHash();
+    }
   }
 </script>
 
@@ -89,6 +114,31 @@ const visibleItems = items.filter((item) => item.id && item.text);
     outline-offset: 2px;
     border-radius: 4px;
     background-color: #f7eedf;
+  }
+
+  .article-toc__return:not([hidden]) {
+    position: fixed;
+    z-index: 19;
+    inset-inline-end: max(14px, env(safe-area-inset-right, 0px));
+    inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid #16436f;
+    border-radius: 8px;
+    background: #16436f;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .article-toc__return:focus-visible {
+    outline: 2px solid #16436f;
+    outline-offset: 3px;
   }
 
   .article-toc--aligned li {
