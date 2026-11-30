@@ -144,15 +144,19 @@ const interviewArticles = migratedPosts.flatMap((post) => {
   }
 
   .national-medical-guide__thumbnail {
-    display: grid;
-    place-items: center;
+    position: relative;
     width: 84px;
     aspect-ratio: 96 / 50;
+    overflow: hidden;
     border-radius: 6px;
     background: #edf3ed;
   }
 
   .national-medical-guide__thumbnail img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
     width: 78%;
     height: 86%;
     object-fit: contain;
