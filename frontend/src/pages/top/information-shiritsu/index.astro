@@ -10,7 +10,13 @@ const admissionsLinks = [
 
 const universitySections = [
   { title: "大学別の入試情報・現役医大生の声", id: "university-guide", image: "/assets/optimized/shiritsu-guide-university.webp", legacyHeading: "現役医大生のホンネ" },
-  { title: "面接・志望理由のヒント", id: "interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp", legacyHeading: "私立医学部情報面接対策｜本学志望理由のヒント" },
+  {
+    title: "大学別の面接対策・志望理由の組み立て方",
+    id: "interview-guide",
+    image: "/assets/optimized/shiritsu-guide-interview.webp",
+    legacyHeading: "私立医学部情報面接対策｜本学志望理由のヒント",
+    description: "大学を選ぶと、志望理由の組み立て方や面接の練習問題を確認できます。",
+  },
   { title: "入試問題の傾向と対策", id: "exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp", legacyHeading: "入試問題の傾向と対策" },
 ];
 
@@ -61,7 +67,11 @@ const updateDirectory = (body: string) => orderDirectorySections(body
   .replace(/(<h2\b[^>]*?)>([\s\S]*?)<\/h2>/gi, (heading, opening: string, text: string) => {
     const label = text.replace(/<[^>]+>|\s+/g, "");
     const section = universitySections.find(({ legacyHeading }) => label === legacyHeading);
-    return section ? opening + ' id="' + section.id + '" tabindex="-1">' + section.title + "</h2>" : heading;
+    if (!section) return heading;
+    const headingHtml = opening + ' id="' + section.id + '" tabindex="-1">' + section.title + "</h2>";
+    return section.description
+      ? headingHtml + '<p class="shiritsu-guide__section-description">' + section.description + "</p>"
+      : headingHtml;
   })
   .replace(
     "医学部予備校 レクサス教育センターが集めた、現役医大生（レクサスのOB、OG）のホンネを大学別にまとめてみました。",
@@ -223,6 +233,24 @@ const updateDirectory = (body: string) => orderDirectorySections(body
 
   :global(.legacy-article-section:has(.shiritsu-guide) .lap-sec h2[id]) {
     scroll-margin-top: 16px;
+  }
+
+  :global(.legacy-article-section:has(.shiritsu-guide) #interview-guide) {
+    text-wrap: balance;
+  }
+
+  :global(.legacy-article-section:has(.shiritsu-guide) .shiritsu-guide__section-description) {
+    max-inline-size: 40rem;
+    margin: 12px auto 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.8;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  :global(.legacy-article-section:has(.shiritsu-guide) .elementor-widget-heading:has(#interview-guide) + .elementor-widget-spacer) {
+    display: none;
   }
 
   @media (max-width: 680px) {
