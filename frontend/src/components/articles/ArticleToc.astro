@@ -38,7 +38,7 @@ const visibleItems = items.filter((item) => item.id && item.text);
   <a class="article-toc__return" href={topLink ? "#article-top" : "#article-toc"} hidden>
     <img
       class="article-toc__return-mascot"
-      src="/assets/optimized/lexus-kun-toc.webp"
+      src="/assets/optimized/lexus-kun-return.webp"
       alt=""
       width="160"
       height="160"
@@ -125,7 +125,15 @@ const visibleItems = items.filter((item) => item.id && item.text);
     scroll-margin-top: 94px;
   }
 
+  :global(.legacy-article-hero#article-top) {
+    scroll-margin-top: 60px;
+  }
+
   @media (max-width: 960px) {
+    :global(.legacy-article-hero#article-top) {
+      scroll-margin-top: 0;
+    }
+
     :global(.article-hero#article-top) {
       scroll-margin-top: calc(var(--mobile-header-actions-height, 86px) + var(--mobile-header-top-inset, 0px) + 14px);
     }
