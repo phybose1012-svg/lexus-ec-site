@@ -11,11 +11,26 @@ const links = [
   { label: "更新情報", id: "national-news", image: "/assets/optimized/shiritsu-guide-special.webp" },
 ];
 const sectionIds = new Map(links.map(({ label, id }) => [label.replace(/\s+/g, ""), id]));
-const addSectionAnchors = (body: string) =>
-  body.replace(/(<h2\b[^>]*?)>([\s\S]*?)<\/h2>/gi, (heading, opening: string, text: string) => {
-    const id = sectionIds.get(text.replace(/<[^>]+>|\s+/g, ""));
-    return id ? opening + ' id="' + id + '" tabindex="-1">' + text + "</h2>" : heading;
-  });
+const strategyAnchorLabel = /(<a\b[^>]*>)(\s*(20\d{2})(?:年度)?[\s\u3000]*)([^<>]+?大学)([\s\u3000]*(?:医学部|理科Ⅲ類))([\s\u3000]*[｜|][\s\u3000]*二次試験の傾向・難易度と合格ライン)(\s*<\/a>)/g;
+const updateDirectory = (body: string) => {
+  const years = new Set(Array.from(body.matchAll(strategyAnchorLabel), (match) => match[3]));
+  const year = years.size === 1 ? years.values().next().value : undefined;
+  return body
+    .replace(strategyAnchorLabel, (_link, opening, yearText, _year, school, faculty, topic, closing) => {
+      // Keep the original text available to the legacy directory's tab grouping.
+      const displayYear = year ? '<span hidden>' + yearText + '</span>' : yearText;
+      const displayFaculty = faculty.trim() === "医学部" ? '<span hidden>' + faculty + '</span>' : faculty;
+      return opening + displayYear + school + displayFaculty + '<span hidden>' + topic + '</span>' + closing;
+    })
+    .replace(/(<h2\b[^>]*?)>([\s\S]*?)<\/h2>/gi, (heading, opening: string, text: string) => {
+      const id = sectionIds.get(text.replace(/<[^>]+>|\s+/g, ""));
+      if (!id) return heading;
+      const note = id === "national-exam-strategy" && year
+        ? '<p class="national-strategy-year">' + year + '年度入試</p>'
+        : "";
+      return opening + ' id="' + id + '" tabindex="-1">' + text + "</h2>" + note;
+    });
+};
 
 const interviewArticles = migratedPosts.flatMap((post) => {
   if (
@@ -32,7 +47,7 @@ const interviewArticles = migratedPosts.flatMap((post) => {
   path="/top/information-kokuritsu/"
   eyebrow="NATIONAL MED SCHOOLS"
   heading="国公立医学部情報"
-  transformContent={addSectionAnchors}
+  transformContent={updateDirectory}
   newsCategory="国公立医学部"
   directory
 >
@@ -219,6 +234,18 @@ const interviewArticles = migratedPosts.flatMap((post) => {
 
   :global(.legacy-article-section:has(.national-medical-guide) h2[id^="national-"]:not(#national-guide-title)) {
     scroll-margin-top: 110px;
+  }
+
+  :global(.legacy-article-section:has(.national-medical-guide) .national-strategy-year) {
+    margin: 8px 0 0;
+    color: #51493e;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: center;
+  }
+
+  :global(.lap-sec:has(#national-exam-strategy) .dir-tab-panel--list .elementor-nav-menu--main a) {
+    min-height: 44px;
   }
 
   @media (max-width: 680px) {
