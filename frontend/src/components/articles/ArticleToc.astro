@@ -53,16 +53,15 @@ const visibleItems = items.filter((item) => item.id && item.text);
 )}
 
 <script>
-  for (const toc of document.querySelectorAll<HTMLElement>(".article-toc--aligned")) {
+  for (const toc of document.querySelectorAll<HTMLElement>(".article-toc--aligned, .article-toc#article-toc")) {
     const entries = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).flatMap((link) => {
       const id = decodeURIComponent(link.hash.slice(1));
       const heading = document.getElementById(id);
       return heading ? [{ heading, link }] : [];
     });
-    if (!entries.length) continue;
-
     const backLink = toc.parentElement?.querySelector<HTMLAnchorElement>('.article-toc__return[href="#article-toc"]');
     const article = backLink ? toc.closest(".article-page")?.querySelector(".article-main") : null;
+    if (!entries.length && !backLink) continue;
 
     let active: HTMLAnchorElement | null = null;
     let frame = 0;
@@ -88,6 +87,7 @@ const visibleItems = items.filter((item) => item.id && item.text);
           toc.getBoundingClientRect().bottom > topPadding ||
           article.getBoundingClientRect().bottom <= topPadding;
       }
+      if (!entries.length) return;
       let current = entries[0];
       for (const entry of entries) {
         const margin = parseFloat(getComputedStyle(entry.heading).scrollMarginTop) || 0;

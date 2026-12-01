@@ -50,6 +50,7 @@ interface Props {
   toc?: ArticleTocItem[];
   infoItems?: InfoItem[];
   ctaVariant?: ArticleCtaVariant;
+  nationalMedicalReturn?: boolean;
 }
 
 const {
@@ -75,6 +76,7 @@ const {
   toc = [],
   infoItems = [],
   ctaVariant,
+  nationalMedicalReturn = false,
 } = Astro.props;
 
 const pathname = new URL(canonical, "https://lexus-ec.com").pathname;
@@ -85,6 +87,9 @@ const useInterviewHeadingLayout = isUniversityInterviewGuide && pathname !== "/k
 const isPrivateMedicalExamStrategy =
   template === "university-entrance-strategy" &&
   privateMedicalUniversities2027.some(({ strategyPath }) => strategyPath === pathname);
+const hasToc = toc.some(({ id, text }) => id && text);
+const showTopLink = isPrivateMedicalExamStrategy || (nationalMedicalReturn && !hasToc);
+const showTocReturn = useInterviewHeadingLayout || (nationalMedicalReturn && hasToc);
 const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide && !isPrivateMedicalExamStrategy;
 const admissionsLayout = isPrivateMedicalOverview ? null : getPrivateAdmissionsLayout(pathname);
 const isOsakaikaTabs = admissionsLayout?.variant === "osakaika";
@@ -147,8 +152,8 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
   <Fragment slot="head"><slot name="head" /></Fragment>
   <main class={`article-page article-page--${template} article-page--tone-${templateDefinition.visualTone}${isOsakaikaTabs ? " article-page--osakaika-tabs" : ""}${isPrivateTabs ? " article-page--private-admissions-tabs" : ""}${useInterviewHeadingLayout ? " article-page--university-interview-heading-fit" : ""}`} >
     <header
-      id={isPrivateMedicalExamStrategy ? "article-top" : undefined}
-      tabindex={isPrivateMedicalExamStrategy ? -1 : undefined}
+      id={showTopLink ? "article-top" : undefined}
+      tabindex={showTopLink ? -1 : undefined}
       class={`article-hero article-hero--${resolvedHeroVariant}${isCharacterHeroImage ? " article-hero--character" : ""}`}>
       <div class="article-container article-hero__inner">
         <div class="article-hero__copy">
@@ -242,8 +247,8 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
         <ArticleToc
           items={toc}
           alignEntries={isPrivateMedicalOverview || template === "interview-prep-guide"}
-          returnLink={useInterviewHeadingLayout}
-          topLink={isPrivateMedicalExamStrategy}
+          returnLink={showTocReturn}
+          topLink={showTopLink}
         />
         <ArticleCta variant={resolvedCtaVariant} />
         {showArticleDetails && tags.length > 0 && (

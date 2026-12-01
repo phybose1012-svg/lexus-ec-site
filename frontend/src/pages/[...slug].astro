@@ -6,6 +6,7 @@ import { privateMedicalDirectoryPath, privateMedicalPrepPath } from "../data/pri
 import { getFixedPageByPath, getFixedPageStaticPaths, type ExtractedPage } from "../lib/fixedPageSource";
 import { getLegacyRedirectByPath, getLegacyRedirectStaticPaths, type LegacyRedirect } from "../lib/legacyRedirects";
 import { getMigratedPostByPath, getMigratedPostStaticPaths, type MigratedPost } from "../lib/postSource";
+import { isNationalMedicalDirectoryArticle } from "../lib/nationalMedicalDirectory";
 import ArticleLayout from "../layouts/ArticleLayout.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
@@ -220,6 +221,7 @@ const needsFixedSourceH1 = !page.form && !premierPlan && !genekiPlan && !isLegal
     date={post.date}
     modified={post.modified}
     categories={post.categories}
+    nationalMedicalReturn={isNationalMedicalDirectoryArticle(post.path, post.categories)}
     tags={post.tags}
     heroImage={post.heroImage ?? undefined}
     heroBadge={post.heroBadge}
