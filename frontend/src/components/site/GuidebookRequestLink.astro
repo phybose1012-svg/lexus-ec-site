@@ -1,29 +1,41 @@
 ---
 import { guidebookCover } from "../../data/guidebookCover";
-
-interface Props {
-  mobile?: boolean;
-}
-
-const { mobile = false } = Astro.props;
 ---
 
-<a
-  class:list={["guidebook-request", { "guidebook-request--mobile": mobile }]}
-  href="/request-documents/"
-  aria-label="2027年版 私大医学部合格読本を無料で請求する"
->
-  <span class="guidebook-request__portrait" aria-hidden="true">
-    <img src={guidebookCover.src} width="960" height="1356" alt="" decoding="async" />
-  </span>
-  <span class="guidebook-request__text">
-    <strong>2027合格読本</strong>
-    <span>無料で請求 <span aria-hidden="true">→</span></span>
-  </span>
-</a>
+<div class="guidebook-request-dock">
+  <a class="guidebook-request" href="/request-documents/">
+    <span class="guidebook-request__portrait" aria-hidden="true">
+      <img src={guidebookCover.src} width="960" height="1356" alt="" decoding="async" />
+    </span>
+    <span class="guidebook-request__text">
+      <strong>2027合格読本</strong>
+      <span>無料で請求 <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</div>
 
 <style>
+  .guidebook-request-dock {
+    position: sticky;
+    inset-block-start: 60px;
+    z-index: 85;
+    height: 0;
+  }
+
+  @media (max-width: 960px) {
+    .guidebook-request-dock {
+      inset-block-start: calc(var(--mobile-header-top-inset) + var(--mobile-header-actions-height));
+    }
+
+    :global(html.mobile-menu-open) .guidebook-request-dock {
+      visibility: hidden;
+    }
+  }
+
   .guidebook-request {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: max(8px, env(safe-area-inset-left, 0px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,7 +43,8 @@ const { mobile = false } = Astro.props;
     min-height: 44px;
     padding: 3px 8px;
     border: 1px solid #e5c87d;
-    border-radius: 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(65 37 14 / 15%);
     background: #fff4d6;
     color: #712517;
     text-decoration: none;
@@ -83,22 +96,4 @@ const { mobile = false } = Astro.props;
     color: #502317;
   }
 
-  .guidebook-request--mobile {
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    min-height: 0;
-    margin: 3px 1px;
-    padding: 3px 0;
-    font-size: clamp(0.625rem, 2.65vw, 0.75rem);
-    letter-spacing: -0.035em;
-  }
-
-  .guidebook-request--mobile .guidebook-request__portrait {
-    flex-basis: 32px;
-  }
-
-  .guidebook-request--mobile .guidebook-request__text {
-    text-align: center;
-  }
 </style>

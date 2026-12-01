@@ -1,4 +1,5 @@
 ---
+import GuidebookRequestLink from "../../../components/site/GuidebookRequestLink.astro";
 import GuidebookCover from "../../../components/site/GuidebookCover.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
@@ -209,7 +210,8 @@ const timeline = [
 ];
 ---
 
-<SiteLayout guidebookRequest title={title} description={description} canonical="https://lexus-ec.com/top/history/" ogImage={seo.ogImage}>
+<SiteLayout title={title} description={description} canonical="https://lexus-ec.com/top/history/" ogImage={seo.ogImage}>
+  <GuidebookRequestLink />
   <main class="history-page">
     <section class="history-hero">
       <div class="content history-hero__inner">
