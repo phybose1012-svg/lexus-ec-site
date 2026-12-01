@@ -1,4 +1,5 @@
 ---
+import { guidebookCover } from "../../data/guidebookCover";
 import SiteFooter from "../site/SiteFooter.astro";
 import SiteHeader from "../site/SiteHeader.astro";
 import { seo } from "../../data/home";
@@ -39,7 +40,6 @@ const page = extractLegacyContentByPath(path);
 if (!page) throw new Error(`LegacyArticlePage: no legacy content for ${path}`);
 
 const logoStrip = "/assets/legacy/wp-content/uploads/2024/11/背景ロゴだらけメニュー透明3-1024x74.png";
-const guideImage = "/assets/legacy/wp-content/uploads/2025/11/PR用見本2026-1024x1024.jpg";
 
 // NB: never string-slice contentHtml (it leaves unbalanced tags that close the
 // container early and spill content full-width). The intro is cleaned in the DOM.
@@ -96,7 +96,7 @@ const bodyClass = raw
 
     <section class="access-guide legacy-guide">
       <div class="content access-guide__grid">
-        <img src={guideImage} alt="医学部合格読本 2026" width="800" height="800" loading="lazy" decoding="async" />
+        <img {...guidebookCover} loading="lazy" decoding="async" />
         <div>
           <h3>資料請求した方へプレゼント</h3>
           <h2>レクサスのプロ講師と、 レクサスの卒業生が、共同で作りました。</h2>

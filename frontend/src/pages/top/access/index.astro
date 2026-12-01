@@ -1,4 +1,5 @@
 ---
+import { guidebookCover } from "../../../data/guidebookCover";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -10,7 +11,6 @@ const images = {
   routeMap: "/assets/legacy/wp-content/uploads/2025/09/ガーデン地図-1-2-1024x709.jpg",
   mascot: "/assets/legacy/wp-content/uploads/2025/02/新レクサスくん-指さし-2_20240826143701-899x1024.png",
   garden: "/assets/legacy/wp-content/uploads/2025/02/レクサスガーデン-1-04.jpg",
-  guide: "/assets/legacy/wp-content/uploads/2025/11/PR用見本2026-1024x1024.jpg",
 };
 
 const quickLinks = [
@@ -186,7 +186,7 @@ const localBusinessJsonLd = {
 
     <section class="access-guide">
       <div class="content access-guide__grid">
-        <img src={images.guide} alt="医学部合格読本 2026" width="800" height="800" loading="lazy" decoding="async" />
+        <img {...guidebookCover} loading="lazy" decoding="async" />
         <div>
           <h3>資料請求した方へプレゼント</h3>
           <h2>医学部合格読本のご案内</h2>
