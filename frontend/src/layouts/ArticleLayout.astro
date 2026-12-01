@@ -4,6 +4,7 @@ import {getPrivateAdmissionsLayout} from "../lib/privateAdmissionsLayoutProfiles
 import OsakaikaAdmissionsTabs from "../components/articles/OsakaikaAdmissionsTabs.astro";
 import ArticleCta from "../components/articles/ArticleCta.astro";
 import ArticleInfoGrid from "../components/articles/ArticleInfoGrid.astro";
+import { privateMedicalUniversities2027 } from "../data/privateMedicalAdmissions2027";
 import { hasPrivateMedicalUniversityOverview } from "../lib/privateMedicalUniversityOverview";
 import ArticleToc, { type ArticleTocItem } from "../components/articles/ArticleToc.astro";
 import {
@@ -81,7 +82,10 @@ const isPrivateMedicalOverview = hasPrivateMedicalUniversityOverview(pathname);
 const isUniversityInterviewGuide =
   template === "interview-prep-guide" && /-interview-guide(?:-\d+)?\/$/.test(pathname);
 const useInterviewHeadingLayout = isUniversityInterviewGuide && pathname !== "/kannsaiika-interview-guide/";
-const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide;
+const isPrivateMedicalExamStrategy =
+  template === "university-entrance-strategy" &&
+  privateMedicalUniversities2027.some(({ strategyPath }) => strategyPath === pathname);
+const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide && !isPrivateMedicalExamStrategy;
 const admissionsLayout = isPrivateMedicalOverview ? null : getPrivateAdmissionsLayout(pathname);
 const isOsakaikaTabs = admissionsLayout?.variant === "osakaika";
 const isPrivateTabs = !!admissionsLayout && !isOsakaikaTabs;
