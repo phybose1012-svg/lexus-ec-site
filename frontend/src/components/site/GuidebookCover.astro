@@ -19,7 +19,7 @@ import { guidebookCover } from "../../data/guidebookCover";
     margin: 0 auto;
     border-radius: 8px;
     background: #fff;
-    perspective: 460px;
+    container-type: inline-size;
   }
 
   .guidebook-mockup::before {
@@ -38,7 +38,8 @@ import { guidebookCover } from "../../data/guidebookCover";
     width: 62%;
     aspect-ratio: 960 / 1356;
     margin-inline-end: 9%;
-    transform: rotateY(-30deg);
+    transform: perspective(460px) rotateY(-29deg);
+    transform: perspective(153cqw) rotateY(-29deg);
     transform-style: preserve-3d;
   }
 
@@ -59,7 +60,7 @@ import { guidebookCover } from "../../data/guidebookCover";
     position: absolute;
     inset-block: 1.5%;
     inset-inline-start: 100%;
-    width: 42%;
+    width: 52%;
     border-block: 1px solid #d5cfc2;
     border-inline-end: 4px solid #e2ddd2;
     background:
