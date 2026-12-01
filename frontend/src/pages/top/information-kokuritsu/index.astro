@@ -2,15 +2,15 @@
 import LegacyArticlePage from "../../../components/fixed/LegacyArticlePage.astro";
 import { migratedPosts } from "../../../lib/postSource";
 
+const interviewLabel = "面接・志望理由のヒント";
 const links = [
-  { label: "大学別の入試情報", id: "national-university-guide", image: "/assets/optimized/shiritsu-guide-university.webp" },
-  { label: "面接・志望理由のヒント", id: "national-interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp" },
-  { label: "二次試験の傾向と対策", id: "national-exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp" },
+  { label: interviewLabel, id: "national-interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp" },
+  { label: "共通テスト ボーダー・足切り情報", id: "national-common-test", image: "/assets/optimized/shiritsu-guide-general.webp" },
+  { label: "国公立医学部情報 二次試験の傾向・難易度と合格ライン", id: "national-exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp" },
+  { label: "大学基本情報", id: "national-university-guide", image: "/assets/optimized/shiritsu-guide-university.webp" },
+  { label: "更新情報", id: "national-news", image: "/assets/optimized/shiritsu-guide-special.webp" },
 ];
-const sectionIds = new Map([
-  ["大学基本情報", "national-university-guide"],
-  ["国公立医学部情報二次試験の傾向・難易度と合格ライン", "national-exam-strategy"],
-]);
+const sectionIds = new Map(links.map(({ label, id }) => [label.replace(/\s+/g, ""), id]));
 const addSectionAnchors = (body: string) =>
   body.replace(/(<h2\b[^>]*?)>([\s\S]*?)<\/h2>/gi, (heading, opening: string, text: string) => {
     const id = sectionIds.get(text.replace(/<[^>]+>|\s+/g, ""));
@@ -55,7 +55,7 @@ const interviewArticles = migratedPosts.flatMap((post) => {
     </nav>
 
     <section class="national-interview" aria-labelledby="national-interview-guide">
-      <h2 id="national-interview-guide" tabindex="-1">面接・志望理由のヒント</h2>
+      <h2 id="national-interview-guide" tabindex="-1">{interviewLabel}</h2>
       <p>大学の教育や特徴を知り、志望理由を考えるヒントにできます。</p>
       <div class="national-interview__choice">
         <label for="national-interview-school">大学を選ぶ</label>
@@ -217,7 +217,7 @@ const interviewArticles = migratedPosts.flatMap((post) => {
     text-decoration: underline;
   }
 
-  :global(.legacy-article-section:has(.national-medical-guide) :is(#national-university-guide, #national-interview-guide, #national-exam-strategy)) {
+  :global(.legacy-article-section:has(.national-medical-guide) h2[id^="national-"]:not(#national-guide-title)) {
     scroll-margin-top: 110px;
   }
 
