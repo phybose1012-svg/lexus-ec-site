@@ -1,6 +1,7 @@
 ---
 import ArticleCta from "../components/articles/ArticleCta.astro";
 import ArticleInfoGrid from "../components/articles/ArticleInfoGrid.astro";
+import { privateMedicalUniversities2027 } from "../data/privateMedicalAdmissions2027";
 import { hasPrivateMedicalUniversityOverview } from "../lib/privateMedicalUniversityOverview";
 import ArticleToc, { type ArticleTocItem } from "../components/articles/ArticleToc.astro";
 import {
@@ -78,7 +79,10 @@ const isPrivateMedicalOverview = hasPrivateMedicalUniversityOverview(pathname);
 const isUniversityInterviewGuide =
   template === "interview-prep-guide" && /-interview-guide(?:-\d+)?\/$/.test(pathname);
 const useInterviewHeadingLayout = isUniversityInterviewGuide && pathname !== "/kannsaiika-interview-guide/";
-const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide;
+const isPrivateMedicalExamStrategy =
+  template === "university-entrance-strategy" &&
+  privateMedicalUniversities2027.some(({ strategyPath }) => strategyPath === pathname);
+const showArticleDetails = !isPrivateMedicalOverview && !isUniversityInterviewGuide && !isPrivateMedicalExamStrategy;
 const templateDefinition = getArticleTemplateDefinition(template);
 const allCategories = category ? [category, ...categories.filter((item) => item !== category)] : categories;
 const defaultHeroVariant =
@@ -134,7 +138,10 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
 
 <SiteLayout title={title} description={description} canonical={canonical} ogImage={ogImage ?? resolvedHeroImage?.src}>
   <main class={`article-page article-page--${template} article-page--tone-${templateDefinition.visualTone}${useInterviewHeadingLayout ? " article-page--university-interview-heading-fit" : ""}`}>
-    <header class={`article-hero article-hero--${resolvedHeroVariant}${isCharacterHeroImage ? " article-hero--character" : ""}`}>
+    <header
+      id={isPrivateMedicalExamStrategy ? "article-top" : undefined}
+      tabindex={isPrivateMedicalExamStrategy ? -1 : undefined}
+      class={`article-hero article-hero--${resolvedHeroVariant}${isCharacterHeroImage ? " article-hero--character" : ""}`}>
       <div class="article-container article-hero__inner">
         <div class="article-hero__copy">
           {resolvedHeroBadge && <p class="article-hero__badge">{resolvedHeroBadge}</p>}
@@ -229,6 +236,7 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
           items={toc}
           alignEntries={isPrivateMedicalOverview || template === "interview-prep-guide"}
           returnLink={useInterviewHeadingLayout}
+          topLink={isPrivateMedicalExamStrategy}
         />
         <ArticleCta variant={resolvedCtaVariant} />
         {showArticleDetails && tags.length > 0 && (
