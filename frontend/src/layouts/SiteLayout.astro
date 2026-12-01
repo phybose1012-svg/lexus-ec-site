@@ -12,16 +12,17 @@ interface Props {
   ogImageAlt?: string;
   noindex?: boolean;
   mainContentId?: string;
+  guidebookRequest?: boolean;
 }
 
-const { title, description, canonical, ogImage, ogImageAlt, noindex, mainContentId } = Astro.props;
+const { title, description, canonical, ogImage, ogImageAlt, noindex, mainContentId, guidebookRequest } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} ogImage={ogImage} ogImageAlt={ogImageAlt} noindex={noindex} mainContentId={mainContentId}>
   <Fragment slot="head">
     <slot name="head" />
   </Fragment>
-  <SiteHeader />
+  <SiteHeader guidebookRequest={guidebookRequest} />
   <slot />
   <SiteFooter />
 </BaseLayout>

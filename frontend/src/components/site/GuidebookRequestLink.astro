@@ -1,0 +1,104 @@
+---
+import { guidebookCover } from "../../data/guidebookCover";
+
+interface Props {
+  mobile?: boolean;
+}
+
+const { mobile = false } = Astro.props;
+---
+
+<a
+  class:list={["guidebook-request", { "guidebook-request--mobile": mobile }]}
+  href="/request-documents/"
+  aria-label="2027年版 私大医学部合格読本を無料で請求する"
+>
+  <span class="guidebook-request__portrait" aria-hidden="true">
+    <img src={guidebookCover.src} width="960" height="1356" alt="" decoding="async" />
+  </span>
+  <span class="guidebook-request__text">
+    <strong>2027合格読本</strong>
+    <span>無料で請求 <span aria-hidden="true">→</span></span>
+  </span>
+</a>
+
+<style>
+  .guidebook-request {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 3px 8px;
+    border: 1px solid #e5c87d;
+    border-radius: 8px;
+    background: #fff4d6;
+    color: #712517;
+    text-decoration: none;
+    font: 700 0.75rem / 1.25 "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+  }
+
+  .guidebook-request:hover {
+    background: #ffe8ae;
+    color: #54180f;
+  }
+
+  .guidebook-request:focus-visible {
+    outline: 2px solid #8b2e1c;
+    outline-offset: 1px;
+  }
+
+  .guidebook-request__portrait {
+    position: relative;
+    display: block;
+    width: 45px;
+    height: 32px;
+    flex: 0 0 45px;
+  }
+
+  .guidebook-request__portrait img {
+    position: absolute;
+    top: -24px;
+    left: -24px;
+    width: 69px;
+    max-width: none;
+    height: auto;
+    /* Outline of the mascot head on the current 2027 cover. */
+    clip-path: polygon(
+      35% 45%, 40% 42%, 44% 36%, 48% 31%, 54% 27%, 61% 25.5%,
+      70% 25.5%, 78% 26.5%, 86% 29%, 91% 33%, 94% 38%, 96% 43%,
+      100% 46%, 100% 54%, 94% 55.5%, 86% 55%, 79% 56%, 65% 56%,
+      55% 54.5%, 52% 52%, 43% 53%, 37% 51%
+    );
+  }
+
+  .guidebook-request__text {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .guidebook-request__text strong {
+    color: #502317;
+  }
+
+  .guidebook-request--mobile {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    min-height: 0;
+    margin: 3px 1px;
+    padding: 3px 0;
+    font-size: clamp(0.625rem, 2.65vw, 0.75rem);
+    letter-spacing: -0.035em;
+  }
+
+  .guidebook-request--mobile .guidebook-request__portrait {
+    flex-basis: 32px;
+  }
+
+  .guidebook-request--mobile .guidebook-request__text {
+    text-align: center;
+  }
+</style>

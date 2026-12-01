@@ -1,7 +1,13 @@
 ---
+import GuidebookRequestLink from "./GuidebookRequestLink.astro";
 import MobileMenuScript from "./MobileMenuScript.astro";
 import { assets, headerActions, navGroups } from "../../data/home";
 
+interface Props {
+  guidebookRequest?: boolean;
+}
+
+const { guidebookRequest = false } = Astro.props;
 const mobilePrimaryActions = headerActions.slice(0, 2);
 const mobileSecondaryActions = headerActions.slice(2);
 // 法人向け開発は一旦ヘッダーから非表示にする。フッターには残すので navGroups 自体は変更しない。
@@ -51,7 +57,9 @@ const linkAttrs = (link: { target?: string; rel?: string }) => ({
       </span>
       <span class="mobile-menu-button__label">menu</span>
     </button>
-    {mobileSecondaryActions.map((action) => (
+    {mobileSecondaryActions.map((action) => guidebookRequest && action.href === "/request-documents/" ? (
+      <GuidebookRequestLink mobile />
+    ) : (
       <a class={`mobile-shortcut mobile-shortcut--${action.tone}`} href={action.href}>
         <img src={action.icon} alt="" width="96" height="96" decoding="async" aria-hidden="true" />
         <span>{action.label}</span>
@@ -78,6 +86,9 @@ const linkAttrs = (link: { target?: string; rel?: string }) => ({
 <p class="mega-nav-heading" aria-hidden="true">main menu</p>
 <nav class="mega-nav" aria-label="主要ナビゲーション">
   <ul>
+    {guidebookRequest && (
+      <li class="mega-nav__guidebook"><GuidebookRequestLink /></li>
+    )}
     {desktopNavGroups.map((group) => (
       <li class={group.links.length === 1 ? "mega-nav__item--single" : undefined}>
         <a class={`mega-nav__label${group.links.length === 1 ? " mega-nav__label--single" : ""}`} href={group.links[0].href} {...linkAttrs(group.links[0])}>{group.label}</a>
@@ -92,3 +103,11 @@ const linkAttrs = (link: { target?: string; rel?: string }) => ({
 </nav>
 
 <MobileMenuScript />
+
+<style>
+  .mega-nav li.mega-nav__guidebook {
+    display: grid;
+    align-content: center;
+    flex: 0 0 auto;
+  }
+</style>
