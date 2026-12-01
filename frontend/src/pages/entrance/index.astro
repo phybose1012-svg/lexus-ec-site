@@ -1,5 +1,5 @@
 ---
-import { guidebookCover } from "../../data/guidebookCover";
+import GuidebookCover from "../../components/site/GuidebookCover.astro";
 import { seo } from "../../data/home";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
@@ -129,7 +129,7 @@ const steps = [
 
     <section class="entrance-document">
       <div class="content entrance-document__grid">
-        <img {...guidebookCover} loading="lazy" decoding="async" />
+        <GuidebookCover />
         <div>
           <p class="entrance-section-label">DOCUMENT</p>
           <h2>資料請求した方へプレゼント</h2>

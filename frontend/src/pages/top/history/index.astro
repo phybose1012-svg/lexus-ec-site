@@ -1,5 +1,5 @@
 ---
-import { guidebookCover } from "../../../data/guidebookCover";
+import GuidebookCover from "../../../components/site/GuidebookCover.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -292,7 +292,7 @@ const timeline = [
 
     <section class="history-guide">
       <div class="content history-guide__grid">
-        <img {...guidebookCover} loading="lazy" decoding="async" />
+        <GuidebookCover />
         <div>
           <h3>資料請求した方へプレゼント</h3>
           <h2>レクサスのプロ講師と、 レクサスの卒業生が、共同で作りました。</h2>

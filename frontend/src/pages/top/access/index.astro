@@ -1,5 +1,5 @@
 ---
-import { guidebookCover } from "../../../data/guidebookCover";
+import GuidebookCover from "../../../components/site/GuidebookCover.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -186,7 +186,7 @@ const localBusinessJsonLd = {
 
     <section class="access-guide">
       <div class="content access-guide__grid">
-        <img {...guidebookCover} loading="lazy" decoding="async" />
+        <GuidebookCover />
         <div>
           <h3>資料請求した方へプレゼント</h3>
           <h2>医学部合格読本のご案内</h2>
