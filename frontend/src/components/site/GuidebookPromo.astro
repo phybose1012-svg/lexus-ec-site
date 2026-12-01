@@ -1,0 +1,136 @@
+---
+import { guidebook } from "../../data/guidebookCover";
+import GuidebookCover from "./GuidebookCover.astro";
+
+interface Props {
+  class?: string;
+  variant?: "full" | "compact" | "form";
+  tone?: "light" | "dark";
+  note?: string;
+  secondaryActions?: ReadonlyArray<{ label: string; href: string; tone: string }>;
+}
+
+const { class: sectionClass, variant = "full", tone = "light", note, secondaryActions = [] } = Astro.props;
+const isForm = variant === "form";
+const Heading = isForm ? "p" : "h2";
+---
+
+<section
+  class:list={["guidebook-promo", `guidebook-promo--${variant}`, sectionClass, { "guidebook-promo--dark": tone === "dark" }]}
+  aria-labelledby="guidebook-promo-title"
+>
+  <div class:list={["guidebook-promo__inner", { content: !isForm }]}>
+    {variant === "full" && <GuidebookCover />}
+    {isForm && <img class="guidebook-promo__thumbnail" {...guidebook.cover} loading="lazy" decoding="async" />}
+    <div class="guidebook-promo__copy">
+      <Heading class="guidebook-promo__title" id="guidebook-promo-title">{guidebook.title}</Heading>
+      {!isForm && <p class="guidebook-promo__description">{guidebook.description}</p>}
+      <p class="guidebook-promo__notice">{guidebook.request.notice}</p>
+      {note && <p class="guidebook-promo__note">{note}</p>}
+      {!isForm && (
+        <div class="guidebook-promo__actions">
+          <a class="button button--red" href={guidebook.request.href}>{guidebook.request.label}</a>
+          {secondaryActions.map(({ label, href, tone }) => (
+            <a class={`button button--${tone}`} href={href}>{label}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .guidebook-promo {
+    --guidebook-heading-color: #382316;
+    --guidebook-text-color: #483429;
+  }
+
+  .guidebook-promo--dark {
+    --guidebook-heading-color: #fff;
+    --guidebook-text-color: #fff7e9;
+  }
+
+  .guidebook-promo__inner {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .guidebook-promo--full .guidebook-promo__inner {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+
+  .guidebook-promo--compact .guidebook-promo__copy {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .guidebook-promo__copy .guidebook-promo__title {
+    margin: 0 0 0.65rem;
+    color: var(--guidebook-heading-color);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .guidebook-promo__copy p:not(.guidebook-promo__title) {
+    margin: 0 0 0.65rem;
+    color: var(--guidebook-text-color);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .guidebook-promo__copy .guidebook-promo__notice {
+    font-weight: 700;
+  }
+
+  .guidebook-promo__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .guidebook-promo--compact .guidebook-promo__actions {
+    justify-content: center;
+  }
+
+  .guidebook-promo--form {
+    margin-bottom: 1rem;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    border: 1px solid #e6cfb0;
+    border-radius: 8px;
+    background: #fff7e9;
+  }
+
+  .guidebook-promo--form .guidebook-promo__inner {
+    grid-template-columns: clamp(44px, 14vw, 72px) minmax(0, 1fr);
+    gap: clamp(0.65rem, 3vw, 1rem);
+  }
+
+  .guidebook-promo__thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d8d4cb;
+    border-radius: 2px;
+  }
+
+  .guidebook-promo--form .guidebook-promo__copy .guidebook-promo__title {
+    margin-bottom: 0.35rem;
+    font-size: 1.075rem;
+  }
+
+  .guidebook-promo--form .guidebook-promo__copy p.guidebook-promo__notice {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 680px) {
+    .guidebook-promo--full .guidebook-promo__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

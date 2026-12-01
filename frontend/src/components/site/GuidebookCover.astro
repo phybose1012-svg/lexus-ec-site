@@ -1,10 +1,12 @@
 ---
-import { guidebookCover } from "../../data/guidebookCover";
+import { guidebook } from "../../data/guidebookCover";
+
+const { cover } = guidebook;
 ---
 
-<figure class="guidebook-mockup">
+<figure class="guidebook-mockup" style={`--guidebook-cover-ratio: ${cover.width} / ${cover.height}`}>
   <div class="guidebook-mockup__book">
-    <img class="guidebook-mockup__front" {...guidebookCover} loading="lazy" decoding="async" />
+    <img class="guidebook-mockup__front" {...cover} loading="lazy" decoding="async" />
     <div class="guidebook-mockup__pages" aria-hidden="true"></div>
   </div>
 </figure>
@@ -36,7 +38,7 @@ import { guidebookCover } from "../../data/guidebookCover";
   .guidebook-mockup__book {
     position: relative;
     width: 62%;
-    aspect-ratio: 960 / 1356;
+    aspect-ratio: var(--guidebook-cover-ratio);
     margin-inline-end: 9%;
     transform: perspective(460px) rotateY(-29deg);
     transform: perspective(153cqw) rotateY(-29deg);

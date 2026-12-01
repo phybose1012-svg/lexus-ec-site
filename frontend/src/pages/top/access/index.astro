@@ -1,5 +1,5 @@
 ---
-import GuidebookCover from "../../../components/site/GuidebookCover.astro";
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -184,19 +184,10 @@ const localBusinessJsonLd = {
       </div>
     </section>
 
-    <section class="access-guide">
-      <div class="content access-guide__grid">
-        <GuidebookCover />
-        <div>
-          <h3>資料請求した方へプレゼント</h3>
-          <h2>医学部合格読本のご案内</h2>
-          <p>医学部入試の情報と、レクサスの学習環境を確認したい方は資料請求または個別相談をご利用ください。</p>
-          <div class="fixed-hero__actions">
-            <a class="button button--red" href="/request-documents/">資料請求</a>
-            <a class="button button--blue" href="/top/reservation/">個別相談</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo
+      class="access-guide"
+      tone="dark"
+      secondaryActions={[{ label: "個別相談", href: "/top/reservation/", tone: "blue" }]}
+    />
   </main>
 </SiteLayout>

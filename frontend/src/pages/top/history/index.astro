@@ -1,6 +1,6 @@
 ---
 import GuidebookRequestLink from "../../../components/site/GuidebookRequestLink.astro";
-import GuidebookCover from "../../../components/site/GuidebookCover.astro";
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -292,18 +292,6 @@ const timeline = [
       </div>
     </section>
 
-    <section class="history-guide">
-      <div class="content history-guide__grid">
-        <GuidebookCover />
-        <div>
-          <h3>資料請求した方へプレゼント</h3>
-          <h2>レクサスのプロ講師と、 レクサスの卒業生が、共同で作りました。</h2>
-          <p>医学部入試を知り尽くした講師陣と、実際に合格を勝ち取った卒業生の視点を合わせ、受験生が迷わず準備できる情報をまとめています。</p>
-          <div class="fixed-hero__actions">
-            <a class="button button--red" href="/request-documents/">資料請求</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo class="history-guide" tone="dark" />
   </main>
 </SiteLayout>

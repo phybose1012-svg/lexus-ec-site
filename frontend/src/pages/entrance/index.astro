@@ -1,5 +1,5 @@
 ---
-import GuidebookCover from "../../components/site/GuidebookCover.astro";
+import GuidebookPromo from "../../components/site/GuidebookPromo.astro";
 import { seo } from "../../data/home";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
@@ -127,17 +127,7 @@ const steps = [
       </div>
     </section>
 
-    <section class="entrance-document">
-      <div class="content entrance-document__grid">
-        <GuidebookCover />
-        <div>
-          <p class="entrance-section-label">DOCUMENT</p>
-          <h2>資料請求した方へプレゼント</h2>
-          <p>レクサスのプロ講師と卒業生が共同で作った医学部情報誌をお届けします。</p>
-          <a class="button button--red" href="/request-documents/">資料請求</a>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo class="entrance-document" />
 
     <section class="entrance-final-cta">
       <div class="content entrance-final-cta__inner">

@@ -51,8 +51,6 @@ export type VoicePage = {
   videos: VoiceVideo[];
   garden?: VoiceImage;
   interviews: VoiceInterview[];
-  guideTitle: string;
-  guideLead: string;
 };
 
 type HeadingRow = {
@@ -295,10 +293,6 @@ export const getVoicePage = (): VoicePage => {
   const videos = extractVideos(html, images);
   const interviews = extractInterviews(html, images, garden?.pos || 0)
     .filter((interview) => !retiredVoicePaths.includes(interview.href));
-  const guideTitle = headings.find((heading) => heading.text === "資料請求した方へプレゼント")?.text || "資料請求した方へプレゼント";
-  const guideLead =
-    headings.find((heading) => heading.text.includes("レクサスのプロ講師") && heading.tag === "h2")?.text ||
-    "レクサスのプロ講師と、レクサスの卒業生が、共同で作りました。";
 
   return {
     title: "医学部の合格体験記｜逆転合格した卒業生・保護者の声｜レクサスE.C.",
@@ -312,7 +306,5 @@ export const getVoicePage = (): VoicePage => {
     videos,
     garden,
     interviews,
-    guideTitle,
-    guideLead,
   };
 };

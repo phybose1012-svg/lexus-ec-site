@@ -1,6 +1,7 @@
 ---
-import GuidebookCover from "../../../components/site/GuidebookCover.astro";
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import { defaultPageActions } from "../../../data/fixedPages";
+import { guidebook } from "../../../data/guidebookCover";
 import { seo } from "../../../data/home";
 import SiteFooter from "../../../components/site/SiteFooter.astro";
 import SiteHeader from "../../../components/site/SiteHeader.astro";
@@ -366,19 +367,11 @@ const exteriorGallery = [
       </div>
     </section>
 
-    <section class="garden-guide">
-      <div class="content garden-guide__grid">
-        <GuidebookCover />
-        <div>
-          <h3>資料請求した方へプレゼント</h3>
-          <h2>レクサスのプロ講師と卒業生が、共同で作りました。</h2>
-          <p>レクサスガーデンの設備や費用、通学環境については資料請求または個別相談でご確認ください。</p>
-          <div class="garden-guide__actions">
-            {defaultPageActions.map((action) => <a class={`button button--${action.tone}`} href={action.href}>{action.label}</a>)}
-          </div>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo
+      class="garden-guide"
+      note="レクサスガーデンの設備や費用、通学環境については資料請求または個別相談でご確認ください。"
+      secondaryActions={defaultPageActions.filter(({ href }) => href !== guidebook.request.href)}
+    />
   </main>
 
   <script is:inline>

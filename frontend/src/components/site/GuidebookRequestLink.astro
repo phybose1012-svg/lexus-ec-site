@@ -1,14 +1,15 @@
 ---
+import { guidebook } from "../../data/guidebookCover";
 ---
 
 <div class="guidebook-request-dock">
-  <a class="guidebook-request" href="/request-documents/">
+  <a class="guidebook-request" href={guidebook.request.href}>
     <span class="guidebook-request__portrait" aria-hidden="true">
       <img src="/assets/optimized/lexus-kun-guidebook-whitecoat.webp" width="160" height="160" alt="" decoding="async" />
     </span>
     <span class="guidebook-request__text">
-      <strong>2027合格読本</strong>
-      <span>無料で請求</span>
+      <strong>{guidebook.shortTitle}</strong>
+      <span>{guidebook.request.shortLabel}</span>
     </span>
   </a>
   <button class="guidebook-request__close" type="button" aria-label="合格読本のご案内を閉じる" hidden>

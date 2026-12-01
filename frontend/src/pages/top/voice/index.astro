@@ -1,5 +1,6 @@
 ---
 import { seo } from "../../../data/home";
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import VoiceSuccessCard from "../../../components/VoiceSuccessCard.astro";
 import { getVoicePage, type VoiceImage } from "../../../lib/voiceSource";
 import { marqueeThumb } from "../../../lib/marqueeThumb";
@@ -65,11 +66,6 @@ const marqueeRow2 = marqueeItems.filter((_, index) => index % 2 === 1).slice(0, 
 const topLinks = [
   { label: "講師紹介", href: "/top/teacher/", tone: "blue" },
   { label: "理念と沿革", href: "/top/history/", tone: "red" },
-];
-
-const guideActions = [
-  { label: "資料請求", href: "/request-documents/", tone: "red" },
-  { label: "個別説明会", href: "/reservation/", tone: "blue" },
 ];
 
 const successButtonLabels = [
@@ -258,14 +254,11 @@ const successButtonLabels = [
       })();
     </script>
 
-    <section class="voice-guide" aria-labelledby="voice-guide-title">
-      <div class="content voice-guide__inner">
-        <p>{page.guideTitle}</p>
-        <h2 id="voice-guide-title">{page.guideLead}</h2>
-        <div class="fixed-hero__actions">
-          {guideActions.map((action) => <a class={`button button--${action.tone}`} href={action.href}>{action.label}</a>)}
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo
+      class="voice-guide"
+      variant="compact"
+      tone="dark"
+      secondaryActions={[{ label: "個別説明会", href: "/reservation/", tone: "blue" }]}
+    />
   </main>
 </SiteLayout>
