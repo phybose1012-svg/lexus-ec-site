@@ -6,7 +6,7 @@ const { cover } = guidebook;
 
 <figure class="guidebook-mockup" style={`--guidebook-cover-ratio: ${cover.width} / ${cover.height}`}>
   <div class="guidebook-mockup__book">
-    <img class="guidebook-mockup__front" {...cover} loading="lazy" decoding="async" />
+    <img class="guidebook-mockup__front" data-guidebook-cover {...cover} loading="lazy" decoding="async" />
     <div class="guidebook-mockup__pages" aria-hidden="true"></div>
   </div>
 </figure>

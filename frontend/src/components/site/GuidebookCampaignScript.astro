@@ -1,0 +1,56 @@
+<style is:global>
+  [data-guidebook-promo][hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  import { guidebookCampaignPath, normalizeGuidebookArticlePath, validateGuidebookCampaign } from "../../lib/guidebookCampaign";
+
+  const settings = async () => {
+    const response = await fetch(guidebookCampaignPath, { cache: "no-store" });
+    if (!response.ok) return null;
+    return validateGuidebookCampaign((await response.json()).settings);
+  };
+
+  const applyCampaign = async () => {
+    const nodes = document.querySelectorAll<HTMLElement>("[data-guidebook-promo]");
+    if (nodes.length === 0 || !window.location.hostname.endsWith(".lexus-ec.pages.dev")) return;
+    const config = await settings().catch(() => null);
+    if (!config) return;
+
+    for (const node of nodes) {
+      const article = node.dataset.guidebookArticle;
+      if (!config.enabled || (article && config.excludedArticles.includes(normalizeGuidebookArticlePath(article) ?? ""))) {
+        node.hidden = true;
+        continue;
+      }
+      const selectorCopy = {
+        "[data-guidebook-title]": node.dataset.guidebookAnnounce === "true" ? `${config.title}が完成しました！` : config.title,
+        "[data-guidebook-description]": config.description,
+        "[data-guidebook-notice]": config.notice,
+        "[data-guidebook-badge]": config.badge,
+        "[data-guidebook-button]": config.buttonLabel,
+        "[data-guidebook-short-title]": config.shortTitle,
+        "[data-guidebook-short-label]": config.shortLabel,
+      };
+      for (const [selector, value] of Object.entries(selectorCopy)) {
+        const part = node.querySelector(selector);
+        if (part && part.textContent !== value) part.textContent = value;
+      }
+      for (const image of node.querySelectorAll<HTMLImageElement>("[data-guidebook-cover]")) {
+        image.setAttribute("src", config.cover.src);
+        image.alt = config.cover.alt;
+        image.width = config.cover.width;
+        image.height = config.cover.height;
+        image.closest<HTMLElement>(".guidebook-mockup")?.style.setProperty("--guidebook-cover-ratio", `${config.cover.width} / ${config.cover.height}`);
+      }
+      if (node.dataset.guidebookDismissed !== "true") node.hidden = false;
+    }
+  };
+
+  void applyCampaign();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) void applyCampaign();
+  });
+</script>

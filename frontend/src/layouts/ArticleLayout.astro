@@ -241,6 +241,7 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
         <div class="article-content">
           <slot />
         </div>
+        {!hasAdmissionsTabs && <slot name="article-end" />}
       </article>
 
       {!hasAdmissionsTabs && <aside class="article-sidebar">
@@ -264,5 +265,6 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
     </div>
     {isOsakaikaTabs && <OsakaikaAdmissionsTabs />}
     {isPrivateTabs && <PrivateAdmissionsTabs />}
+    {hasAdmissionsTabs && <slot name="article-end" />}
   </main>
 </SiteLayout>

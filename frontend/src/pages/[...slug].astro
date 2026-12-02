@@ -1,4 +1,6 @@
 ---
+import GuidebookPromo from "../components/site/GuidebookPromo.astro";
+import { hasEmbeddedGuidebookPromo } from "../lib/guidebookCampaign";
 import LeadForm from "../components/fixed/LeadForm.astro";
 import { defaultPageActions } from "../data/fixedPages";
 import { seo } from "../data/home";
@@ -262,6 +264,11 @@ const needsFixedSourceH1 = !page.form && !premierPlan && !genekiPlan && !isLegal
     ) : (
       <Fragment set:html={articleContentHtml} />
     )}
+    <Fragment slot="article-end">
+      {!hasEmbeddedGuidebookPromo(articleContentHtml) && (
+        <GuidebookPromo class="article-guidebook" articlePath={post.path} />
+      )}
+    </Fragment>
   </ArticleLayout>
 ) : (
 <SiteLayout title={page.title} description={page.description} canonical={page.canonical} ogImage={seo.ogImage}>

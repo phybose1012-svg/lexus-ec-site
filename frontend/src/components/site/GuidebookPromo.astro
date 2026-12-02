@@ -1,5 +1,6 @@
 ---
 import { guidebook, guidebookDelivery } from "../../data/guidebookCover";
+import GuidebookCampaignScript from "./GuidebookCampaignScript.astro";
 import GuidebookCover from "./GuidebookCover.astro";
 
 interface Props {
@@ -7,11 +8,12 @@ interface Props {
   variant?: "full" | "compact" | "form";
   tone?: "light" | "dark";
   announce?: boolean;
+  articlePath?: string;
   note?: string;
   secondaryActions?: ReadonlyArray<{ label: string; href: string; tone: string }>;
 }
 
-const { class: sectionClass, variant = "full", tone = "light", announce = false, note, secondaryActions = [] } = Astro.props;
+const { class: sectionClass, variant = "full", tone = "light", announce = false, articlePath, note, secondaryActions = [] } = Astro.props;
 const isForm = variant === "form";
 const Heading = isForm ? "p" : "h2";
 ---
@@ -19,24 +21,28 @@ const Heading = isForm ? "p" : "h2";
 <section
   class:list={["guidebook-promo", `guidebook-promo--${variant}`, sectionClass, { "guidebook-promo--dark": tone === "dark" }]}
   aria-labelledby="guidebook-promo-title"
+  data-guidebook-promo
+  data-guidebook-announce={announce ? "true" : undefined}
+  data-guidebook-article={articlePath}
+  hidden={import.meta.env.CF_PAGES_BRANCH === "staging"}
 >
   <div class:list={["guidebook-promo__inner", { content: !isForm }]}>
     {variant !== "compact" && (
       <div class="guidebook-promo__visual">
-        <span class="guidebook-promo__badge">{guidebook.request.badge}</span>
+        <span class="guidebook-promo__badge" data-guidebook-badge>{guidebook.request.badge}</span>
         {isForm
-          ? <img class="guidebook-promo__thumbnail" {...guidebook.cover} loading="lazy" decoding="async" />
+          ? <img class="guidebook-promo__thumbnail" data-guidebook-cover {...guidebook.cover} loading="lazy" decoding="async" />
           : <GuidebookCover />}
       </div>
     )}
     <div class="guidebook-promo__copy">
-      <Heading class="guidebook-promo__title" id="guidebook-promo-title">{announce ? `${guidebook.title}が完成しました！` : guidebook.title}</Heading>
-      {!isForm && <p class="guidebook-promo__description">{guidebook.description}</p>}
-      <p class="guidebook-promo__notice">{isForm ? guidebookDelivery.notice : guidebook.request.notice}</p>
+      <Heading class="guidebook-promo__title" id="guidebook-promo-title" data-guidebook-title>{announce ? `${guidebook.title}が完成しました！` : guidebook.title}</Heading>
+      {!isForm && <p class="guidebook-promo__description" data-guidebook-description>{guidebook.description}</p>}
+      <p class="guidebook-promo__notice" data-guidebook-notice={!isForm ? "" : undefined}>{isForm ? guidebookDelivery.notice : guidebook.request.notice}</p>
       {note && <p class="guidebook-promo__note">{note}</p>}
       {!isForm && (
         <div class="guidebook-promo__actions">
-          <a class="button button--red" href={guidebook.request.href}>{guidebook.request.label}</a>
+          <a class="button button--red" href={guidebook.request.href} data-guidebook-button>{guidebook.request.label}</a>
           {secondaryActions.map(({ label, href, tone }) => (
             <a class={`button button--${tone}`} href={href}>{label}</a>
           ))}
@@ -45,6 +51,7 @@ const Heading = isForm ? "p" : "h2";
     </div>
   </div>
 </section>
+<GuidebookCampaignScript />
 
 <style>
   .guidebook-promo {
@@ -65,6 +72,25 @@ const Heading = isForm ? "p" : "h2";
 
   .guidebook-promo--full .guidebook-promo__inner {
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+
+  .article-guidebook {
+    width: min(100% - 2rem, 56rem);
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    padding: clamp(0.85rem, 3vw, 1.75rem);
+    border: 1px solid #ead9bd;
+    border-radius: 0.75rem;
+    background: #fff7e9;
+  }
+
+  .article-guidebook.guidebook-promo--full .guidebook-promo__inner {
+    width: 100%;
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  }
+
+  .article-guidebook .guidebook-promo__visual {
+    width: min(100%, 175px);
+    justify-self: center;
   }
 
   .guidebook-promo__visual {
@@ -169,7 +195,8 @@ const Heading = isForm ? "p" : "h2";
   }
 
   @media (max-width: 680px) {
-    .guidebook-promo--full .guidebook-promo__inner {
+    .guidebook-promo--full .guidebook-promo__inner,
+    .article-guidebook.guidebook-promo--full .guidebook-promo__inner {
       grid-template-columns: minmax(0, 1fr);
     }
   }

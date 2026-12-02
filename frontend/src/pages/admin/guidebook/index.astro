@@ -1,0 +1,215 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { defaultGuidebookCampaign as defaults } from "../../../lib/guidebookCampaign";
+
+if (import.meta.env.CF_PAGES_BRANCH === "main") return Astro.redirect("/", 302);
+---
+
+<AdminLayout title="読本PRの管理 | LEXUS E.C." active="guidebook">
+  <section class="admin-page-head">
+    <div>
+      <h1>読本PRの管理</h1>
+      <p>投稿末尾、トップページ、資料請求フォーム手前などの読本PRをまとめて更新できます。</p>
+    </div>
+  </section>
+
+  <form id="guidebook-settings" class="admin-panel" method="post">
+    <fieldset id="guidebook-fields" disabled>
+      <legend>掲載設定</legend>
+      <label class="toggle"><input name="enabled" type="checkbox" checked /> 読本PRを表示する</label>
+      <div class="fields">
+        <label>読本のタイトル <input name="title" maxlength="100" value={defaults.title} required /></label>
+        <label>表紙の上の文言 <input name="badge" maxlength="40" value={defaults.badge} required /></label>
+        <label class="wide">紹介文 <textarea name="description" rows="3" maxlength="650" required>{defaults.description}</textarea></label>
+        <label>無料送付の案内 <input name="notice" maxlength="170" value={defaults.notice} required /></label>
+        <label>ボタンの文言 <input name="buttonLabel" maxlength="36" value={defaults.buttonLabel} required /></label>
+        <label>追従バナーのタイトル <input name="shortTitle" maxlength="20" value={defaults.shortTitle} required /></label>
+        <label>追従バナーのボタン <input name="shortLabel" maxlength="22" value={defaults.shortLabel} required /></label>
+        <label class="wide">掲載しない投稿のURLパス（1行に1件） <textarea name="excludedArticles" rows="3" placeholder="/sample-article/"></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset id="guidebook-cover-fields" disabled>
+      <legend>表紙</legend>
+      <div class="fields">
+        <label>画像ファイル（WebP・JPEG・PNG、1 MiBまで） <input name="coverUpload" type="file" accept="image/webp,image/jpeg,image/png" /></label>
+        <label>表紙の説明（代替テキスト） <input name="coverAlt" maxlength="200" value={defaults.cover.alt} required /></label>
+      </div>
+      <img id="guidebook-cover-preview" {...defaults.cover} />
+    </fieldset>
+
+    <div class="save">
+      <label>管理用トークン <input name="token" type="password" autocomplete="off" required disabled /></label>
+      <button type="submit" class="button button--red" disabled>全掲載先に反映</button>
+      <p id="guidebook-save-status" role="status">読本PRの設定を読み込んでいます。</p>
+    </div>
+  </form>
+</AdminLayout>
+
+<script>
+  import { guidebookCampaignPath, validateGuidebookCampaign, type GuidebookCampaign } from "../../../lib/guidebookCampaign";
+
+  const form = document.querySelector<HTMLFormElement>("#guidebook-settings")!;
+  const status = document.querySelector<HTMLElement>("#guidebook-save-status")!;
+  const preview = document.querySelector<HTMLImageElement>("#guidebook-cover-preview")!;
+  const fileInput = form.elements.namedItem("coverUpload") as HTMLInputElement;
+  const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const fieldsets = form.querySelectorAll("fieldset");
+  const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  let version: string;
+  let cover: GuidebookCampaign["cover"];
+  let localPreview: string | undefined;
+  let coverRead: Promise<{ mime: string; data: string; width: number; height: number } | null> = Promise.resolve(null);
+
+  function showCover(src: string) {
+    if (localPreview && src !== localPreview) {
+      URL.revokeObjectURL(localPreview);
+      localPreview = undefined;
+    }
+    preview.src = src;
+  }
+
+  function showSettings(settings: GuidebookCampaign) {
+    input("enabled").checked = settings.enabled;
+    for (const name of ["title", "description", "notice", "badge", "buttonLabel", "shortTitle", "shortLabel"] as const) input(name).value = settings[name];
+    input("excludedArticles").value = settings.excludedArticles.join("\n");
+    input("coverAlt").value = settings.cover.alt;
+    cover = settings.cover;
+    showCover(cover.src);
+    preview.alt = cover.alt;
+  }
+
+  async function readFile(file: File) {
+    if (!["image/webp", "image/jpeg", "image/png"].includes(file.type) || file.size > 1024 * 1024) {
+      throw new Error("表紙は1 MiB以下のWebP、JPEG、PNGを指定してください。");
+    }
+    const image = await createImageBitmap(file);
+    const { width, height } = image;
+    image.close();
+    if (Math.max(width, height) > 4096) throw new Error("表紙は縦横ともに4096ピクセル以下にしてください。");
+    const data = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(",")[1]);
+      reader.onerror = () => reject(new Error("表紙画像を読み込めませんでした。"));
+      reader.readAsDataURL(file);
+    });
+    return { mime: file.type, data, width, height };
+  }
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files?.[0];
+    fileInput.setCustomValidity("");
+    showCover(cover.src);
+    coverRead = file ? readFile(file).then((upload) => {
+      if (fileInput.files?.[0] === file) {
+        localPreview = URL.createObjectURL(file);
+        showCover(localPreview);
+      }
+      return upload;
+    }).catch((error) => {
+      if (fileInput.files?.[0] === file) {
+        fileInput.setCustomValidity(error instanceof Error ? error.message : "表紙画像を読み込めませんでした。");
+        fileInput.reportValidity();
+      }
+      return null;
+    }) : Promise.resolve(null);
+  });
+
+  async function load() {
+    try {
+      const response = await fetch(guidebookCampaignPath, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const current = await response.json();
+      const settings = validateGuidebookCampaign(current.settings);
+      if (!settings || typeof current.version !== "string") throw new Error();
+      version = current.version;
+      showSettings(settings);
+      if (!current.editable) {
+        status.textContent = "保存先または管理用トークンがステージングに設定されていません。";
+        return;
+      }
+      for (const fields of fieldsets) fields.disabled = false;
+      input("token").disabled = false;
+      button.disabled = false;
+      status.textContent = "「全掲載先に反映」を押すと、表示設定、文言、表紙がまとめて更新されます。";
+    } catch {
+      status.textContent = "読本PRの設定を取得できませんでした。ページを開き直してください。";
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    for (const fields of fieldsets) fields.disabled = true;
+    status.textContent = "変更を反映しています。";
+    try {
+      const coverUpload = await coverRead;
+      if (fileInput.files?.length && !coverUpload) throw new Error("表紙画像を確認してください。");
+      const settings = validateGuidebookCampaign({
+        enabled: input("enabled").checked,
+        title: input("title").value,
+        description: input("description").value,
+        notice: input("notice").value,
+        badge: input("badge").value,
+        buttonLabel: input("buttonLabel").value,
+        shortTitle: input("shortTitle").value,
+        shortLabel: input("shortLabel").value,
+        excludedArticles: input("excludedArticles").value.split(/\r?\n/).map((path) => path.trim()).filter(Boolean),
+        cover: {
+          src: cover.src,
+          alt: input("coverAlt").value,
+          width: coverUpload?.width ?? cover.width,
+          height: coverUpload?.height ?? cover.height,
+        },
+      });
+      if (!settings) throw new Error("入力内容を確認してください。掲載しない投稿は /sample-article/ の形式で入力してください。");
+      const response = await fetch(guidebookCampaignPath, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${input("token").value.trim()}` },
+        body: JSON.stringify({ settings, coverUpload: coverUpload ?? undefined, expectedVersion: version }),
+      });
+      const published = await response.json();
+      if (!response.ok) throw new Error(published.error || "変更を保存できませんでした。");
+      version = published.version;
+      showSettings(published.settings);
+      fileInput.value = "";
+      coverRead = Promise.resolve(null);
+      status.textContent = settings.enabled ? "変更を保存しました。各掲載先への反映には少し時間がかかる場合があります。" : "一括非表示を保存しました。各掲載先への反映には少し時間がかかる場合があります。";
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : "変更を保存できませんでした。";
+    } finally {
+      for (const fields of fieldsets) fields.disabled = false;
+      button.disabled = false;
+    }
+  });
+
+  void load();
+</script>
+
+<style>
+  #guidebook-settings {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+  }
+  fieldset { min-width: 0; padding: 1rem; border: 1px solid #d5dce4; border-radius: 0.5rem; }
+  legend { padding-inline: 0.5rem; font-weight: 700; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  label { display: grid; gap: 0.3rem; }
+  label.toggle { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+  input:not([type="checkbox"]), textarea {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #aeb8c6;
+    border-radius: 0.3rem;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+  }
+  .wide { grid-column: 1 / -1; }
+  #guidebook-cover-preview { display: block; width: min(100%, 130px); height: auto; margin-top: 1rem; }
+  .save { display: grid; gap: 0.75rem; justify-items: start; }
+  .save label { width: min(100%, 25rem); }
+  .save button { min-height: 44px; }
+</style>

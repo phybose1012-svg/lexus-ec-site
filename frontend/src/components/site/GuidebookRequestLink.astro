@@ -1,21 +1,23 @@
 ---
 import { guidebook } from "../../data/guidebookCover";
+import GuidebookCampaignScript from "./GuidebookCampaignScript.astro";
 ---
 
-<div class="guidebook-request-dock">
+<div class="guidebook-request-dock" data-guidebook-promo hidden={import.meta.env.CF_PAGES_BRANCH === "staging"}>
   <a class="guidebook-request" href={guidebook.request.href}>
     <span class="guidebook-request__portrait" aria-hidden="true">
       <img src="/assets/optimized/lexus-kun-guidebook-whitecoat.webp" width="160" height="160" alt="" decoding="async" />
     </span>
     <span class="guidebook-request__text">
-      <strong>{guidebook.shortTitle}</strong>
-      <span>{guidebook.request.shortLabel}</span>
+      <strong data-guidebook-short-title>{guidebook.shortTitle}</strong>
+      <span data-guidebook-short-label>{guidebook.request.shortLabel}</span>
     </span>
   </a>
   <button class="guidebook-request__close" type="button" aria-label="合格読本のご案内を閉じる" hidden>
     <span aria-hidden="true">×</span>
   </button>
 </div>
+<GuidebookCampaignScript />
 
 <script>
   const dock = document.querySelector<HTMLElement>(".guidebook-request-dock");
@@ -24,6 +26,7 @@ import { guidebook } from "../../data/guidebookCover";
   if (dock && closeButton) {
     closeButton.hidden = false;
     closeButton.addEventListener("click", () => {
+      dock.dataset.guidebookDismissed = "true";
       dock.hidden = true;
       const main = dock.nextElementSibling;
       if (main instanceof HTMLElement) {
