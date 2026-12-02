@@ -3,6 +3,7 @@ import {
   unifiedAdmissionPlanningMetadata2027 as admissionPlanningMetadata2027,
   unifiedAdmissionPlanningRoutes2027 as admissionPlanningRoutes2027,
 } from "../../data/unifiedAdmissionPlanning2027";
+import "../../styles/admission-planner-print.css";
 
 const universities = [
   ...new Map(
@@ -44,12 +45,26 @@ const plannerPayload = JSON.stringify({
         type="button"
         class="admissions-print-button"
         data-print-section="planner"
-        data-print-title="2027年度 私立医学部 受験大学プラン"
+        aria-haspopup="dialog"
+        aria-controls="planner-print-dialog"
         hidden
       >
         このプランを印刷
       </button>
     </header>
+
+    <dialog id="planner-print-dialog" class="admissions-planner-print-dialog" aria-labelledby="planner-print-title" data-planner-print-dialog>
+      <h3 id="planner-print-title">印刷形式を選ぶ</h3>
+      <div class="admissions-planner-print-options">
+        <button type="button" data-planner-print-format="detail">
+          <strong>縦型の日程表</strong><span>A4縦 · 月初から月末までの日付と予定の詳細</span>
+        </button>
+        <button type="button" data-planner-print-format="month">
+          <strong>月間カレンダー</strong><span>A4横 · ひと月のカレンダーと全日程一覧</span>
+        </button>
+      </div>
+      <form method="dialog"><button type="submit">閉じる</button></form>
+    </dialog>
 
     <noscript><p>プランの作成・保存にはJavaScriptが必要です。日程一覧は上のリンクから確認できます。</p></noscript>
 
@@ -223,6 +238,7 @@ const plannerPayload = JSON.stringify({
   } from "../../lib/admissionPlannerEngine";
   import type { AdmissionPlanningRoute2027 } from "../../data/admissionPlanning2027";
   import { restorePlannerFlow, movePlannerFlow, invalidatePlannerFlow } from "../../lib/admissionPlannerFlow";
+  import { plannerPrintImages, renderPlannerPrint, type PlannerPrintFormat } from "../../lib/admissionPlannerPrint";
 
   type PlannerPayload = {
     metadata: { academicYear: number; lastVerified: string };
@@ -347,6 +363,17 @@ const plannerPayload = JSON.stringify({
     let goal: PlannerGoal = "priority";
     let selections: StoredPlan["selections"] = [];
     let flow = restorePlannerFlow(undefined, false);
+    let printResult: AdmissionPlanResult | undefined;
+    let printDocument: HTMLElement | undefined;
+    let imageLoading: Promise<unknown> | undefined;
+    const printButton = root.querySelector<HTMLButtonElement>("[data-print-section='planner']");
+    const printDialog = root.querySelector<HTMLDialogElement>("[data-planner-print-dialog]");
+
+    const loadPrintImages = () => imageLoading ??= Promise.all(plannerPrintImages.map((src) => {
+      const image = new Image();
+      image.src = src;
+      return image.decode().catch(() => undefined);
+    }));
 
     const selectableFirstExamGroups = (route: AdmissionPlanningRoute2027) =>
       route.examGroups.filter(
@@ -690,8 +717,7 @@ const plannerPayload = JSON.stringify({
       root.querySelectorAll<HTMLButtonElement>("[data-planner-next], [data-planner-generate]").forEach((button) => {
         button.disabled = selections.length === 0;
       });
-      const printButton = root.querySelector<HTMLButtonElement>("[data-print-section]");
-      if (printButton) printButton.hidden = flow.step !== 4;
+      if (printButton) printButton.hidden = flow.step !== 4 || !printResult;
       const hint = root.querySelector<HTMLElement>("[data-planner-selection-hint]");
       const isFull = selections.length >= MAX_SELECTIONS;
       addUniversity.hidden = selections.length === 0 || isFull;
@@ -733,6 +759,7 @@ const plannerPayload = JSON.stringify({
 
     const markChanged = () => {
       flow = invalidatePlannerFlow(flow, selections.length > 0);
+      printResult = undefined;
       summary.innerHTML = "";
       calendar.innerHTML = "";
       calendarSection.hidden = true;
@@ -746,6 +773,8 @@ const plannerPayload = JSON.stringify({
         selections.flatMap((selection) => Object.entries(selection.firstExamDates ?? {})),
       );
       const result = planAdmissionRoutes(payload.routes, selections, goal, firstExamChoices);
+      printResult = result;
+      void loadPrintImages();
       renderSummary(result);
       renderCalendar(result);
       navigate(4, true);
@@ -895,6 +924,7 @@ const plannerPayload = JSON.stringify({
       if (target.closest("[data-planner-reset]")) {
         selections = [];
         goal = "priority";
+        printResult = undefined;
         flow = restorePlannerFlow(undefined, false);
         summary.innerHTML = "";
         calendar.innerHTML = "";
@@ -912,16 +942,36 @@ const plannerPayload = JSON.stringify({
     restore();
     render();
 
-    const preparePrint = () => {
-      if (flow.step !== 4) return;
-      root.classList.add("is-print-target");
-      document.body.classList.add("is-printing-admissions-section");
+    const preparePrint = (format: PlannerPrintFormat) => {
+      if (flow.step !== 4 || !printResult || !root.isConnected || printDocument) return false;
+      const paper = document.createElement("div");
+      paper.className = "planner-print-document";
+      paper.setAttribute("aria-hidden", "true");
+      document.body.append(paper);
+      renderPlannerPrint(paper, printResult, payload.metadata.academicYear, format);
+      printDocument = paper;
+      document.body.classList.add("is-printing-admission-planner");
+      return true;
     };
-    root.querySelector("[data-print-section]")?.addEventListener("click", () => { if (flow.step === 4) { preparePrint(); window.print(); } });
-    window.addEventListener("beforeprint", preparePrint);
+
+    printButton?.addEventListener("click", () => {
+      if (flow.step === 4 && printResult && printDialog && !printDialog.open) printDialog.showModal();
+    });
+    printDialog?.querySelectorAll<HTMLButtonElement>("[data-planner-print-format]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const format = button.dataset.plannerPrintFormat;
+        if (format !== "detail" && format !== "month") return;
+        printDialog?.close();
+        await Promise.race([loadPrintImages(), new Promise<void>((resolve) => window.setTimeout(resolve, 900))]);
+        if (preparePrint(format)) window.print();
+      });
+    });
+    window.addEventListener("beforeprint", () => { preparePrint("detail"); });
     window.addEventListener("afterprint", () => {
-      root.classList.remove("is-print-target");
-      document.body.classList.remove("is-printing-admissions-section");
+      if (!printDocument) return;
+      printDocument.remove();
+      printDocument = undefined;
+      document.body.classList.remove("is-printing-admission-planner");
     });
   });
 </script>
