@@ -18,10 +18,9 @@ const localFormAttrs = configuredEndpoint ? {} : { "data-local-form": "pending" 
 <BaseLayout title={title} description={description} canonical="https://lexus-ec.com/request-documents/" ogImage={seo.ogImage}>
   <SiteHeader />
   <main class="minimal-form-page request-doc-page">
-    <section class="request-doc-intro" aria-label="資料請求フォーム案内">
-      <div class="logo-strip logo-strip--top" aria-hidden="true"></div>
-      <p data-admin-editable="request.intro">必要事項を入力して<br />送信してください。</p>
-    </section>
+    <div class="request-doc-intro" aria-hidden="true">
+      <div class="logo-strip logo-strip--top"></div>
+    </div>
 
     <section class="google-form-lite" aria-label="資料請求フォーム">
       <GuidebookPromo variant="form" />
