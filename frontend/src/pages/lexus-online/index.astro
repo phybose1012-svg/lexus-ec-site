@@ -1,4 +1,5 @@
 ---
+import GuidebookRequestLink from "../../components/site/GuidebookRequestLink.astro";
 import { seo } from "../../data/home";
 import SiteFooter from "../../components/site/SiteFooter.astro";
 import { lexusOnlineDetailPages } from "../../data/lexusOnlineDetails";
@@ -313,6 +314,7 @@ const faqs = [
     <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
   </Fragment>
 
+  <GuidebookRequestLink onlineHeader />
   <main class="lo-page">
     <nav class="lo-fixed-nav" aria-label="Lexus Online ページナビゲーション">
       <div class="content">

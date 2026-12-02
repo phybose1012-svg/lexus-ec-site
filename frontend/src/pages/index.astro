@@ -1,4 +1,5 @@
 ---
+import GuidebookRequestLink from "../components/site/GuidebookRequestLink.astro";
 import GuidebookPromo from "../components/site/GuidebookPromo.astro";
 import MobileMenuScript from "../components/site/MobileMenuScript.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -206,6 +207,7 @@ const headerNavGroups = navGroups.filter((group) => group.links[0]?.href !== "/l
   </nav>
 
   <MobileMenuScript />
+  <GuidebookRequestLink />
 
   <main>
     <section class="premium-hero" aria-labelledby="premium-hero-title">

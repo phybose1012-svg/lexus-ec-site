@@ -1,9 +1,18 @@
 ---
 import { guidebook } from "../../data/guidebookCover";
+
+interface Props {
+  onlineHeader?: boolean;
+}
+
+const { onlineHeader = false } = Astro.props;
+const href = Astro.url.pathname.replace(/\/$/, "") === guidebook.request.href.replace(/\/$/, "")
+  ? "#guidebook-delivery"
+  : guidebook.request.href;
 ---
 
-<div class="guidebook-request-dock">
-  <a class="guidebook-request" href={guidebook.request.href}>
+<div class="guidebook-request-dock" data-online-header={onlineHeader || undefined}>
+  <a class="guidebook-request" href={href}>
     <span class="guidebook-request__portrait" aria-hidden="true">
       <img src="/assets/optimized/lexus-kun-guidebook-whitecoat.webp" width="160" height="160" alt="" decoding="async" />
     </span>
@@ -22,12 +31,21 @@ import { guidebook } from "../../data/guidebookCover";
   const closeButton = dock?.querySelector<HTMLButtonElement>(".guidebook-request__close");
 
   if (dock && closeButton) {
+    const onlineNav = dock.hasAttribute("data-online-header")
+      ? document.querySelector(".lo-fixed-nav, .lo-detail-nav")
+      : null;
+    if (onlineNav) {
+      const updateTop = () => dock.style.setProperty("--guidebook-online-top", `${onlineNav.getBoundingClientRect().bottom}px`);
+      updateTop();
+      new ResizeObserver(updateTop).observe(onlineNav);
+    }
+
     closeButton.hidden = false;
     closeButton.addEventListener("click", () => {
       dock.hidden = true;
-      const main = dock.nextElementSibling;
-      if (main instanceof HTMLElement) {
-        main.tabIndex = -1;
+      const main = document.querySelector("main");
+      if (main) {
+        if (!main.hasAttribute("tabindex")) main.tabIndex = -1;
         main.focus({ preventScroll: true });
       }
     });
@@ -50,6 +68,10 @@ import { guidebook } from "../../data/guidebookCover";
     :global(html.mobile-menu-open) .guidebook-request-dock {
       visibility: hidden;
     }
+  }
+
+  .guidebook-request-dock[data-online-header] {
+    inset-block-start: var(--guidebook-online-top, 96px);
   }
 
   .guidebook-request {

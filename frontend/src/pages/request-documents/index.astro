@@ -38,7 +38,7 @@ const localFormAttrs = configuredEndpoint ? {} : { "data-local-form": "pending" 
         <p class="google-form-lite__required"><em>*</em> は必須項目です</p>
 
         <div class="google-question">
-          <fieldset class="guidebook-delivery">
+          <fieldset class="guidebook-delivery" id="guidebook-delivery" tabindex="-1">
             <legend>{guidebookDelivery.label} <em aria-hidden="true">*</em></legend>
             <div class="guidebook-delivery__choices">
               {guidebookDelivery.choices.map((choice) => (
@@ -150,6 +150,7 @@ const localFormAttrs = configuredEndpoint ? {} : { "data-local-form": "pending" 
 
 <style>
   .guidebook-delivery {
+    scroll-margin-top: 165px;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
