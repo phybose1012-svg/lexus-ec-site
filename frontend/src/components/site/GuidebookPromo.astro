@@ -6,11 +6,12 @@ interface Props {
   class?: string;
   variant?: "full" | "compact" | "form";
   tone?: "light" | "dark";
+  announce?: boolean;
   note?: string;
   secondaryActions?: ReadonlyArray<{ label: string; href: string; tone: string }>;
 }
 
-const { class: sectionClass, variant = "full", tone = "light", note, secondaryActions = [] } = Astro.props;
+const { class: sectionClass, variant = "full", tone = "light", announce = false, note, secondaryActions = [] } = Astro.props;
 const isForm = variant === "form";
 const Heading = isForm ? "p" : "h2";
 ---
@@ -29,7 +30,7 @@ const Heading = isForm ? "p" : "h2";
       </div>
     )}
     <div class="guidebook-promo__copy">
-      <Heading class="guidebook-promo__title" id="guidebook-promo-title">{guidebook.title}</Heading>
+      <Heading class="guidebook-promo__title" id="guidebook-promo-title">{announce ? `${guidebook.title}が完成しました！` : guidebook.title}</Heading>
       {!isForm && <p class="guidebook-promo__description">{guidebook.description}</p>}
       <p class="guidebook-promo__notice">{isForm ? guidebookDelivery.notice : guidebook.request.notice}</p>
       {note && <p class="guidebook-promo__note">{note}</p>}
