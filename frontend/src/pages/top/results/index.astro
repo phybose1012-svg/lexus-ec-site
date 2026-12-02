@@ -1,4 +1,5 @@
 ---
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import SectionHeading from "../../../components/SectionHeading.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
@@ -13,7 +14,6 @@ const images = {
   representative: "/assets/legacy/wp-content/uploads/2025/02/島内T-e1725539542904.jpg",
   mascot: "/assets/legacy/wp-content/uploads/2025/02/新レクサスくん-指さし-2_20240826143701-899x1024.png",
   garden: "/assets/legacy/wp-content/uploads/2026/01/レクサス専用寮外観-1024x651.jpg",
-  guide: "/assets/legacy/wp-content/uploads/2025/11/PR用見本2026-1024x1024.jpg",
   studentSato: "/assets/legacy/wp-content/uploads/2024/09/sato.jpg",
   studentAzukihara: "/assets/legacy/wp-content/uploads/2024/09/2019_18img5-e1730739513538.jpg",
   studentKakizaki: "/assets/legacy/wp-content/uploads/2026/03/柿崎-2024-東北医科薬科など.jpg",
@@ -340,17 +340,6 @@ const conditions = [
       </div>
     </section>
 
-    <section class="results-guide">
-      <div class="content results-guide__grid">
-        <img src={images.guide} alt="医学部合格読本 2026" width="800" height="800" loading="lazy" decoding="async" />
-        <div>
-          <h3>資料請求した方へプレゼント</h3>
-          <h2>レクサスのプロ講師と、 レクサスの卒業生が、共同で作りました。</h2>
-          <div class="fixed-hero__actions">
-            <a class="button button--red" href="/request-documents/">資料請求</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo class="results-guide" />
   </main>
 </SiteLayout>

@@ -1,4 +1,6 @@
 ---
+import GuidebookRequestLink from "../../../components/site/GuidebookRequestLink.astro";
+import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import { seo } from "../../../data/home";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 
@@ -15,7 +17,6 @@ const images = {
   passChart: "/assets/legacy/wp-content/uploads/2024/11/2-1024x1024.jpg",
   dormitory: "/assets/legacy/wp-content/uploads/2024/11/1201-2018入学案内_本文-1-698x1024.jpg",
   lineSystem: "/assets/legacy/wp-content/uploads/2024/11/検索システム-LINE用-1024x691.png",
-  guide: "/assets/legacy/wp-content/uploads/2025/11/PR用見本2026-1024x1024.jpg",
 };
 
 const quickLinks = [
@@ -210,6 +211,7 @@ const timeline = [
 ---
 
 <SiteLayout title={title} description={description} canonical="https://lexus-ec.com/top/history/" ogImage={seo.ogImage}>
+  <GuidebookRequestLink />
   <main class="history-page">
     <section class="history-hero">
       <div class="content history-hero__inner">
@@ -285,18 +287,6 @@ const timeline = [
       </div>
     </section>
 
-    <section class="history-guide">
-      <div class="content history-guide__grid">
-        <img src={images.guide} alt="医学部合格読本 2026" width="800" height="800" loading="lazy" decoding="async" />
-        <div>
-          <h3>資料請求した方へプレゼント</h3>
-          <h2>レクサスのプロ講師と、 レクサスの卒業生が、共同で作りました。</h2>
-          <p>医学部入試を知り尽くした講師陣と、実際に合格を勝ち取った卒業生の視点を合わせ、受験生が迷わず準備できる情報をまとめています。</p>
-          <div class="fixed-hero__actions">
-            <a class="button button--red" href="/request-documents/">資料請求</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo class="history-guide" tone="dark" />
   </main>
 </SiteLayout>

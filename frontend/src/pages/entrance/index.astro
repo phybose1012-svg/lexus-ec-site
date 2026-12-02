@@ -1,4 +1,5 @@
 ---
+import GuidebookPromo from "../../components/site/GuidebookPromo.astro";
 import { seo } from "../../data/home";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
@@ -12,7 +13,6 @@ const images = {
   flow: "/assets/legacy/wp-content/uploads/2025/05/入学までの流れ-1-777x1024.jpg",
   mascot: "/assets/legacy/wp-content/uploads/2025/02/新レクサスくん-指さし-2_20240826143701-899x1024.png",
   garden: "/assets/legacy/wp-content/uploads/2025/02/レクサスガーデン-1-04.jpg",
-  guide: "/assets/legacy/wp-content/uploads/2025/10/読本-2026.jpg",
 };
 
 const steps = [
@@ -127,17 +127,7 @@ const steps = [
       </div>
     </section>
 
-    <section class="entrance-document">
-      <div class="content entrance-document__grid">
-        <img src={images.guide} alt="医学部合格読本 2026" width="920" height="920" loading="lazy" decoding="async" />
-        <div>
-          <p class="entrance-section-label">DOCUMENT</p>
-          <h2>資料請求した方へプレゼント</h2>
-          <p>レクサスのプロ講師と卒業生が共同で作った医学部情報誌をお届けします。</p>
-          <a class="button button--red" href="/request-documents/">資料請求</a>
-        </div>
-      </div>
-    </section>
+    <GuidebookPromo class="entrance-document" />
 
     <section class="entrance-final-cta">
       <div class="content entrance-final-cta__inner">

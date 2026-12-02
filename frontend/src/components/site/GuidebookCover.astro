@@ -1,0 +1,77 @@
+---
+import { guidebook } from "../../data/guidebookCover";
+
+const { cover } = guidebook;
+---
+
+<figure class="guidebook-mockup" style={`--guidebook-cover-ratio: ${cover.width} / ${cover.height}`}>
+  <div class="guidebook-mockup__book">
+    <img class="guidebook-mockup__front" {...cover} loading="lazy" decoding="async" />
+    <div class="guidebook-mockup__pages" aria-hidden="true"></div>
+  </div>
+</figure>
+
+<style>
+  .guidebook-mockup {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(300px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 8px;
+    background: #fff;
+    container-type: inline-size;
+  }
+
+  .guidebook-mockup::before {
+    content: "";
+    position: absolute;
+    inset: auto 10% 5% 12%;
+    height: 8%;
+    border-radius: 50%;
+    background: rgb(55 45 37 / 29%);
+    filter: blur(8px);
+    transform: skewX(-23deg);
+  }
+
+  .guidebook-mockup__book {
+    position: relative;
+    width: 62%;
+    aspect-ratio: var(--guidebook-cover-ratio);
+    margin-inline-end: 9%;
+    transform: perspective(460px) rotateY(-29deg);
+    transform: perspective(153cqw) rotateY(-29deg);
+    transform-style: preserve-3d;
+  }
+
+  .guidebook-mockup__book > img.guidebook-mockup__front {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 2px;
+    outline: 1px solid #d8d4cb;
+    background: #fff;
+    box-shadow: none;
+    object-fit: contain;
+  }
+
+  .guidebook-mockup__pages {
+    position: absolute;
+    inset-block: 1.5%;
+    inset-inline-start: 100%;
+    width: 52%;
+    border-block: 1px solid #d5cfc2;
+    border-inline-end: 4px solid #e2ddd2;
+    background:
+      linear-gradient(90deg, rgb(74 63 48 / 16%), transparent 34%, rgb(94 74 53 / 8%)),
+      repeating-linear-gradient(90deg, #faf8f0 0 1px, #e4dfd2 1px 2px);
+    transform: rotateY(90deg);
+    transform-origin: left center;
+  }
+  :global(.history-guide) .guidebook-mockup {
+    max-width: calc(100vw - 28px);
+  }
+</style>

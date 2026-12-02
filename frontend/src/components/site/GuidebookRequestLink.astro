@@ -1,0 +1,146 @@
+---
+import { guidebook } from "../../data/guidebookCover";
+---
+
+<div class="guidebook-request-dock">
+  <a class="guidebook-request" href={guidebook.request.href}>
+    <span class="guidebook-request__portrait" aria-hidden="true">
+      <img src="/assets/optimized/lexus-kun-guidebook-whitecoat.webp" width="160" height="160" alt="" decoding="async" />
+    </span>
+    <span class="guidebook-request__text">
+      <strong>{guidebook.shortTitle}</strong>
+      <span>{guidebook.request.shortLabel}</span>
+    </span>
+  </a>
+  <button class="guidebook-request__close" type="button" aria-label="合格読本のご案内を閉じる" hidden>
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+
+<script>
+  const dock = document.querySelector<HTMLElement>(".guidebook-request-dock");
+  const closeButton = dock?.querySelector<HTMLButtonElement>(".guidebook-request__close");
+
+  if (dock && closeButton) {
+    closeButton.hidden = false;
+    closeButton.addEventListener("click", () => {
+      dock.hidden = true;
+      const main = dock.nextElementSibling;
+      if (main instanceof HTMLElement) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>
+
+<style>
+  .guidebook-request-dock {
+    position: sticky;
+    inset-block-start: 60px;
+    z-index: 85;
+    height: 0;
+  }
+
+  @media (max-width: 960px) {
+    .guidebook-request-dock {
+      inset-block-start: calc(var(--mobile-header-top-inset) + var(--mobile-header-actions-height));
+    }
+
+    :global(html.mobile-menu-open) .guidebook-request-dock {
+      visibility: hidden;
+    }
+  }
+
+  .guidebook-request {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: max(8px, env(safe-area-inset-left, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-direction: column;
+    gap: 1px;
+    width: 84px;
+    height: 84px;
+    padding: 6px 0 0;
+    border: 1px solid #e5c87d;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgb(65 37 14 / 15%);
+    background: #fff4d6;
+    color: #712517;
+    text-decoration: none;
+    font: 700 0.625rem / 1.2 "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+  }
+
+  .guidebook-request:hover {
+    background: #ffe8ae;
+    color: #54180f;
+  }
+
+  .guidebook-request:focus-visible {
+    outline: 2px solid #8b2e1c;
+    outline-offset: 1px;
+  }
+
+  .guidebook-request__close:not([hidden]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(max(8px, env(safe-area-inset-left, 0px)) + 84px);
+    display: grid;
+    place-items: start;
+    width: 44px;
+    height: 44px;
+    padding: 3px 0 0;
+    border: 0;
+    background: transparent;
+    color: #712517;
+    font: 700 1.1rem / 1 sans-serif;
+    cursor: pointer;
+  }
+
+  .guidebook-request__close span {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e5c87d;
+    border-radius: 50%;
+    background: #fffdf7;
+  }
+
+  .guidebook-request__close:hover span {
+    background: #ffe8ae;
+  }
+
+  .guidebook-request__close:focus-visible {
+    outline: 2px solid #8b2e1c;
+    outline-offset: 1px;
+  }
+
+  .guidebook-request__portrait {
+    display: block;
+    width: 48px;
+    height: 38px;
+    flex: 0 0 38px;
+  }
+
+  .guidebook-request__portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .guidebook-request__text {
+    display: grid;
+    gap: 1px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .guidebook-request__text strong {
+    color: #502317;
+  }
+
+</style>
