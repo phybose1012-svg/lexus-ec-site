@@ -1,5 +1,6 @@
 ---
 import { guidebook } from "../../../data/guidebookCover";
+import GuidebookRequestLink from "../../../components/site/GuidebookRequestLink.astro";
 import GuidebookPromo from "../../../components/site/GuidebookPromo.astro";
 import { defaultPageActions } from "../../../data/fixedPages";
 import { seo } from "../../../data/home";
@@ -123,9 +124,10 @@ const exteriorGallery = [
 
 <BaseLayout title={title} description={description} canonical="https://lexus-ec.com/top/lexus-garden/" ogImage={seo.ogImage}>
   <div class="garden-floating-header" data-garden-floating-header>
-    <SiteHeader />
+    <SiteHeader showGuidebook={false} />
   </div>
 
+  <GuidebookRequestLink />
   <main class="garden-page">
     <section class="garden-scroll-stage" data-garden-scroll-stage aria-label="レクサスガーデンのファーストビュー">
       <div class="garden-opening">

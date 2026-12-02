@@ -3,6 +3,11 @@ import GuidebookRequestLink from "./GuidebookRequestLink.astro";
 import MobileMenuScript from "./MobileMenuScript.astro";
 import { assets, headerActions, navGroups } from "../../data/home";
 
+interface Props {
+  showGuidebook?: boolean;
+}
+
+const { showGuidebook = true } = Astro.props;
 const mobilePrimaryActions = headerActions.slice(0, 2);
 const mobileSecondaryActions = headerActions.slice(2);
 // 法人向け開発は一旦ヘッダーから非表示にする。フッターには残すので navGroups 自体は変更しない。
@@ -93,4 +98,4 @@ const linkAttrs = (link: { target?: string; rel?: string }) => ({
 </nav>
 
 <MobileMenuScript />
-<GuidebookRequestLink />
+{showGuidebook && <GuidebookRequestLink />}
