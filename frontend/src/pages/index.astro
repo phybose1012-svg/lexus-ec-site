@@ -1,4 +1,5 @@
 ---
+import GuidebookPromo from "../components/site/GuidebookPromo.astro";
 import MobileMenuScript from "../components/site/MobileMenuScript.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SuccessCard from "../components/SuccessCard.astro";
@@ -239,6 +240,8 @@ const headerNavGroups = navGroups.filter((group) => group.links[0]?.href !== "/l
         </p>
       </div>
     </section>
+
+    <GuidebookPromo class="home-guidebook" announce />
 
     <section class="section defer-render" aria-labelledby="achievements">
       <div class="content">
@@ -631,3 +634,34 @@ const headerNavGroups = navGroups.filter((group) => group.links[0]?.href !== "/l
     </div>
   </footer>
 </BaseLayout>
+
+<style>
+  main :global(.home-guidebook) {
+    padding-block: clamp(1.75rem, 5vw, 3.75rem);
+    border-block: 1px solid #ead9bd;
+    background: #fff7e9;
+  }
+
+  main :global(.home-guidebook .guidebook-promo__inner) {
+    max-width: 900px;
+  }
+
+  main :global(.home-guidebook .guidebook-promo__visual) {
+    width: min(100%, 240px);
+    margin-inline: auto;
+  }
+
+  main :global(.home-guidebook .guidebook-promo__title) {
+    text-wrap: balance;
+  }
+
+  @media (max-width: 680px) {
+    main :global(.home-guidebook .guidebook-promo__visual) {
+      max-width: 200px;
+    }
+
+    main :global(.home-guidebook .guidebook-promo__title) {
+      text-align: center;
+    }
+  }
+</style>
