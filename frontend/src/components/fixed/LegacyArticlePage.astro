@@ -1,4 +1,5 @@
 ---
+import ArticleToc from "../articles/ArticleToc.astro";
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 import GuidebookPromo from "../site/GuidebookPromo.astro";
 import SiteFooter from "../site/SiteFooter.astro";
@@ -12,6 +13,7 @@ import { migratedPosts } from "../../lib/postSource";
 interface Props {
   path: string;
   eyebrow?: string;
+  topLink?: boolean;
   /** If set, the article body starts at the first occurrence of this heading text
    *  (drops the legacy elementor intro: duplicate title / mascot / quick-link buttons). */
   fromHeading?: string;
@@ -31,7 +33,7 @@ interface Props {
   raw?: boolean;
 }
 
-const { path, eyebrow = "INFORMATION", fromHeading, title, description, heading, directory = false, newsCategory, raw = false, transformContent } = Astro.props;
+const { path, eyebrow = "INFORMATION", fromHeading, title, description, heading, directory = false, newsCategory, raw = false, transformContent, topLink = false } = Astro.props;
 const recentPosts = migratedPosts
   .filter((post) => post.date && (!newsCategory || post.categories.includes(newsCategory)))
   .sort((a, b) => b.date.localeCompare(a.date))
@@ -94,7 +96,7 @@ const bodyClass = raw
 >
   <SiteHeader />
   <main class="legacy-article-page">
-    <section class="legacy-article-hero">
+    <section class="legacy-article-hero" id={topLink ? "article-top" : undefined} tabindex={topLink ? -1 : undefined}>
       <img class="page-head__strip" src={logoStrip} alt="" width="800" height="58" decoding="async" />
       <p class="page-head__label">{eyebrow}</p>
       <h1 class="page-head__title">{heading ?? page.h1}</h1>
@@ -128,6 +130,7 @@ const bodyClass = raw
       secondaryActions={[{ label: "個別相談", href: "/reservation/", tone: "blue" }]}
     />
 
+    {topLink && <ArticleToc topLink />}
   </main>
   <SiteFooter />
 
