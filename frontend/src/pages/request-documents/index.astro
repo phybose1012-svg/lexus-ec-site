@@ -3,6 +3,7 @@ import GuidebookPromo from "../../components/site/GuidebookPromo.astro";
 import SiteFooter from "../../components/site/SiteFooter.astro";
 import PendingFormScript from "../../components/fixed/PendingFormScript.astro";
 import SiteHeader from "../../components/site/SiteHeader.astro";
+import { guidebookDelivery } from "../../data/guidebookCover";
 import { seo } from "../../data/home";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/pages.css";
@@ -35,6 +36,20 @@ const localFormAttrs = configuredEndpoint ? {} : { "data-local-form": "pending" 
         </div>
 
         <p class="google-form-lite__required"><em>*</em> は必須項目です</p>
+
+        <div class="google-question">
+          <fieldset class="guidebook-delivery">
+            <legend>{guidebookDelivery.label} <em aria-hidden="true">*</em></legend>
+            <div class="guidebook-delivery__choices">
+              {guidebookDelivery.choices.map((choice) => (
+                <label>
+                  <input type="radio" name={guidebookDelivery.name} value={choice} required />
+                  <span>{choice}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
 
         <label class="google-question">
           <span>メールアドレス <em>*</em></span>
@@ -134,6 +149,42 @@ const localFormAttrs = configuredEndpoint ? {} : { "data-local-form": "pending" 
 </BaseLayout>
 
 <style>
+  .guidebook-delivery {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .guidebook-delivery legend {
+    padding: 0;
+    line-height: 1.45;
+  }
+
+  .guidebook-delivery__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .guidebook-delivery__choices label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .guidebook-delivery__choices input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--red);
+  }
+
   .request-doc-page .google-form-lite__submit {
     justify-self: center;
     width: min(100%, 280px);

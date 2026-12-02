@@ -1,3 +1,5 @@
+import { guidebookDelivery } from "../src/data/guidebookCover";
+
 type Env = {
   FORM_ALLOWED_ORIGINS?: string;
   FORM_NOTIFICATION_TO?: string;
@@ -47,7 +49,7 @@ const formLabels: Record<string, string> = {
 };
 
 const baseRequiredFields: Record<string, string[]> = {
-  "request-documents": ["name", "kana", "email", "tel", "studentType", "postalCode", "address", "privacy"],
+  "request-documents": ["name", "kana", "email", "tel", "studentType", "postalCode", "address", guidebookDelivery.name, "privacy"],
   reservation: ["name", "email", "tel"],
   contact: ["name", "kana", "email", "message", "privacy"],
   "test-entry": ["name", "kana", "email", "tel", "studentType", "preferredDate", "privacy"],
@@ -64,6 +66,7 @@ const fieldLabels: Record<string, string> = {
   studentType: "学年・状況",
   postalCode: "郵便番号",
   address: "住所",
+  [guidebookDelivery.name]: guidebookDelivery.label,
   remarks: "備考",
   privacy: "個人情報同意",
   privacyConsent: "同意",
@@ -99,6 +102,7 @@ const orderedFieldNames = [
   "requestType",
   "postalCode",
   "address",
+  guidebookDelivery.name,
   "remarks",
   "style",
   "participants",
@@ -316,6 +320,13 @@ const validateSubmission = (submission: Submission) => {
   const missing = required.filter((field) => !hasValue(submission.fields[field]));
   if (missing.length) {
     throw new UserVisibleError(`未入力の必須項目があります: ${missing.map(labelForField).join(", ")}`, 400);
+  }
+
+  if (submission.formType === "request-documents") {
+    const choice = submission.fields[guidebookDelivery.name];
+    if (!guidebookDelivery.choices.some((option) => option === choice)) {
+      throw new UserVisibleError(`${guidebookDelivery.label}は、いずれか一つ選択してください。`, 400);
+    }
   }
 
   const email = stringField(submission.fields.email);

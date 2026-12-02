@@ -1,6 +1,13 @@
 const edition = 2027;
 const title = `私大医学部合格読本 ${edition}`;
 
+export const guidebookDelivery = {
+  name: "guidebookDelivery",
+  label: `医学部合格読本${edition}年度版の送付（無料）`,
+  choices: ["希望する", "希望しない"],
+  notice: "送付をご希望の方に、無料でお届けします。",
+} as const;
+
 export const guidebook = {
   title,
   shortTitle: `${edition}合格読本`,

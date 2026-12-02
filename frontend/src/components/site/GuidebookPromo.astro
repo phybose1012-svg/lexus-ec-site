@@ -1,5 +1,5 @@
 ---
-import { guidebook } from "../../data/guidebookCover";
+import { guidebook, guidebookDelivery } from "../../data/guidebookCover";
 import GuidebookCover from "./GuidebookCover.astro";
 
 interface Props {
@@ -31,7 +31,7 @@ const Heading = isForm ? "p" : "h2";
     <div class="guidebook-promo__copy">
       <Heading class="guidebook-promo__title" id="guidebook-promo-title">{guidebook.title}</Heading>
       {!isForm && <p class="guidebook-promo__description">{guidebook.description}</p>}
-      <p class="guidebook-promo__notice">{guidebook.request.notice}</p>
+      <p class="guidebook-promo__notice">{isForm ? guidebookDelivery.notice : guidebook.request.notice}</p>
       {note && <p class="guidebook-promo__note">{note}</p>}
       {!isForm && (
         <div class="guidebook-promo__actions">
