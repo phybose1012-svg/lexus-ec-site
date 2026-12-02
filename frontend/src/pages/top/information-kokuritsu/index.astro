@@ -4,11 +4,11 @@ import { migratedPosts } from "../../../lib/postSource";
 
 const interviewLabel = "面接・志望理由のヒント";
 const links = [
-  { label: interviewLabel, id: "national-interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp" },
-  { label: "共通テスト ボーダー・足切り情報", id: "national-common-test", image: "/assets/optimized/shiritsu-guide-general.webp" },
-  { label: "国公立医学部情報 二次試験の傾向・難易度と合格ライン", id: "national-exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp" },
-  { label: "大学基本情報", id: "national-university-guide", image: "/assets/optimized/shiritsu-guide-university.webp" },
-  { label: "更新情報", id: "national-news", image: "/assets/optimized/shiritsu-guide-special.webp" },
+  { label: interviewLabel, id: "national-interview-guide", image: "/assets/optimized/shiritsu-guide-interview.webp?v=0a8fd3cc" },
+  { label: "共通テスト ボーダー・足切り情報", id: "national-common-test", image: "/assets/optimized/shiritsu-guide-general.webp?v=180a9e91" },
+  { label: "国公立医学部情報 二次試験の傾向・難易度と合格ライン", id: "national-exam-strategy", image: "/assets/optimized/shiritsu-guide-strategy.webp?v=9e5158ab" },
+  { label: "大学基本情報", id: "national-university-guide", image: "/assets/optimized/shiritsu-guide-university.webp?v=48969da5" },
+  { label: "更新情報", id: "national-news", image: "/assets/optimized/shiritsu-guide-special.webp?v=d2663320" },
 ];
 const sectionIds = new Map(links.map(({ label, id }) => [label.replace(/\s+/g, ""), id]));
 const strategyAnchorLabel = /(<a\b[^>]*>)(\s*(20\d{2})(?:年度)?[\s\u3000]*)([^<>]+?大学)([\s\u3000]*(?:医学部|理科Ⅲ類))([\s\u3000]*[｜|][\s\u3000]*二次試験の傾向・難易度と合格ライン)(\s*<\/a>)/g;

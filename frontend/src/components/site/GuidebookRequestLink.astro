@@ -40,6 +40,14 @@ const href = Astro.url.pathname.replace(/\/$/, "") === guidebook.request.href.re
       new ResizeObserver(updateTop).observe(onlineNav);
     }
 
+    const switcher = document.querySelector(".admissions-page-switcher");
+    if (switcher) {
+      const observer = new IntersectionObserver(([entry]) => {
+        dock.toggleAttribute("data-switcher-cleared", entry.boundingClientRect.bottom < 0);
+      });
+      observer.observe(switcher);
+    }
+
     closeButton.hidden = false;
     closeButton.addEventListener("click", () => {
       dock.hidden = true;
@@ -58,6 +66,10 @@ const href = Astro.url.pathname.replace(/\/$/, "") === guidebook.request.href.re
     inset-block-start: 60px;
     z-index: 85;
     height: 0;
+  }
+
+  :global(body:has(.admissions-page-switcher)) .guidebook-request-dock:not([data-switcher-cleared]) {
+    visibility: hidden;
   }
 
   @media (max-width: 960px) {
