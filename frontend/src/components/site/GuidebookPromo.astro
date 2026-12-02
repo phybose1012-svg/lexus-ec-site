@@ -20,8 +20,14 @@ const Heading = isForm ? "p" : "h2";
   aria-labelledby="guidebook-promo-title"
 >
   <div class:list={["guidebook-promo__inner", { content: !isForm }]}>
-    {variant === "full" && <GuidebookCover />}
-    {isForm && <img class="guidebook-promo__thumbnail" {...guidebook.cover} loading="lazy" decoding="async" />}
+    {variant !== "compact" && (
+      <div class="guidebook-promo__visual">
+        <span class="guidebook-promo__badge">{guidebook.request.badge}</span>
+        {isForm
+          ? <img class="guidebook-promo__thumbnail" {...guidebook.cover} loading="lazy" decoding="async" />
+          : <GuidebookCover />}
+      </div>
+    )}
     <div class="guidebook-promo__copy">
       <Heading class="guidebook-promo__title" id="guidebook-promo-title">{guidebook.title}</Heading>
       {!isForm && <p class="guidebook-promo__description">{guidebook.description}</p>}
@@ -58,6 +64,24 @@ const Heading = isForm ? "p" : "h2";
 
   .guidebook-promo--full .guidebook-promo__inner {
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+
+  .guidebook-promo__visual {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .guidebook-promo__badge {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid #e5c97b;
+    border-radius: 999px;
+    background: #fff2c4;
+    color: #7a1e16;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.5;
   }
 
   .guidebook-promo--compact .guidebook-promo__copy {
@@ -109,6 +133,15 @@ const Heading = isForm ? "p" : "h2";
     gap: clamp(0.65rem, 3vw, 1rem);
   }
 
+  .guidebook-promo--form .guidebook-promo__visual {
+    display: contents;
+  }
+
+  .guidebook-promo--form .guidebook-promo__badge {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .guidebook-promo__thumbnail {
     display: block;
     width: 100%;
@@ -126,6 +159,12 @@ const Heading = isForm ? "p" : "h2";
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 500;
+  }
+
+  @media (max-width: 960px) {
+    .guidebook-promo__actions {
+      justify-content: center;
+    }
   }
 
   @media (max-width: 680px) {

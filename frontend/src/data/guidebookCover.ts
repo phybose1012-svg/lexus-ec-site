@@ -15,6 +15,7 @@ export const guidebook = {
     href: "/request-documents/",
     label: "資料請求する",
     shortLabel: "無料で請求",
-    notice: `資料をご請求いただいた方に、パンフレットとあわせて『${title}』を無料でお届けします。`,
+    notice: "資料請求いただいた方に、無料でお届けします。",
+    badge: "無料でプレゼント中！",
   },
 } as const;
