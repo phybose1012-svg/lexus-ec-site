@@ -34,7 +34,7 @@ function notePresentation(scheme: UniversityAdmissionScheme, index: number, valu
 
 function coveragePresentation(value: string, index: number) {
   if ([0, 1, 2, 4].includes(index)) return ''; // Comprehensive selection has its own article section; omit editorial scope and repetition.
-  if (index === 3) return '一般選抜の2027年度募集要項は2026年10月下旬に公開予定です。詳細が公表され次第、このページを更新します。';
+  if (index === 3) return '一般選抜の2027年度募集要項は10月30日に公開されました。Web登録と書類郵送にはそれぞれ期限があるため、大学公式の募集要項をご確認ください。';
   return displayText(value);
 }
 
@@ -90,7 +90,7 @@ export function renderTsukubaAdmissionsReadable(data: UniversityAdmissions): str
     const regionCount = population?.value.match(/地域枠全体(\d+人予定)/u)?.[1];
     const ibCount = population?.value.match(/合計(\d+人)/u)?.[1];
     if ((region && !regionCount) || (ib && !ibCount)) throw new Error('Shared admission quota cannot be summarized');
-    const populationText = region ? `地域枠全体で${escape(regionCount!)}<br><small>全国・県内別は未公表</small>` : ib ? `7月・10月合計${escape(ibCount!)}<br><small>募集月別の人数は未公表</small>` : escape(firstSentence(population?.value ?? '未公表'));
+    const populationText = region ? `地域枠全体で${escape(regionCount!)}<br><small>全国対象5人・茨城県内対象8人</small>` : ib ? `7月・10月合計${escape(ibCount!)}<br><small>募集月別の人数は未公表</small>` : escape(firstSentence(population?.value ?? '未公表'));
     // Both submission and registration are necessary; the overview never merges deadlines.
     const registration = scheme.scheduleRows.find(row => /^Web登録/u.test(row.label));
     const documents = scheme.scheduleRows.find(row => /^出願書類|^書類提出$/u.test(row.label));
@@ -161,5 +161,5 @@ export function renderTsukubaAdmissionsReadable(data: UniversityAdmissions): str
     return value ? `<li><div data-admission-coverage-note="${index}">${readableAdmissionValue(value)}</div></li>` : '';
   }).join('');
   const sourceFooter = `<details class="admission-source-footer"><summary>情報ソースはこちら</summary><div id="admission-sources"><p>筑波大学・関連機関の公式資料</p><ul data-admission-source-list class="admission-source-list">${data.sources.map(source => `<li data-admission-source-id="${source.id}"><a href="${escape(source.url)}">${escape(source.title)}</a>${source.pages ? `<small>参照：${escape(Array.isArray(source.pages) ? `PDF p.${source.pages.join('、')}` : source.pages)}</small>` : ''}<small>確認日：<time datetime="${escape(source.retrievedAt)}">${source.retrievedAt.slice(0, 10)}</time></small></li>`).join('')}</ul></div></details>`;
-  return `<h2 id="最新の入試情報">2027年度の入試情報</h2><section class="admission-readable" data-university-admissions-year="2027" data-admissions-presentation="readable-v1" aria-labelledby="最新の入試情報"><p class="admission-verified">公式資料確認日：<time data-university-admissions-verified-at datetime="${escape(data.verifiedAt)}">${escape(data.verifiedAt.slice(0, 10))}</time></p>${overviewHtml}${schemes}<h3 id="admission-coverage">募集要項の公開予定・補足</h3><ul class="admission-coverage">${coverageHtml}</ul>${sourceFooter}</section>`;
+  return `<h2 id="最新の入試情報">2027年度の入試情報</h2><section class="admission-readable" data-university-admissions-year="2027" data-admissions-presentation="readable-v1" aria-labelledby="最新の入試情報"><p class="admission-verified">公式資料確認日：<time data-university-admissions-verified-at datetime="${escape(data.verifiedAt)}">${escape(data.verifiedAt.slice(0, 10))}</time></p>${overviewHtml}${schemes}<h3 id="admission-coverage">募集要項・補足</h3><ul class="admission-coverage">${coverageHtml}</ul>${sourceFooter}</section>`;
 }
