@@ -1,3 +1,4 @@
+import nationalMedicalRefresh from "../data/nationalMedicalAdmissions2027Refresh.json";
 import {getPrivateAdmissionsLayout} from './privateAdmissionsLayoutProfiles';
 import {renderPrivateAdmissionsTabs} from './privateAdmissionsTabs';
 import {osakaikaAdmissionsMetadata,renderOsakaikaAdmissionsReadable,osakaikaRegionalSources} from './osakaikaAdmissionsReadable.ts';
@@ -752,6 +753,53 @@ const modules: Record<string,unknown> = import.meta.env?.SSR
   ? import.meta.glob("../data/universityAdmissions/*.json",{eager:true,import:"default"})
   : {};
 const universityAdmissionsIndex=createUniversityAdmissionsIndex(modules);
+
+function addNationalMedicalRefresh<T extends AdmissionPost>(post: T): T {
+  if (post.template !== "admission-info") return post;
+
+  const entry = nationalMedicalRefresh.universities[
+    post.path as keyof typeof nationalMedicalRefresh.universities
+  ];
+  if (!entry) return post;
+
+  const id = "national-medical-2027";
+  const heading = "2027年度 一般選抜の要点";
+  const items = [
+    entry.early && ["前期の個別試験", "2027年" + entry.early],
+    entry.late && ["後期の個別試験", "2027年" + entry.late],
+  ].filter((item): item is string[] => Boolean(item));
+  const dates = items.map(([label, value]) =>
+    '<div><dt>' + htmlText(label) + '</dt><dd>' + htmlText(value) + '</dd></div>'
+  ).join("");
+  const details = entry.facts.length
+    ? '<ul>' + entry.facts.map((fact) => '<li>' + htmlText(fact) + '</li>').join("") + '</ul>'
+    : "";
+  const status = entry.overviewOnly
+    ? '<p>日程は2027年度の選抜要項に基づきます。一般選抜の正式募集要項は' +
+      htmlText(entry.publication) + 'の公表予定です。</p>'
+    : '';
+  const guideLabel = entry.overviewOnly
+    ? "大学公式の選抜要項・公表予定を見る"
+    : "大学公式の2027年度募集要項を見る";
+  const guideLink = '<a href="' + escapeUniversityAdmissionHtml(entry.guideUrl) + '">' + guideLabel + '</a>';
+  const officialLink = entry.officialUrl !== entry.guideUrl
+    ? ' · <a href="' + escapeUniversityAdmissionHtml(entry.officialUrl) + '">変更のお知らせ・ほかの選抜方式を見る</a>'
+    : "";
+  const intro = '<section class="admission-readable" aria-labelledby="' + id + '" data-national-admissions-refresh="2027">' +
+    '<h2 id="' + id + '">' + heading + '</h2><p>' + htmlText(entry.subject) + '</p><dl class="admission-facts">' + dates +
+    '</dl>' + details + status + '<p>' + guideLink + officialLink + '</p>' +
+    '<p>Web登録と書類の提出は締切が異なる場合があります。出願前に、選抜方式ごとの最新資料と受験票をご確認ください。</p>' +
+    '<p class="admission-verified">一般選抜の公式資料を確認した日 <time datetime="' + nationalMedicalRefresh.checkedAt + '">' +
+    nationalMedicalRefresh.checkedAt.replaceAll("-", "/") + '</time></p></section>';
+
+  return {
+    ...post,
+    contentHtml: intro + post.contentHtml,
+    toc: [{ id, text: heading, level: 2 }, ...post.toc],
+  };
+}
+
+
 export function applyVerifiedUniversityAdmissions<T extends AdmissionPost>(post: T): T {
-  return applyUniversityAdmissionsFromIndex(post,universityAdmissionsIndex);
+  return addNationalMedicalRefresh(applyUniversityAdmissionsFromIndex(post, universityAdmissionsIndex));
 }

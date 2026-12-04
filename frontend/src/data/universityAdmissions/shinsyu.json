@@ -2,7 +2,7 @@
   "path": "/information-shinsyu/",
   "university": "信州大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-14T03:20:12.876Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "r09senbatsuyoukou",
@@ -59,6 +59,12 @@
       "title": "令和8（2026）年度 合格者最高点・最低点・平均点一覧表",
       "retrievedAt": "2026-10-14T02:58:42.355Z",
       "sha256": "c10d31341425938451b3f79e48ce7e9e69635eeb71ff819a1f2679b46281dbb9"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.shinshu-u.ac.jp/ad_portal/selection/uploads/R9Download_yoko_ippan.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -100,12 +106,12 @@
         },
         {
           "label": "2月26日の時間割",
-          "value": "面接9:00開始。各受験者の集合時刻・試験室の詳細は未公表です。",
+          "value": "面接9:00開始。各受験者の集合時刻・試験室の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "r09senbatsuyoukou",
-            "medical"
-          ],
-          "status": "unpublished"
+            "medical",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
@@ -118,12 +124,12 @@
         },
         {
           "label": "入学手続・第1段階選抜結果発表",
-          "value": "2027年度一般選抜の手続期間・第1段階選抜結果の発表日時等の詳細は未公表です。募集要項は2026年11月上旬公表予定です。",
+          "value": "2027年度一般選抜の手続期間・第1段階選抜結果の発表日時等の詳細は大学公式の2027年度募集要項・受験案内で確認してください。募集要項は2026年11月上旬公表予定です。",
           "sourceIds": [
             "medical",
-            "selection"
-          ],
-          "status": "unpublished"
+            "selection",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [

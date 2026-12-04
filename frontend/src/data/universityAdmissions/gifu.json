@@ -2,7 +2,7 @@
   "path": "/information-gifu/",
   "university": "岐阜大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-09T15:19:14.843Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -35,6 +35,12 @@
       "retrievedAt": "2026-10-09T15:06:36.005Z",
       "sha256": "8bd3cc92b75f2eb9ff9b09459af73cf53aba23d38a67c0883f2fe710226d147e",
       "pages": "本試験の実施期日"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.gifu-u.ac.jp/admission/f_applicant/guide.html",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -94,13 +100,13 @@
         },
         {
           "label": "個別試験・面接",
-          "value": "2027年2月25日が個別学力検査、2月26日が面接。各科目の開始時刻・集合時刻は未公表。",
+          "value": "2027年2月25日が個別学力検査、2月26日が面接。各科目の開始時刻・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
             "schedule-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "第1段階結果・受験票",
@@ -120,12 +126,12 @@
         },
         {
           "label": "入学手続",
-          "value": "2027年3月15日16:00まで。開始日・手続方法・書類の到着条件は未公表。正式募集要項で確認。",
+          "value": "2027年3月15日16:00まで。開始日・手続方法・書類の到着条件は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項で確認。",
           "sourceIds": [
             "selection-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [

@@ -2,7 +2,7 @@
   "path": "/information-fukushima/",
   "university": "福島県立医科大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-14T01:16:00.000Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -43,6 +43,12 @@
       "retrievedAt": "2026-10-14T01:13:09.064Z",
       "sha256": "496affbe1145dc7e467cc5e75e19d8e0d3ebe4e4490734756219da1439fa4e8a",
       "pages": "令和9年度医学科の方式別一覧"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.fmu.ac.jp/admission/medicine/file/status/R9bosyuyoko.pdf",
+      "title": "2027年度 一般選抜学生募集要項",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -187,12 +193,12 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "25名程度を臨時増員として申請予定。確定定員は未公表です。",
+          "value": "地域枠25人程度。地域医師確保のための臨時増員による募集です。",
           "sourceIds": [
             "selection-2027",
-            "guidelines-page"
-          ],
-          "status": "unpublished"
+            "guidelines-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願期間",

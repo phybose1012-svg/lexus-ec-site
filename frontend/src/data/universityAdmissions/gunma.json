@@ -2,7 +2,7 @@
   "path": "/information-gunma/",
   "university": "群馬大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-13T17:25:06.661Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "general-2027",
@@ -133,6 +133,12 @@
       "title": "群馬大学 入試の主な変更点",
       "retrievedAt": "2026-10-13T17:17:43.544Z",
       "sha256": "7e75f3caae177abb7e677ac730cd3ed820174c665f1b5a6c59c586fcfe8079d4"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.gunma-u.ac.jp/wp-content/uploads/2026/10/2027ippan2.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -352,9 +358,10 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "地域医療枠0（8）人。臨時定員増は認可申請中で、認可された場合8人を募集する。",
+          "value": "地域医療枠8人。2026年10月28日に臨時定員増が認可されました。",
           "sourceIds": [
-            "general-2027"
+            "general-2027",
+            "december-general-guide"
           ],
           "status": "confirmed"
         },

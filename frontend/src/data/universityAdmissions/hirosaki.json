@@ -2,7 +2,7 @@
   "path": "/information-hirosaki/",
   "university": "弘前大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-10T10:10:58.540Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -55,6 +55,12 @@
       "title": "大学入試センター 令和9年度共通テストの実施期日",
       "retrievedAt": "2026-10-10T10:07:13.802839+00:00",
       "sha256": "8bd3cc92b75f2eb9ff9b09459af73cf53aba23d38a67c0883f2fe710226d147e"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://nyushi.hirosaki-u.ac.jp/wp-content/uploads/2026/11/R9_bsyk_comm.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -64,31 +70,31 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "35人（予定）。27人増員の認可後は50人となる見込み。認可後の確定通知は未公表。",
+          "value": "一般枠50人。",
           "sourceIds": [
             "capacity-notice-20260826",
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "インターネット出願登録",
-          "value": "2027年1月21日（木）～2月3日（水）。締切時刻は未公表。",
+          "value": "2027年1月21日（木）～2月3日（水）。締切時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学検定料の払込み",
-          "value": "2027年1月21日（木）～2月3日（水）。払込みの締切時刻・決済方法別期限は未公表。",
+          "value": "2027年1月21日（木）～2月3日（水）。払込みの締切時刻・決済方法別期限は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願書類の提出",
@@ -120,30 +126,30 @@
         },
         {
           "label": "個別試験",
-          "value": "2027年2月25日（木）・26日（金）。科目ごとの日付・開始時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。科目ごとの日付・開始時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月6日（土）。発表時刻は未公表。",
+          "value": "2027年3月6日（土）。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）まで。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）まで。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -205,21 +211,21 @@
         },
         {
           "label": "個別試験・数学",
-          "value": "300点。数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ。Ａは図形の性質・場合の数と確率、Ｂは数列、Ｃはベクトル・平面上の曲線と複素数平面。試験時間は未公表。",
+          "value": "300点。数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ。Ａは図形の性質・場合の数と確率、Ｂは数列、Ｃはベクトル・平面上の曲線と複素数平面。試験時間は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個別試験・英語",
-          "value": "300点。英語コミュニケーションⅠ・Ⅱ・Ⅲ、論理・表現Ⅰ・Ⅱ・Ⅲ。試験時間は未公表。",
+          "value": "300点。英語コミュニケーションⅠ・Ⅱ・Ⅲ、論理・表現Ⅰ・Ⅱ・Ⅲ。試験時間は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個人面接",
@@ -316,31 +322,31 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "8人（予定）。27人増員の認可後は20人となる見込み。認可後の確定通知は未公表。",
+          "value": "青森県定着枠20人。",
           "sourceIds": [
             "capacity-notice-20260826",
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "インターネット出願登録",
-          "value": "2027年1月21日（木）～2月3日（水）。締切時刻は未公表。",
+          "value": "2027年1月21日（木）～2月3日（水）。締切時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学検定料の払込み",
-          "value": "2027年1月21日（木）～2月3日（水）。払込みの締切時刻・決済方法別期限は未公表。",
+          "value": "2027年1月21日（木）～2月3日（水）。払込みの締切時刻・決済方法別期限は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願書類の提出",
@@ -372,30 +378,30 @@
         },
         {
           "label": "個別試験",
-          "value": "2027年2月25日（木）・26日（金）。科目ごとの日付・開始時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。科目ごとの日付・開始時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月6日（土）。発表時刻は未公表。",
+          "value": "2027年3月6日（土）。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）まで。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）まで。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -457,21 +463,21 @@
         },
         {
           "label": "個別試験・数学",
-          "value": "300点。数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ。Ａは図形の性質・場合の数と確率、Ｂは数列、Ｃはベクトル・平面上の曲線と複素数平面。試験時間は未公表。",
+          "value": "300点。数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ。Ａは図形の性質・場合の数と確率、Ｂは数列、Ｃはベクトル・平面上の曲線と複素数平面。試験時間は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個別試験・英語",
-          "value": "300点。英語コミュニケーションⅠ・Ⅱ・Ⅲ、論理・表現Ⅰ・Ⅱ・Ⅲ。試験時間は未公表。",
+          "value": "300点。英語コミュニケーションⅠ・Ⅱ・Ⅲ、論理・表現Ⅰ・Ⅱ・Ⅲ。試験時間は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "documents"
-          ],
-          "status": "needs-confirmation"
+            "documents",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個人面接",

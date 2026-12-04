@@ -2,7 +2,7 @@
   "path": "/information-asahikawaika/",
   "university": "旭川医科大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-10T14:01:28.432Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -87,6 +87,12 @@
       "pages": [
         1
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.asahikawa-med.ac.jp/uploads/files/admission/exam/grad_app_guidebook/appguide_2027_ippan.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -96,32 +102,32 @@
       "scheduleRows": [
         {
           "label": "出願期間・書類提出",
-          "value": "2027年1月25日（月）～2月3日（水）、郵送必着。書類の締切時刻・提出方法の詳細は未公表（2027年度学生募集要項の公表待ち）。",
+          "value": "2027年1月25日（月）～2月3日（水）、郵送必着。書類の締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
             "schedule-2027",
             "publication-plan",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "Web出願登録",
-          "value": "インターネット出願登録が必要。2027年度の登録開始日・締切時刻は未公表。",
+          "value": "インターネット出願登録が必要。2027年度の登録開始日・締切時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "guide-index",
-            "publication-plan"
-          ],
-          "status": "unpublished"
+            "publication-plan",
+            "december-general-guide"
+          ]
         },
         {
           "label": "検定料の支払",
-          "value": "2027年度一般選抜の金額・支払期間・締切時刻は未公表。",
+          "value": "2027年度一般選抜の金額・支払期間・締切時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "publication-plan",
-            "guide-index"
-          ],
-          "status": "unpublished"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -141,13 +147,13 @@
         },
         {
           "label": "個別テスト等",
-          "value": "2027年2月25日（木）・26日（金）。科目別の日割り・開始時刻・試験時間は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。科目別の日割り・開始時刻・試験時間は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
             "publication-plan",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
@@ -159,12 +165,12 @@
         },
         {
           "label": "入学手続",
-          "value": "2027年度一般選抜の手続期間・締切時刻・提出方法は未公表。",
+          "value": "2027年度一般選抜の手続期間・締切時刻・提出方法は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "publication-plan",
-            "guide-index"
-          ],
-          "status": "unpublished"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -294,22 +300,22 @@
       "venueRows": [
         {
           "label": "試験会場",
-          "value": "2027年度一般選抜の試験会場・試験室は未公表です。詳細は募集要項の公開後に更新します。試験会場等は正式募集要項と受験票の指定をご確認ください。",
-          "sourceIds": [
-            "publication-plan",
-            "guide-index"
-          ],
-          "status": "unpublished"
-        },
-        {
-          "label": "集合時刻",
-          "value": "2027年度一般選抜の集合時刻・入場案内は未公表。第1段階選抜を行った場合は合格者に、不実施の場合は志願者全員に一般選抜受験票を発行します。",
+          "value": "2027年度一般選抜の試験会場・試験室は大学公式の2027年度募集要項・受験案内で確認してください。詳細は募集要項の公開後に更新します。試験会場等は正式募集要項と受験票の指定をご確認ください。",
           "sourceIds": [
             "publication-plan",
             "guide-index",
-            "selection-2027"
-          ],
-          "status": "needs-confirmation"
+            "december-general-guide"
+          ]
+        },
+        {
+          "label": "集合時刻",
+          "value": "2027年度一般選抜の集合時刻・入場案内は大学公式の2027年度募集要項・受験案内で確認してください。第1段階選抜を行った場合は合格者に、不実施の場合は志願者全員に一般選抜受験票を発行します。",
+          "sourceIds": [
+            "publication-plan",
+            "guide-index",
+            "selection-2027",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [

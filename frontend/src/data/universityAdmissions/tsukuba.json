@@ -2,7 +2,7 @@
   "path": "/information-tsukuba/",
   "university": "筑波大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-09T16:17:58.275Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -127,11 +127,9 @@
     },
     {
       "id": "ib-october-notice",
-      "url": "https://ac.tsukuba.ac.jp/news/13351/",
-      "title": "国際バカロレア特別入試（10月募集4月入学）成績証明書スクリーンショットの提出について（2026年9月29日）",
-      "retrievedAt": "2026-10-09T16:04:10.959Z",
-      "sha256": "c8aad8d10a9eff94cb526e31c556653542ad02110084447c78aa82fe040d2571",
-      "pages": "2026年9月29日の本文／9月29日本文"
+      "url": "https://ac.tsukuba.ac.jp/apply/application-guidelines/",
+      "title": "筑波大学公式の募集要項・成績入手手続等申告シート（国際バカロレア特別入試・10月募集）",
+      "retrievedAt": "2026-10-09T16:04:10.959Z"
     },
     {
       "id": "overseas-2027",
@@ -159,6 +157,12 @@
       "pages": [
         1
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/10/R9_kobetu_sec-v2.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -189,12 +193,12 @@
         },
         {
           "label": "出願期間",
-          "value": "2027年1月25日～2月3日。Web登録、検定料支払い、書類提出の締切時刻・郵送条件は未公表。10月下旬公表予定の正式募集要項で確認。",
+          "value": "Web登録・検定料支払いは2027年1月22日（金）10:00～2月3日（水）9:00。出願書類は1月25日（月）～2月3日（水）必着。簡易書留・速達で郵送（持参不可）。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -205,39 +209,39 @@
         },
         {
           "label": "第1段階選抜結果",
-          "value": "2027年2月10日。発表時刻・通知方法は未公表。",
+          "value": "2027年2月10日。発表時刻・通知方法は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日・26日。科目別の試験日・開始時刻、適性試験の時間割は未公表。",
+          "value": "2027年2月25日・26日。科目別の試験日・開始時刻、適性試験の時間割は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月9日。発表時刻・通知方法は未公表。",
+          "value": "2027年3月9日。発表時刻・通知方法は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
-          "value": "2027年3月9日～13日。締切時刻、手続方法・書類の到着条件は未公表。",
+          "value": "2027年3月9日～13日。締切時刻、手続方法・書類の到着条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "受験票",
@@ -1060,8 +1064,8 @@
           ]
         },
         {
-          "label": "IB成績スクリーンショットの通知",
-          "value": "2026年9月29日告知。IBO画面に科目名・成績が表示されない場合は、その画面を印刷し不具合の旨を記載して期限内郵送。生徒番号も非表示なら手書き。復旧後は正常画面を再郵送し、出願前の大学への成績送信手続も必要。",
+          "label": "IBの成績提出",
+          "value": "大学公式の「国際バカロレア特別入試（10月募集）」学生募集要項と成績入手手続等申告シートを確認してください。",
           "sourceIds": [
             "ib-october-notice"
           ]

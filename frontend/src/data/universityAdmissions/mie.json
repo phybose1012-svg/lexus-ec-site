@@ -2,7 +2,7 @@
   "path": "/information-mie/",
   "university": "三重大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-14T02:40:00.008Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -53,6 +53,12 @@
       "pages": [
         1
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.mie-u.ac.jp/exam/R09gakuseiboshuuyoukou.pdf",
+      "title": "2027年度 一般選抜学生募集要項",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -62,12 +68,12 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "選抜要項に前期70名（うち三重県地域医療枠5名程度）と記載。ただし医学科の定員・募集人員は2026年度の状況を掲載した暫定値で、2027年度の確定人数は未公表です。",
+          "value": "70人。三重県地域医療枠5人程度を含みます。",
           "sourceIds": [
             "selection-2027",
-            "guidelines-page"
-          ],
-          "status": "unpublished"
+            "guidelines-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願期間",
@@ -179,12 +185,12 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "選抜要項に後期10名と記載。ただし医学科の募集人員は2026年度の状況を掲載した暫定値で、2027年度の確定人数は未公表です。",
+          "value": "10人。",
           "sourceIds": [
             "selection-2027",
-            "guidelines-page"
-          ],
-          "status": "unpublished"
+            "guidelines-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願期間",

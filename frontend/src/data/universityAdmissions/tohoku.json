@@ -2,7 +2,7 @@
   "path": "/information-tohoku/",
   "university": "東北大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-14T03:19:56.478Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "overview",
@@ -95,6 +95,12 @@
       "title": "東北大学 令和9年度入学者選抜要項の訂正",
       "retrievedAt": "2026-10-13T12:33:02.898Z",
       "sha256": "1a328151edf7f04f75747859adee9aeb219bcc95a3ee99c7f9a5cfe709424849"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2026/11/2027_ippan.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -204,11 +210,11 @@
       "venueRows": [
         {
           "label": "個別試験会場",
-          "value": "本学キャンパスで実施予定。医学科の具体的な会場は未公表です。正式な学生募集要項で確認してください。",
+          "value": "本学キャンパスで実施予定。医学科の具体的な会場は大学公式の2027年度募集要項・受験案内で確認してください。正式な学生募集要項で確認してください。",
           "sourceIds": [
-            "overview"
-          ],
-          "status": "unpublished"
+            "overview",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [

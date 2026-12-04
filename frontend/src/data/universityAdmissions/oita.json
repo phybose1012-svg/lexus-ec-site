@@ -2,7 +2,7 @@
   "path": "/information-oita/",
   "university": "大分大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-11T00:43:30.987Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -108,6 +108,12 @@
       "title": "大分大学 重要なお知らせ（災害特別措置）",
       "retrievedAt": "2026-10-11T00:32:49.563Z",
       "sha256": "e301a4a1f0bdf2169e76f88f6a634983ccee3a1c6b9c5fb1d65bfdd2377dc545"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.oita-u.ac.jp/000064458.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -117,11 +123,11 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "要確認。現状は一般枠55人。地域枠の臨時定員増が承認された場合は55人、承認されなかった場合は45人となる予定。審議結果は2026年10月下旬～11月上旬に公表予定。",
+          "value": "一般枠55人。地元出身者枠10人と合わせ、前期計65人。",
           "sourceIds": [
-            "selection-2027"
-          ],
-          "status": "needs-confirmation"
+            "selection-2027",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願資格",
@@ -139,12 +145,12 @@
         },
         {
           "label": "Web登録・検定料・書類締切",
-          "value": "Web登録・検定料支払い・書類提出の締切時刻、必着／消印条件は未公表。正式募集要項は2026年12月上旬公表予定。",
+          "value": "Web登録・検定料支払い・書類提出の締切時刻、必着／消印条件は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項は2026年12月上旬公表予定。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "unpublished"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -155,12 +161,12 @@
         },
         {
           "label": "個別試験",
-          "value": "2027年2月25日・26日。数学・理科・英語・個人面接。各科目の実施日・試験時間・集合時刻は未公表。",
+          "value": "2027年2月25日・26日。数学・理科・英語・個人面接。各科目の実施日・試験時間・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "第1段階選抜結果・受験票",
@@ -173,12 +179,12 @@
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日。発表時刻は未公表。",
+          "value": "2027年3月8日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
@@ -265,12 +271,12 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "2027年度一般選抜の医学科試験会場・試験室・集合時刻は未公表。正式募集要項と受験票等で確認してください。",
+          "value": "2027年度一般選抜の医学科試験会場・試験室・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項と受験票等で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "unpublished"
+            "general-index",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [
@@ -294,9 +300,10 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "10人（地元出身者枠）。一般枠との合計は現状65人。",
+          "value": "地元出身者枠10人。一般枠55人と合わせ、前期計65人。",
           "sourceIds": [
-            "selection-2027"
+            "selection-2027",
+            "december-general-guide"
           ],
           "status": "confirmed"
         },
@@ -316,12 +323,12 @@
         },
         {
           "label": "Web登録・検定料・書類締切",
-          "value": "Web登録・検定料支払い・書類提出の締切時刻、必着／消印条件は未公表。正式募集要項は2026年12月上旬公表予定。",
+          "value": "Web登録・検定料支払い・書類提出の締切時刻、必着／消印条件は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項は2026年12月上旬公表予定。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "unpublished"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -332,12 +339,12 @@
         },
         {
           "label": "個別試験",
-          "value": "2027年2月25日・26日。数学・理科・英語・個人面接。各科目の実施日・試験時間・集合時刻は未公表。",
+          "value": "2027年2月25日・26日。数学・理科・英語・個人面接。各科目の実施日・試験時間・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "第1段階選抜結果・受験票",
@@ -350,12 +357,12 @@
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日。発表時刻は未公表。",
+          "value": "2027年3月8日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
@@ -442,12 +449,12 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "2027年度一般選抜の医学科試験会場・試験室・集合時刻は未公表。正式募集要項と受験票等で確認してください。",
+          "value": "2027年度一般選抜の医学科試験会場・試験室・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項と受験票等で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "unpublished"
+            "general-index",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [
