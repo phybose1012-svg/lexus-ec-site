@@ -51,6 +51,7 @@ export type PrivateMedicalVenueHotel2027 = {
   amenities: HotelAmenity2027[];
   operatingStatus: HotelOperatingStatus2027;
   operatingStatusEvidenceUrl?: string;
+  officialBookingLabel?: string;
   reviewState: HotelReviewState2027;
   verifiedAt: string;
   note?: string;
@@ -5504,6 +5505,7 @@ export const privateMedicalVenueHotels2027: PrivateMedicalVenueHotel2027[] = [
     municipality: "前橋市",
     officialUrl: "https://www.cinquante.net/",
     officialBookingUrl: "https://www.cinquante.net/reserve.shtml",
+    officialBookingLabel: "空室・料金を確認",
     nearestStation: "JR両毛線 前橋駅",
     venueAccess: [
       {
@@ -5549,7 +5551,7 @@ export const privateMedicalVenueHotels2027: PrivateMedicalVenueHotel2027[] = [
       amenity("desk_lamp", "電気スタンド貸出", "フロントで電気スタンドを無料貸出しています。", "https://www.cinquante.net/faq.shtml"),
     ],
     operatingStatus: "official_site_active",
-    operatingStatusEvidenceUrl: "https://www.cinquante.net/news/topics.cgi",
+    operatingStatusEvidenceUrl: "https://www.cinquante.net/",
     reviewState: "verified",
     verifiedAt: JICHI_GUNMA_MEETING_291_VERIFIED_AT,
     note: "群馬県庁までホテル公式徒歩5分で、鉄道・バスに依存しない地域系ビジネスホテルです。全室の筆記机・無料Wi-Fi、3階ランドリールーム、6:30開始の朝食、電気スタンド貸出を施設公式で確認しています。18歳未満だけで宿泊する場合の可否・必要書類は公式サイトで確認できないため、予約前にホテルへ問い合わせて書面で条件を確認してください。",

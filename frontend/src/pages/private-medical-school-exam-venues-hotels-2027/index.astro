@@ -1094,7 +1094,7 @@ const structuredData = {
                             <div class="venue-guide-hotel__links">
                               <a href={hotel.officialUrl} target="_blank" rel="noopener noreferrer">ホテル公式 ↗</a>
                               {hotel.operatingStatusEvidenceUrl && hotel.operatingStatusEvidenceUrl !== hotel.officialUrl && <a href={hotel.operatingStatusEvidenceUrl} target="_blank" rel="noopener noreferrer">営業情報 ↗</a>}
-                              {hotel.officialBookingUrl && <a href={hotel.officialBookingUrl} target="_blank" rel="noopener noreferrer">公式予約 ↗</a>}
+                              {hotel.officialBookingUrl && <a href={hotel.officialBookingUrl} target="_blank" rel="noopener noreferrer">{hotel.officialBookingLabel ?? "公式予約"} ↗</a>}
                             </div>
                           </article>
                         );
