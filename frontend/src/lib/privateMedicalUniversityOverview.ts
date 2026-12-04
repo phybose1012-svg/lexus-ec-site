@@ -31,23 +31,25 @@ const renderSection = ({ paragraphs, links }: OverviewSection) =>
     '<p><a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a></p>').join("");
 
 function overviewKeyPoints(data: UniversityOverview): string[] {
-  const outcomes = data.facts.filter(([label]) => /合格/.test(label));
-  const applications = data.facts.filter(([label]) => /志願者|受験者/.test(label));
-  const metrics = [...outcomes, ...applications].slice(0, 2);
+  const counts = data.facts.filter(([label]) => /志願者|受験者/.test(label));
+  const outcomes = data.facts.filter(([label]) => /合格/.test(label) && !/内訳|内数|男女|浪人/.test(label));
+  const metrics = [...outcomes, ...counts].slice(0, 2);
+  const category = data.category === "入学試験結果" || data.category === "医学部の入試結果"
+    ? "" : "・" + data.category;
   const points = metrics.length
-    ? ["2026年度の" + data.category + "（実施済み）では、" + metrics.map(([label, value]) => label + " " + value).join("、") + "。"]
+    ? ["2026年度入試結果" + category + "：" + metrics.map(([label, value]) => label + " " + value).join("、") + "。"]
     : [];
 
-  const amounts = data.sections["学納金"]?.paragraphs ?? [];
-  const tuitionYear = amounts.find((text) => /^20\d{2}年度/.test(text));
-  const initialTuition = amounts.find((text) => text.startsWith("初年度："))?.slice("初年度：".length);
-  const totalTuition = amounts.find((text) => text.startsWith("6年間："))?.slice("6年間：".length);
-  const feeNote = amounts.find((text) => /委託徴収|諸会費|寮費|準備費|修学資金|学生会費|同窓会費|保険|学費は/.test(text));
-  if (initialTuition) {
-    const basis = tuitionYear ? "（" + tuitionYear + "）" : "（大学公表額）";
-    const amountsText = "初年度 " + initialTuition + (totalTuition ? "、6年間 " + totalTuition : "");
-    points.push("学納金" + basis + "は" + amountsText + "。" + (feeNote ?? ""));
+  const fees = data.sections["学納金"]?.paragraphs ?? [];
+  const year = fees.find((text) => /^20\d{2}年度/.test(text));
+  const firstYear = fees.find((text) => text.startsWith("初年度："))?.slice("初年度：".length);
+  const total = fees.find((text) => text.startsWith("6年間："))?.slice("6年間：".length);
+  const notice = fees.find((text) => /委託徴収|会費|寮費|準備費|修学資金|保険|学費は/.test(text));
+  if (firstYear) {
+    const label = year ? "学納金（" + year.replace(/向けの学費案内$/, "") + "）" : "大学公表の学納金";
+    points.push(label + "：初年度 " + firstYear + (total ? "、6年間 " + total : "") + "。" + (notice ?? ""));
   }
+
   return points;
 }
 
