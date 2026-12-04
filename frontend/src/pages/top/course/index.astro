@@ -346,6 +346,11 @@ const courses = [
     height: 19px;
     font-size: .69rem;
   }
+  @container (width < 530px) {
+    .card-body {
+      padding-block: 17px 18px;
+    }
+  }
   @container (min-width:530px) {
     .course-overview__panel {
       padding: 18px 23px 24px;
