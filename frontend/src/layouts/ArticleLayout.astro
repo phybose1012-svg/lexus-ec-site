@@ -1,4 +1,5 @@
 ---
+import nationalMedicalOverview from "../data/nationalMedicalAdmissions2027Refresh.json";
 import ArticleCta from "../components/articles/ArticleCta.astro";
 import ArticleInfoGrid from "../components/articles/ArticleInfoGrid.astro";
 import { privateMedicalUniversities2027 } from "../data/privateMedicalAdmissions2027";
@@ -77,6 +78,7 @@ const {
 } = Astro.props;
 
 const pathname = new URL(canonical, "https://lexus-ec.com").pathname;
+const isNationalMedicalOverview = template === "admission-info" && Object.hasOwn(nationalMedicalOverview.universities, pathname);
 const isPrivateMedicalOverview = hasPrivateMedicalUniversityOverview(pathname);
 const isUniversityInterviewGuide =
   template === "interview-prep-guide" && /-interview-guide(?:-\d+)?\/$/.test(pathname);
@@ -244,7 +246,7 @@ const resolvedCtaVariant = ctaVariant ?? templateDefinition.ctaVariant;
           topLink={showTopLink}
         />
         <ArticleCta variant={resolvedCtaVariant} />
-        {showArticleDetails && tags.length > 0 && (
+        {showArticleDetails && !isNationalMedicalOverview && tags.length > 0 && (
           <section class="article-tags" aria-label="タグ">
             <p>タグ</p>
             <ul>
