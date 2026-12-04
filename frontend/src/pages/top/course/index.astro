@@ -9,78 +9,75 @@ const gardenImage = "/assets/legacy/wp-content/uploads/2026/01/レクサス専�
 
 const courses = [
   {
-    target: "◆ 既卒生・再受験生 対象フルコース ◆",
+    target: "既卒生・再受験生",
     name: "レクサス プレミア 本科",
-    english: "Premier Main Course",
+    targetDetail: "対象フルコース",
     description: "医学部受験を全面的にサポートする“オールインワン”コースです。各科目クラス分けあり。",
     href: "/lexus-premier/",
     tone: "premier",
-    mark: "diamond",
+    mark: "◆",
   },
   {
-    target: "◆ 既卒・再受験・高1～3 対象コース ◆",
+    target: "既卒・再受験・高1～3",
     name: "オーダーメード演習 コース",
-    english: "Custom-made Course",
     description: "自分のレベルに合った演習ベースのカリキュラムで倍速学習をするコースです。",
     href: "/top/course/custom-made-course/",
     tone: "custom",
-    mark: "rocket",
+    mark: "✎",
   },
   {
-    target: "◆ 高1・高2 対象コース ◆",
-    name: "メディカル準備コース (高等部)",
-    english: "Medical Prep Course",
+    target: "高1・高2",
+    name: "メディカル準備コース",
+    division: "高等部",
     description: "医学部受験で優位に立つ先取り学習コースです。慶應、日大の内部進学対策も承ります。",
     href: "/top/course/medical-prep/",
-    tone: "prep",
-    mark: "tree",
+    tone: "senior",
+    mark: "↗",
   },
   {
-    target: "◆ 中学生 対象コース ◆",
-    name: "メディカル準備コース (中等部)",
-    english: "Medical Prep Course",
+    target: "中学生",
+    name: "メディカル準備コース",
+    division: "中等部",
     description: "先手必勝！難関医学部を目指す中高一貫カリキュラムの先取り学習コースです。",
     href: "/top/course/medical-prep-junior/",
     tone: "junior",
-    mark: "leaf",
+    mark: "✦",
   },
 ];
 ---
 
 <SiteLayout title="医学部対策 - コース紹介と学費" description="医学部対策 - 学費を抑えたい方は「選抜SSコース」、初歩から学習したい方は「Introductionコース」がオススメです。あなたに合ったコースがきっと見つかります！ - レクサス教育センター - 医学部予備校 - 創立33年 - 専用寮アリ" canonical="https://lexus-ec.com/top/course/" ogImage={seo.ogImage}>
   <main class="course-page">
-    <section class="course-top-ribbon" aria-hidden="true">
-      <img src={logoStrip} alt="" width="1024" height="74" decoding="async" />
-    </section>
-
-    <section class="course-hero">
-      <div class="content course-hero__inner">
-        <p class="page-head__label">COURSE</p>
-        <h1 class="page-head__title">医学部合格へ続く コースをご案内</h1>
-        <span class="page-head__rule" aria-hidden="true"></span>
-        <p class="course-hero__lead">ご自身のタイプに合った<br />「コース選択」が合格への第一歩。</p>
-      </div>
-    </section>
-
-    <section class="course-list" aria-labelledby="course-list-title">
-      <div class="content">
-        <header class="course-list__head">
-          <h2 id="course-list-title">コース 一覧</h2>
+    <section class="course-overview" aria-labelledby="course-overview-title">
+      <div class="course-overview__panel">
+        <header class="overview-header">
+          <div>
+            <h1 id="course-overview-title"><span>医学部合格へ続く</span> <span>コースをご案内</span></h1>
+            <p class="hero-lead"><span>ご自身のタイプに合った</span><span>「コース選択」が合格への第一歩。</span></p>
+          </div>
+          <img class="course-art" src="/assets/illustrations/lexus-kun-course-book.webp" alt="" width="88" height="88" decoding="async" />
         </header>
-        <div class="course-band-list">
+
+        <ul class="course-grid">
           {courses.map((course) => (
-            <article class="course-band-item">
-              <h3>{course.target}</h3>
-              <a class={`course-band course-band--${course.tone}`} href={course.href}>
-                <span class={`course-band__mark course-band__mark--${course.mark}`} aria-hidden="true"></span>
-                <h4>{course.name}</h4>
-                <em>{course.english}</em>
-                <span>{course.description}</span>
+            <li class={course.tone}>
+              <a class="tile" href={course.href}>
+                <div class="band">
+                  <span class="grade">
+                    {course.target}
+                    {course.targetDetail && <><br />{course.targetDetail}</>}
+                  </span>
+                  <span class="symbol" aria-hidden="true">{course.mark}</span>
+                </div>
+                <div class="card-body">
+                  <h2>{course.name}{course.division && <> <small>{course.division}</small></>}</h2>
+                  <p>{course.description}</p>
+                  <span class="next">詳しく見る <b aria-hidden="true">→</b></span>
+                </div>
               </a>
-              <a class={`course-detail-button course-detail-button--${course.tone}`} href={course.href}>☞ コースの内容を見る</a>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 
@@ -113,3 +110,295 @@ const courses = [
     </section>
   </main>
 </SiteLayout>
+
+<style>
+  .course-overview {
+    padding: 12px clamp(8px,3vw,22px) 28px;
+    container-type: inline-size;
+  }
+  .course-overview__panel {
+    font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Yu Gothic UI","Noto Sans CJK JP",sans-serif;
+    max-width: 1020px;
+    margin: auto;
+    border: 1px solid #b38a42;
+    border-radius: 13px;
+    box-shadow: 0 16px 42px #43292829;
+    overflow: hidden;
+    padding: 11px 8px 15px;
+    background: radial-gradient(ellipse at 81% 0%,#ffebba 0,transparent 47%),linear-gradient(140deg,#fff9ed,#f5ead5);
+  }
+  .overview-header {
+    position: relative;
+    min-height: 81px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 5px 6px 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #c2964b;
+  }
+  .overview-header::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #fff8e9;
+  }
+  .overview-header h1,
+  .overview-header p,
+  .card-body h2,
+  .card-body p {
+    margin: 0;
+  }
+  .overview-header h1 {
+    font-weight: 850;
+    color: #292019;
+    line-height: 1.25;
+    letter-spacing: .035em;
+    font-size: clamp(1.22rem,5.05cqw,2.27rem);
+  }
+  .overview-header h1 span,
+  .hero-lead span {
+    display: block;
+  }
+  .overview-header h1 span:first-child {
+    font-size: .72em;
+    color: #654715;
+    margin-bottom: 3px;
+  }
+  .hero-lead {
+    margin-top: 6px;
+    color: #4f3e30;
+    font-size: .79rem;
+    line-height: 1.45;
+    font-weight: 720;
+  }
+  .course-art {
+    display: block;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin-right: 1px;
+  }
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .course-grid li {
+    min-width: 0;
+  }
+  .premier {
+    --deep: #20140e;
+    --accent: #654220;
+    --trim: #c89b4a;
+    --surface: #fff7e4;
+    --ink: #654018;
+  }
+  .custom {
+    --deep: #231730;
+    --accent: #783124;
+    --trim: #ce9c58;
+    --surface: #fff3ec;
+    --ink: #73301e;
+  }
+  .senior {
+    --deep: #06332d;
+    --accent: #17674d;
+    --trim: #b7a15e;
+    --surface: #eefbf1;
+    --ink: #0e503a;
+  }
+  .junior {
+    --deep: #13214b;
+    --accent: #355cac;
+    --trim: #baa05a;
+    --surface: #f0f5ff;
+    --ink: #1f3c79;
+  }
+  .tile {
+    height: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: #22202a;
+    text-decoration: none;
+    border: 1px solid var(--trim);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2px #fff9,0 4px 8px #45321d26;
+    transition: box-shadow .18s,transform .18s;
+  }
+  .tile:focus-visible {
+    outline: 3px solid #2050c4;
+    outline-offset: 3px;
+  }
+  .tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px #48331f37;
+  }
+  .band {
+    position: relative;
+    isolation: isolate;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 5px 7px;
+    background: radial-gradient(ellipse at 90% -25%,#ffd77f56,transparent 57%),linear-gradient(110deg,var(--deep) 0%,var(--accent) 100%);
+    color: #fff6e7;
+    border-bottom: 2px solid var(--trim);
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border: 1px solid #fae6ab45;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: polygon(71% 0,100% 0,100% 100%,59% 100%);
+    background: repeating-linear-gradient(132deg,transparent 0 6px,#ffdfa938 6px 7px);
+    pointer-events: none;
+  }
+  .grade {
+    position: relative;
+    font-size: .72rem;
+    font-weight: 850;
+    line-height: 1.36;
+    margin-right: 25px;
+  }
+  .symbol {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4d2d14;
+    background: linear-gradient(143deg,#fff0c2,#dfaf58);
+    width: 22px;
+    height: 22px;
+    border: 1px solid #fff1bd;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: .76rem;
+    font-weight: 900;
+    box-shadow: 0 2px 5px #1c0d0a75;
+  }
+  .card-body {
+    padding: 7px 7px 8px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-body h2 {
+    font-size: clamp(.96rem,3.97cqw,1.45rem);
+    font-weight: 850;
+    line-height: 1.33;
+    color: #211a20;
+  }
+  .card-body h2 small {
+    white-space: nowrap;
+    color: var(--ink);
+    font-size: .80em;
+    font-weight: 850;
+  }
+  .card-body p {
+    font-size: .83rem;
+    font-weight: 680;
+    line-height: 1.55;
+    margin: 5px 0 7px;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+  .next {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    color: var(--ink);
+    font-size: .76rem;
+    font-weight: 850;
+    margin-top: auto;
+  }
+  .next b {
+    display: grid;
+    place-items: center;
+    color: #503015;
+    background: linear-gradient(142deg,#fff0bb,#ddac52);
+    border: 1px solid #bc9752;
+    border-radius: 50%;
+    min-width: 19px;
+    height: 19px;
+    font-size: .69rem;
+  }
+  @container (min-width:530px) {
+    .course-overview__panel {
+      padding: 18px 23px 24px;
+    }
+    .overview-header {
+      padding-bottom: 11px;
+      margin-bottom: 14px;
+      gap: 16px;
+    }
+    .course-art {
+      width: 88px;
+      height: 88px;
+      margin-right: 7px;
+    }
+    .hero-lead {
+      font-size: .94rem;
+    }
+    .hero-lead span {
+      display: inline;
+    }
+    .hero-lead span + span::before {
+      content: ' ';
+    }
+    .course-grid {
+      gap: 13px;
+    }
+    .band {
+      min-height: 47px;
+      padding-inline: 12px;
+    }
+    .grade {
+      font-size: .92rem;
+    }
+    .symbol {
+      width: 29px;
+      height: 29px;
+      right: 11px;
+      font-size: .99rem;
+    }
+    .card-body {
+      padding: 10px 13px 10px;
+    }
+    .card-body p {
+      font-size: .97rem;
+      margin: 6px 0 9px;
+    }
+    .next {
+      font-size: .83rem;
+    }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .tile {
+      transition: none;
+    }
+  }
+</style>
