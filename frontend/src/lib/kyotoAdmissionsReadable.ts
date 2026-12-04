@@ -62,7 +62,7 @@ export function renderKyotoAdmissionsReadable(data:UniversityAdmissions):string 
  ${para('調査書の利用','氏名・性別・住所等、個人を特定する情報や属性情報を除いて面接の参考資料とします。記載のない場合や不明確・疑義がある場合等には、卒業学校等に別途書類を求めることがあります。')}`);
  const generalVenue=group(r(G,'venue',0,1),para('一般前期の試験会場','吉田キャンパス（京都市左京区）で実施予定です。志願者数によっては別の場所で実施する場合があります。具体的な実施場所・経路は第1段階選抜結果発表・受験票ダウンロード時に案内されます。集合時刻・試験室は受験票と受験上の諸注意を確認してください。'));
  const pending=group([...r(G,'schedule',10,11),...r(G,'exam',12)],`
- <h4 id="admission-pending">一般選抜の未公表事項</h4><p>2027年度一般選抜の正式学生募集要項は、2026年12月中旬の公表予定です。次の事項は公開後に更新します。</p>${conditions([
+ <h4 id="admission-pending">一般選抜の未公表事項</h4><p>2027年度一般選抜の正式学生募集要項は、2026年12月中旬の公表予定です。次の事項は公開後に大学公式の募集要項をご確認ください。</p>${conditions([
  c('出願の細目','Web登録・検定料納入の開始締切時刻、検定料の金額・納入方法、書類受理の締切時刻、必着・消印条件と郵送方法は未公表です。'),c('発表と入学手続','第1段階選抜・最終合格の発表時刻と方法、入学手続期間・締切は未公表です。'),c('面接の細目','個人ごとの面接所要時間、人数構成は未公表です。')
  ])}`);
  const general=`<section data-admission-scheme="${G}"><h3 id="admission-general">一般前期の日程・選抜</h3>${generalDates}${generalScores}${generalSubjects}${generalConditions}${noted(G,3,'高卒認定合格者の情報免除')}${noted(G,4,'個別入学資格審査')}${generalVenue}${pending}${noted(G,6,'受験上の合理的配慮')}${panel(['selection-2027','general-guide-index','general-procedure-index','general-changes-index'])}</section>`;

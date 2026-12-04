@@ -2,7 +2,7 @@
   "path": "/information-sapporoika/",
   "university": "札幌医科大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-15T04:06:17.999Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -130,6 +130,18 @@
       "retrievedAt": "2026-10-15T04:04:25.945276+00:00",
       "sha256": "03b9c6073c75f22f1be8b28df0c13ecdce39988054ff69dc05ddf1ea725f0725",
       "title": "医学科入試統計の掲載・訂正案内"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://web.sapmed.ac.jp/jp/public/exam/fh7a0100000000vn-att/a3099n000000007t.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://web.sapmed.ac.jp/jp/public/exam/fh7a0100000000vn-att/a3099n000000007t.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -148,11 +160,12 @@
         },
         {
           "label": "出願登録・検定料",
-          "value": "2027年度の登録開始・支払期間・検定料詳細は未公表。募集要項は2026年10月下旬頃に公表予定です。",
+          "value": "2027年度の登録開始・支払期間・検定料詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
-            "general-index"
+            "national-general-guide-2027",
+            "general-index",
+            "december-general-guide"
           ],
-          "status": "unpublished",
           "group": "出願・試験日程"
         },
         {
@@ -166,11 +179,12 @@
         },
         {
           "label": "科目別試験時刻",
-          "value": "未公表。2027年度募集要項と受験票の指定を確認してください。",
+          "value": "要確認：2027年度募集要項と受験票の指定を確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "出願・試験日程"
         },
         {
@@ -184,11 +198,12 @@
         },
         {
           "label": "入学手続",
-          "value": "2027年度の手続期間・提出物等は未公表です。",
+          "value": "要確認：入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "出願・試験日程"
         },
         {
@@ -530,11 +545,12 @@
       "venueRows": [
         {
           "label": "個別試験の会場",
-          "value": "未公表。2027年度募集要項と受験票の指定を確認してください。",
+          "value": "要確認：2027年度募集要項と受験票の指定を確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "会場"
         }
       ],
@@ -562,11 +578,12 @@
         },
         {
           "label": "出願登録・検定料",
-          "value": "2027年度の登録開始・支払期間・検定料詳細は未公表。募集要項は2026年10月下旬頃に公表予定です。",
+          "value": "2027年度の登録開始・支払期間・検定料詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
-            "general-index"
+            "national-general-guide-2027",
+            "general-index",
+            "december-general-guide"
           ],
-          "status": "unpublished",
           "group": "出願・試験日程"
         },
         {
@@ -580,11 +597,12 @@
         },
         {
           "label": "科目別試験時刻",
-          "value": "未公表。2027年度募集要項と受験票の指定を確認してください。",
+          "value": "要確認：2027年度募集要項と受験票の指定を確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "出願・試験日程"
         },
         {
@@ -598,11 +616,12 @@
         },
         {
           "label": "入学手続",
-          "value": "2027年度の手続期間・提出物等は未公表です。",
+          "value": "要確認：入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "出願・試験日程"
         },
         {
@@ -953,11 +972,12 @@
       "venueRows": [
         {
           "label": "個別試験の会場",
-          "value": "未公表。2027年度募集要項と受験票の指定を確認してください。",
+          "value": "要確認：2027年度募集要項と受験票の指定を確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished",
+          "status": "needs-confirmation",
           "group": "会場"
         }
       ],
@@ -2159,7 +2179,7 @@
   "coverageNotes": [
     "2027年度医学科の一般枠・札医大卒後研修枠・道民枠・特別枠・私費外国人留学生選抜を掲載しています。保健医療学部・大学院の選抜は含みません。",
     "一般20人・卒後研修55人・道民20人・特別15人の合計110人は、認可申請中の特別枠臨時増員8人を含む人数です。認可後の変更案内も確認してください。",
-    "一般選抜と私費外国人留学生選抜の2027年度募集要項は未公表です。2026年10月下旬頃の公表予定。掲載した選抜要項で判明する日程と、未公表の詳細を分けています。",
+    "2027年度の一般選抜学生募集要項は公開済みです。出願登録・検定料・書類提出の締切はそれぞれ公式要項でご確認ください。試験当日の会場と集合時刻は大学の受験案内と受験票でご確認ください。",
     "私費外国人選抜の出願開始・締切・合格発表は、公式選抜要項の日付と曜日が一致しないため確認待ちです。訂正通知・2027年度募集要項を確認してください。",
     "2026年10月2日の募集枠変更予告は2028年度入学者選抜（2027年度実施）についてです。この変更は2027年度入学の募集人数・枠には適用されません。",
     "出願前は大学の変更通知と受験票を確認してください。入試係は011-611-2111（内線21830・21840）、平日8:45〜17:30です。"

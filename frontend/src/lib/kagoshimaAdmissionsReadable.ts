@@ -4,7 +4,7 @@ import { admissionFactAttributes as attrs, escapeAdmissionText as esc, renderAdm
 import type { AdmissionReaderRow } from './admissionsReaderPrimitives.ts';
 
 export function kagoshimaAdmissionsMetadata(data:UniversityAdmissions) {
- return {title:'鹿児島大学医学部｜2027年度入試情報',displayTitle:'鹿児島大学 医学部2027年度入試情報',displayTitleLines:['鹿児島大学 医学部','2027年度入試情報'],modified:data.verifiedAt.slice(0,10),description:'鹿児島大学医学科の2027年度入試情報。一般前期・後期、地域枠推薦Ⅱ、IB、私費留学生の募集人数、日程、科目・配点、出願条件、卒後勤務と2026年度医学科入学者統計を紹介します。',lead:'鹿児島大学医学部医学科の2027年度入試について、選抜方式別の日程、会場、科目・配点、出題範囲と出願条件をまとめています。試験時刻などの未公表項目は募集要項・受験案内の公開後に更新します。出願前には大学の正式募集要項と変更通知をご確認ください。',keyPoints:['一般前期は数学・理科・英語と面接、一般後期は小論文と面接を課します。','一般前期は共通テスト925点＋個別920点、後期は925点＋個別320点。後期の第1段階選抜は約11倍へ変更されています。','地域枠推薦Ⅱは県内高校の卒業・卒業見込み者が対象。面接は2026年12月12日で、県修学資金の貸与と卒後の県内勤務等が必要です。']};
+ return {title:'鹿児島大学医学部｜2027年度入試情報',displayTitle:'鹿児島大学 医学部2027年度入試情報',displayTitleLines:['鹿児島大学 医学部','2027年度入試情報'],modified:data.verifiedAt.slice(0,10),description:'鹿児島大学医学科の2027年度入試情報。一般前期・後期、地域枠推薦Ⅱ、IB、私費留学生の募集人数、日程、科目・配点、出願条件、卒後勤務と2026年度医学科入学者統計を紹介します。',lead:'鹿児島大学医学部医学科の2027年度入試について、選抜方式別の日程、会場、科目・配点、出題範囲と出願条件をまとめています。試験時刻や出願条件は、大学の2027年度募集要項・受験案内をご確認ください。出願前には大学の正式募集要項と変更通知をご確認ください。',keyPoints:['一般前期は数学・理科・英語と面接、一般後期は小論文と面接を課します。','一般前期は共通テスト925点＋個別920点、後期は925点＋個別320点。後期の第1段階選抜は約11倍へ変更されています。','地域枠推薦Ⅱは県内高校の卒業・卒業見込み者が対象。面接は2026年12月12日で、県修学資金の貸与と卒後の県内勤務等が必要です。']};
 }
 
 const prefix=['general-early','general-late','recommendation-ii-regional'];
@@ -54,13 +54,13 @@ export function renderKagoshimaAdmissionsReadable(data:UniversityAdmissions):str
  commonSubjectRows[2]={...commonSubjectRows[2],label:'共通テスト・英語の換算',value:'外国語は英語（リスニングを含む）。R150点・L50点、リスニング免除者はRのみ200点に換算。'};
  const ct=`<h3 id="admission-common-test">一般前期・後期・推薦Ⅱの共通テスト</h3>${score('2027年度・医学科 共通テスト6教科8科目',['教科','配点'],[['国語','200点'],['地歴・公民（1科目）','100点'],['数学（2科目）','200点'],['理科（2科目）','200点'],['英語','200点'],['情報Ⅰ','25点'],['合計','925点']],common)}${conditions(commonSubjectRows)}${sourcePanel(['selection-2027','recommendation-2027'])}`;
  const english=`<h3 id="admission-english-benefit">一般前期・後期・推薦Ⅱの外部英語優遇</h3>${conditions([0,1,2].map(n=>merged([`general-early/exam/${9+n}`,`general-late/exam/${7+n}`,`recommendation-ii-regional/exam/${7+n}`])))}${sourcePanel(['selection-2027','recommendation-2027'])}`;
- const generalUnpublished=`<h3 id="admission-general-unpublished">一般前期・後期の共通出願条件と未公表事項</h3>${conditions([merged(['general-early/schedule/1','general-late/schedule/1'])])}<p>日程・科目・配点は公表されています。以下の未公表事項は一般前期・後期に共通です。</p>${conditions([
+ const generalUnpublished=`<h3 id="admission-general-unpublished">一般前期・後期の共通出願条件</h3>${conditions([merged(['general-early/schedule/1','general-late/schedule/1'])])}<p>2027年度一般選抜募集要項は2026年11月13日に公表されました。締切時刻や書類条件は公式要項でご確認ください。</p>${conditions([
   ...[3,6].map(n=>merged([`general-early/schedule/${n}`,`general-late/schedule/${n}`])),
-  {label:'合格発表時刻',value:'前期・後期の発表時刻は未公表です。',origins:[],sourceIds:['selection-2027','guide-index'],status:'unpublished'},
-  {label:'入学手続の締切・書類条件',value:'前期・後期の入学手続の締切時刻、提出方法・必要書類は未公表です。',origins:[],sourceIds:['selection-2027','guide-index'],status:'unpublished'},
+  {label:'合格発表時刻',value:'前期・後期の合格発表時刻は、大学の2027年度一般選抜募集要項をご確認ください。',origins:[],sourceIds:['selection-2027','guide-index'],status:'unpublished'},
+  {label:'入学手続の締切・書類条件',value:'前期・後期の入学手続の締切時刻、提出方法・必要書類は、大学の2027年度一般選抜募集要項をご確認ください。',origins:[],sourceIds:['selection-2027','guide-index'],status:'unpublished'},
   merged(['general-early/venue/0','general-late/venue/0']),
-  {label:'試験の詳細・不合格基準',value:'前期の面接形態・所要時間、後期の試験時間・面接形態、両日程の具体的な不合格基準は未公表です。正式募集要項の公開後に確認してください。',origins:['general-early/exam/12','general-late/exam/10'],sourceIds:['guide-index'],status:'unpublished'}
- ])}<p>正式募集要項・受験案内の公表後に、上記の時刻・会場・書類条件を反映します。</p>${sourcePanel(['guide-index','venue-index','selection-2027'])}`;
+  {label:'試験の詳細・不合格基準',value:'前期の面接形態・所要時間、後期の試験時間・面接形態、両日程の不合格基準は、大学の2027年度一般選抜募集要項をご確認ください。',origins:['general-early/exam/12','general-late/exam/10'],sourceIds:['guide-index'],status:'unpublished'}
+ ])}<p>試験時刻・会場・書類条件は、大学の2027年度募集要項・受験案内をご確認ください。</p>${sourcePanel(['guide-index','venue-index','selection-2027'])}`;
  const ticketOrigins=['recommendation-ii-regional/venue/1','international-baccalaureate/venue/1','international-private/venue/1'];
  const commonVenues=`<h3 id="admission-special-venues">推薦Ⅱ・IB・私費留学生の会場・受験票</h3>${conditions([
   merged(['recommendation-ii-regional/venue/0','international-baccalaureate/venue/0'],'推薦Ⅱ・IBの面接会場'),
@@ -97,7 +97,7 @@ export function renderKagoshimaAdmissionsReadable(data:UniversityAdmissions):str
   examRows=examRows.map(r=>({...r,value:r.value.replace(/^200点。|^面接120点。|^面接80点、共通テストと合計1005点。/u,'').replace(/2科目計400点。|個別試験920点、共通テストとの総点1845点。|個別試験320点、共通テストとの総点1245点。/u,'')}));
   const exam=`<div class="admission-exam-group" ${groupAttrs(scoreOrigins)}>${withoutMarkers(scores+conditions(examRows),scoreOrigins)}</div>`;
   const noteIndices=s.notes.map((_,n)=>n).filter(n=>!(i<2&&n===0)&&!(i===2&&[0,1,4,5].includes(n))&&!(i===4&&n===2)&&!(i===2&&n===6)&&!(i===3&&n===1)&&!(i===4&&n===3));
-  return `<section class="admission-readable-scheme" data-admission-scheme="${s.id}"><h3 id="admission-${s.id}">${routeNames[i]}</h3>${heading(`${routeNames[i]}の出願・試験・手続`)}${procedure}${i<2?'<p><a href="#admission-general-unpublished">一般前期・後期の共通出願条件と未公表事項</a></p>':heading(`${routeNames[i]}の出願資格・募集条件`)+withoutMarkers(conditions(qualifications),['recommendation-ii-regional/schedule/0'])}${heading(`${routeNames[i]}の科目・配点・判定`)}${i<3?'<p><a href="#admission-common-test">共通テストの科目・配点</a>と<a href="#admission-english-benefit">外部英語優遇の基準</a></p>':''}${exam}${i===4?heading(`${routeNames[i]}の受験方法`)+conditions(origins('venue',[0])):''}${noteIndices.length?heading(`${routeNames[i]}の併願・書類・検定料の注意`)+conditions(origins('note',noteIndices)):''}${i===4?'<p><a href="#admission-fees">入学料・授業料の制度</a></p>':''}${sourcePanel([...new Set([...s.scheduleRows,...s.examRows,...s.venueRows,...s.notes].flatMap(r=>r.sourceIds))])}</section>`;
+  return `<section class="admission-readable-scheme" data-admission-scheme="${s.id}"><h3 id="admission-${s.id}">${routeNames[i]}</h3>${heading(`${routeNames[i]}の出願・試験・手続`)}${procedure}${i<2?'<p><a href="#admission-general-unpublished">一般前期・後期の共通出願条件</a></p>':heading(`${routeNames[i]}の出願資格・募集条件`)+withoutMarkers(conditions(qualifications),['recommendation-ii-regional/schedule/0'])}${heading(`${routeNames[i]}の科目・配点・判定`)}${i<3?'<p><a href="#admission-common-test">共通テストの科目・配点</a>と<a href="#admission-english-benefit">外部英語優遇の基準</a></p>':''}${exam}${i===4?heading(`${routeNames[i]}の受験方法`)+conditions(origins('venue',[0])):''}${noteIndices.length?heading(`${routeNames[i]}の併願・書類・検定料の注意`)+conditions(origins('note',noteIndices)):''}${i===4?'<p><a href="#admission-fees">入学料・授業料の制度</a></p>':''}${sourcePanel([...new Set([...s.scheduleRows,...s.examRows,...s.venueRows,...s.notes].flatMap(r=>r.sourceIds))])}</section>`;
  }).join('');
  const regional=`<h3 id="admission-regional-career">地域枠の修学資金・卒後勤務・離脱条件</h3>${conditions([row('recommendation-ii-regional/schedule/3'),...[0,4,5,1].map(n=>row(`recommendation-ii-regional/note/${n}`))])}${sourcePanel(['recommendation-2027','recommendation-pledge','venue-index'])}`;
  const refundOrigins=['recommendation-ii-regional/note/6','international-baccalaureate/note/1','international-private/note/3'];

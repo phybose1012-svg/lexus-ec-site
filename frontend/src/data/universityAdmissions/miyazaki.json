@@ -2,7 +2,7 @@
   "path": "/information-miyazaki/",
   "university": "宮崎大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-15T04:09:35.662Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -95,6 +95,18 @@
       "pages": "PDF pp3–5（冊子pp1–3） 医師修学資金貸与医師",
       "retrievedAt": "2026-10-15T04:06:07.376Z",
       "sha256": "7fa6eb33eef298c67279e624e79dd1f8332cfb7aa5f3137aafac847bf568a917"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.miyazaki-u.ac.jp/exam/R9_ippan_youkou2.pdf",
+      "title": "2027年度 一般選抜学生募集要項",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.miyazaki-u.ac.jp/exam/R9_ippan_youkou2.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -128,12 +140,12 @@
         },
         {
           "label": "Web出願登録期間・締切時刻",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "2027年1月22日（金）から2月3日（水）17時まで。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願完了の手順",
@@ -145,30 +157,30 @@
         },
         {
           "label": "検定料額（2027年度一般選抜）",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "17,000円。決済方法に応じたシステム利用料は別途必要です。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "検定料の独立した支払期限（2027年度一般選抜）",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "Web出願登録期間内に入学検定料の支払いを完了してください。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "書類提出の締切時刻・郵送条件",
-          "value": "未公表。2027年度の最終到着時刻、必着／消印有効の条件は一般選抜学生募集要項で確認。",
+          "value": "2027年1月25日（月）から2月3日（水）17時必着。一般書留・速達で郵送。受付期間中の平日9時～17時は持参も可能です。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "第1段階選抜の結果通知日",
@@ -197,12 +209,13 @@
         },
         {
           "label": "合格発表の時刻・方法",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "要確認：発表時刻と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "入学手続締切日",
@@ -214,12 +227,13 @@
         },
         {
           "label": "入学手続の締切時刻・方法",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "要確認：入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -329,12 +343,13 @@
         },
         {
           "label": "各科目の時間割・面接時間",
-          "value": "未公表。2027年度一般選抜学生募集要項で確認。",
+          "value": "要確認：2027年度一般選抜学生募集要項で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
@@ -348,12 +363,13 @@
         },
         {
           "label": "試験室・集合場所・受付時刻",
-          "value": "未公表。2027年度一般選抜学生募集要項・受験案内で確認。",
+          "value": "要確認：2027年度一般選抜学生募集要項・受験案内で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -382,7 +398,7 @@
           ]
         },
         {
-          "text": "一般選抜の詳細は2026年11月下旬公表予定です。出願前に2027年度募集要項と大学の変更通知を確認してください。",
+          "text": "2027年度一般選抜募集要項は公開済みです。出願前に2027年度募集要項と大学の変更通知を確認してください。",
           "sourceIds": [
             "selection-2027",
             "changes-page"
@@ -420,12 +436,12 @@
         },
         {
           "label": "Web出願登録期間・締切時刻",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "2027年1月22日（金）から2月3日（水）17時まで。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願完了の手順",
@@ -437,30 +453,30 @@
         },
         {
           "label": "検定料額（2027年度一般選抜）",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "17,000円。決済方法に応じたシステム利用料は別途必要です。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "検定料の独立した支払期限（2027年度一般選抜）",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "Web出願登録期間内に入学検定料の支払いを完了してください。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "書類提出の締切時刻・郵送条件",
-          "value": "未公表。2027年度の最終到着時刻、必着／消印有効の条件は一般選抜学生募集要項で確認。",
+          "value": "2027年1月25日（月）から2月3日（水）17時必着。一般書留・速達で郵送。受付期間中の平日9時～17時は持参も可能です。",
           "sourceIds": [
             "selection-2027",
-            "general-page"
-          ],
-          "status": "unpublished"
+            "general-page",
+            "december-general-guide"
+          ]
         },
         {
           "label": "第1段階選抜の結果通知日",
@@ -489,12 +505,13 @@
         },
         {
           "label": "合格発表の時刻・方法",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "要確認：発表時刻と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "入学手続締切日",
@@ -506,12 +523,13 @@
         },
         {
           "label": "入学手続の締切時刻・方法",
-          "value": "未公表。2027年度一般選抜学生募集要項は2026年11月下旬公表予定。",
+          "value": "要確認：入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -605,12 +623,13 @@
         },
         {
           "label": "各科目の時間割・面接時間",
-          "value": "未公表。2027年度一般選抜学生募集要項で確認。",
+          "value": "要確認：2027年度一般選抜学生募集要項で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
@@ -624,12 +643,13 @@
         },
         {
           "label": "試験室・集合場所・受付時刻",
-          "value": "未公表。2027年度一般選抜学生募集要項・受験案内で確認。",
+          "value": "要確認：2027年度一般選抜学生募集要項・受験案内で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-page"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -652,7 +672,7 @@
           ]
         },
         {
-          "text": "一般選抜の詳細は2026年11月下旬公表予定です。出願前に2027年度募集要項と大学の変更通知を確認してください。",
+          "text": "2027年度一般選抜募集要項は公開済みです。出願前に2027年度募集要項と大学の変更通知を確認してください。",
           "sourceIds": [
             "selection-2027",
             "changes-page"
@@ -1683,7 +1703,7 @@
   ],
   "coverageNotes": [
     "医学部医学科の2027年度1年次入学は計100人。一般選抜の前期45人・後期15人、学校推薦型選抜Ⅱの地域枠A10人・B15人・C15人です。",
-    "2027年度一般選抜学生募集要項は2026年11月下旬公表予定です。Web登録・検定料と支払期限・書類の締切時刻と郵送条件・第1段階結果通知日・発表時刻と方法・入学手続の時刻と方法・試験時間割と面接時間・試験室と集合受付の詳細は、公表後に更新します。",
+    "2027年度一般選抜学生募集要項は公開済みです。Web出願登録は2月3日17時まで、出願書類は同日17時必着です。会場と集合時刻は受験案内・受験票でご確認ください。",
     "地域枠A・B・Cの募集要項は公開済みです。宮崎県の第1次選考合格者が、別途宮崎大学の第2次選考へ出願します。集合時刻・場所は受験案内で確認してください。",
     "掲載対象は医学科への1年次入学です。看護学科・大学院・編入学は含みません。",
     "地域枠募集要項の付録は2025年8月時点の制度説明です。県のキャリア形成プログラムは2026年8月24日に改訂されています。診療科別コース、対象医療機関、貸与・返還条件を確認して出願してください。"

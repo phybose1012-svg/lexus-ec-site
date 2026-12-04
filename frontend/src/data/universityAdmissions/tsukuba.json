@@ -2,7 +2,7 @@
   "path": "/information-tsukuba/",
   "university": "筑波大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-09T16:17:58.275Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -129,9 +129,7 @@
       "id": "ib-october-notice",
       "url": "https://ac.tsukuba.ac.jp/apply/application-guidelines/",
       "title": "筑波大学公式の募集要項・成績入手手続等申告シート（国際バカロレア特別入試・10月募集）",
-      "retrievedAt": "2026-10-09T16:04:10.959Z",
-      "sha256": "c8aad8d10a9eff94cb526e31c556653542ad02110084447c78aa82fe040d2571",
-      "pages": "2026年9月29日の本文／9月29日本文"
+      "retrievedAt": "2026-10-09T16:04:10.959Z"
     },
     {
       "id": "overseas-2027",
@@ -159,6 +157,18 @@
       "pages": [
         1
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/10/R9_kobetu_sec-v2.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/10/R9_kobetu_sec-v2.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -189,12 +199,12 @@
         },
         {
           "label": "出願期間",
-          "value": "2027年1月25日～2月3日。Web登録、検定料支払い、書類提出の締切時刻・郵送条件は未公表。10月下旬公表予定の正式募集要項で確認。",
+          "value": "Web登録・検定料支払いは2027年1月22日（金）10:00～2月3日（水）9:00。出願書類は1月25日（月）～2月3日（水）必着。簡易書留・速達で郵送（持参不可）。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -205,48 +215,49 @@
         },
         {
           "label": "第1段階選抜結果",
-          "value": "2027年2月10日。発表時刻・通知方法は未公表。",
+          "value": "2027年2月10日。発表時刻・通知方法は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日・26日。科目別の試験日・開始時刻、適性試験の時間割は未公表。",
+          "value": "2027年2月25日・26日。科目別の試験日・開始時刻、適性試験の時間割は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月9日。発表時刻・通知方法は未公表。",
+          "value": "2027年3月9日。発表時刻・通知方法は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "application-index"
-          ],
-          "status": "needs-confirmation"
+            "application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
-          "value": "2027年3月9日～13日。締切時刻、手続方法・書類の到着条件は未公表。",
+          "value": "2027年3月9日～13日。締切時刻、手続方法・書類の到着条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
+            "selection-2027",
+            "application-index",
+            "december-general-guide"
+          ]
+        },
+        {
+          "label": "受験票",
+          "value": "要確認：発行・印刷日と方法は2027年度正式募集要項で確認。",
+          "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
           "status": "needs-confirmation"
-        },
-        {
-          "label": "受験票",
-          "value": "未公表。発行・印刷日と方法は2027年度正式募集要項で確認。",
-          "sourceIds": [
-            "selection-2027",
-            "application-index"
-          ],
-          "status": "unpublished"
         }
       ],
       "examRows": [
@@ -308,8 +319,9 @@
         },
         {
           "label": "第1段階選抜",
-          "value": "一般枠単願の場合のみ、募集人員に対して約2.5倍。志願者数がこの倍率を超えた場合、共通テスト成績により第1段階選抜を行う。地域枠へ同じ倍率を転用しない。",
+          "value": "一般枠単願の場合のみ、募集人員に対して約2.5倍。志願者数がこの倍率を超えた場合、共通テスト成績により第1段階選抜を行う。第1段階選抜の結果発表日と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027"
           ]
         }
@@ -317,12 +329,13 @@
       "venueRows": [
         {
           "label": "会場・集合場所",
-          "value": "未公表。医学類一般選抜の試験場・試験室・集合時刻は2027年度正式募集要項・受験票等で確認。推薦・IB・研究型の会場を転用しない。",
+          "value": "要確認：医学類一般選抜の試験場・試験室・集合時刻は2027年度正式募集要項・受験票等で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -339,18 +352,20 @@
       "name": "一般選抜（前期・地域枠 全国対象）",
       "scheduleRows": [
         {
-          "label": "募集・人数の確定状況",
-          "value": "要確認。医学群の2027年度概要は地域枠全体13人予定。国の所定審査後、募集の有無・定員・選抜方法を大学が公表する。全国対象と茨城県内対象の内訳は未公表。",
+          "label": "募集人員",
+          "value": "地域枠は全国対象5人、茨城県内対象8人です。",
           "sourceIds": [
+            "national-general-guide-2027",
             "medical-index",
             "selection-2027"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
-          "label": "予定試験日",
-          "value": "2027年2月25日・26日（医学群の2027年度予定概要）。地域枠の確定した出願日程・試験時間・手続条件は未公表。",
+          "label": "個別試験日",
+          "value": "要確認：2027年2月25日・26日。科目別の時間や集合時刻は、大学の募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "medical-index",
             "selection-2027"
           ],
@@ -358,12 +373,13 @@
         },
         {
           "label": "地域条件・修学資金・併願",
-          "value": "未公表。2027年度の居住・高校所在地・卒業年の条件、修学資金と卒後勤務、一般枠との併願条件は確定告知で確認。推薦地域枠や前年の条件を流用しない。",
+          "value": "要確認：大学出願前に茨城県の修学資金貸与制度への応募と県のeラーニングの受講が必要です。一般枠との併願は、募集要項の出願希望区分2・3をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -380,12 +396,13 @@
       "venueRows": [
         {
           "label": "試験会場・集合場所",
-          "value": "未公表。2027年度の当該地域枠に適用する募集要項・受験票等で確認。",
+          "value": "要確認：2027年度の当該地域枠に適用する募集要項・受験票等で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -402,18 +419,20 @@
       "name": "一般選抜（前期・地域枠 茨城県内対象）",
       "scheduleRows": [
         {
-          "label": "募集・人数の確定状況",
-          "value": "要確認。医学群の2027年度概要は地域枠全体13人予定。国の所定審査後、募集の有無・定員・選抜方法を大学が公表する。全国対象と茨城県内対象の内訳は未公表。",
+          "label": "募集人員",
+          "value": "地域枠は全国対象5人、茨城県内対象8人です。",
           "sourceIds": [
+            "national-general-guide-2027",
             "medical-index",
             "selection-2027"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
-          "label": "予定試験日",
-          "value": "2027年2月25日・26日（医学群の2027年度予定概要）。地域枠の確定した出願日程・試験時間・手続条件は未公表。",
+          "label": "個別試験日",
+          "value": "要確認：2027年2月25日・26日。科目別の時間や集合時刻は、大学の募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "medical-index",
             "selection-2027"
           ],
@@ -421,12 +440,13 @@
         },
         {
           "label": "地域条件・修学資金・併願",
-          "value": "未公表。2027年度の居住・高校所在地・卒業年の条件、修学資金と卒後勤務、一般枠との併願条件は確定告知で確認。推薦地域枠や前年の条件を流用しない。",
+          "value": "要確認：大学出願前に茨城県の修学資金貸与制度への応募と県のeラーニングの受講が必要です。高校所在地・卒業時期・保護者の居住条件は、募集要項の「茨城県内対象」をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -443,12 +463,13 @@
       "venueRows": [
         {
           "label": "試験会場・集合場所",
-          "value": "未公表。2027年度の当該地域枠に適用する募集要項・受験票等で確認。",
+          "value": "要確認：2027年度の当該地域枠に適用する募集要項・受験票等で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "application-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -559,7 +580,7 @@
         },
         {
           "label": "配点",
-          "value": "未公表。小論文・適性試験・書類等の数値配点や総点は当該2027年度推薦要項に示されていない。一般選抜の1400点を転用しない。",
+          "value": "未公表。小論文・適性試験・書類等の数値配点や総点は当該2027年度推薦要項に示されていない。",
           "sourceIds": [
             "recommendation-2027"
           ],
@@ -704,7 +725,7 @@
         },
         {
           "label": "配点",
-          "value": "未公表。小論文・適性試験・書類等の数値配点や総点は当該2027年度推薦要項に示されていない。一般選抜の1400点を転用しない。",
+          "value": "未公表。小論文・適性試験・書類等の数値配点や総点は当該2027年度推薦要項に示されていない。",
           "sourceIds": [
             "recommendation-2027"
           ],
@@ -995,7 +1016,7 @@
         },
         {
           "label": "第2次選考",
-          "value": "主に提出書類に基づく個別面接・口述20～30分程度、必要時延長。提出内容も含め総合判定。10月募集の小論文・60分適性筆記を7月へ転用しない。",
+          "value": "主に提出書類に基づく個別面接・口述20～30分程度、必要時延長。提出内容も含め総合判定。",
           "sourceIds": [
             "ib-july-2027"
           ]
@@ -1293,7 +1314,7 @@
     "2027年度医学群医学類の初年次入学について、一般選抜前期一般枠、前期地域枠の全国対象・茨城県内対象、推薦一般・推薦地域枠、研究型人材、IB7月・10月、海外教育プログラムの9区分を掲載。医学類後期は実施しない。AC、国際科学オリンピック特別入試、外国学校経験者特別入試の医学類直接募集は選抜要項の募集表にない。看護・医療科学類と編入学は対象外。",
     "一般選抜地域枠全体13人は医学群概要の予定。全国・県内別の募集有無、定員、選抜方法は国の審査後に大学が公表するため、保留欄にした。推薦地域枠23人も認可申請時の予定人数。確定後の大学告知で再確認する。",
     "総合選抜は1年次に総合学域群へ所属し、医学類の2年次受入募集5人は入学者数等により変わる。医学類に直接入学する一般枠44人に加算していない。IB合計3人を7月・10月の各募集へ重複計上していない。",
-    "一般選抜の2027年度正式募集要項は2026年10月下旬公表予定。確認時の掲載は2026年度版で、時刻・郵送条件・会場などは未公表と明記。推薦・各特別入試は2027年度正式要項を使用し、2026年実施の出願・試験と2027年4月入学を区別。",
+    "一般選抜の2027年度学生募集要項は公開済みです。Web登録・検定料支払いと出願書類の郵送は、要項でそれぞれの期限をご確認ください。推薦・特別入試には2026年中に試験を実施する方式があります。",
     "2026年8月7日更新の2027年度変更点と9月29日のIB10月成績証明書通知を確認。2028年度の変更を2027年度へ適用していない。IB10月の条件付合格者は別通知の最終判定・手続条件も確認する。"
   ]
 }

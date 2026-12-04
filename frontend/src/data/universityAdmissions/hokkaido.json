@@ -2,7 +2,7 @@
   "path": "/information-hokkaido/",
   "university": "北海道大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-09T23:57:46.993Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -126,6 +126,18 @@
       "pages": [
         2
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.hokudai.ac.jp/admission/R9_bosyuyoukou.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.hokudai.ac.jp/admission/R9_bosyuyoukou.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -162,27 +174,28 @@
         },
         {
           "label": "正式募集要項の公表",
-          "value": "2026年10月23日公表予定。2027年度の未公表細目は、同年度の正式募集要項の公表後に確認してください。掲載中の2026年度要項は前年度の資料です。",
+          "value": "2027年度一般選抜の学生募集要項は2026年10月23日公表。",
           "sourceIds": [
             "selection-2027",
-            "general-application-index"
-          ],
-          "status": "needs-confirmation"
+            "general-application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "Web出願登録・検定料",
-          "value": "Web登録は2027年1月22日から。登録開始時刻、登録・検定料支払いの最終期限は未公表。2027年度正式募集要項で確認。",
+          "value": "Web登録は2027年1月22日から。登録開始時刻、登録・検定料支払いの最終期限は大学公式の2027年度募集要項・受験案内で確認してください。2027年度正式募集要項で確認。",
           "sourceIds": [
             "selection-2027",
-            "general-application-index"
-          ],
-          "status": "needs-confirmation"
+            "general-application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願書類の提出",
-          "value": "2027年1月25日～2月3日17:00、期間内必着。出願受付・書類提出方法等の詳細は2027年度正式募集要項で確認。",
+          "value": "2027年1月25日～2月3日17時必着。速達書留郵便で提出。",
           "sourceIds": [
-            "selection-2027"
+            "selection-2027",
+            "december-general-guide"
           ],
           "status": "confirmed"
         },
@@ -228,12 +241,12 @@
         },
         {
           "label": "入学手続",
-          "value": "2027年3月8日～15日。最終日の締切時刻・手続方法の詳細は未公表。2027年度正式募集要項で確認。",
+          "value": "2027年3月8日～15日。最終日の締切時刻・手続方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。2027年度正式募集要項で確認。",
           "sourceIds": [
             "selection-2027",
-            "general-application-index"
-          ],
-          "status": "needs-confirmation"
+            "general-application-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "追加合格通知",
@@ -330,8 +343,9 @@
       "venueRows": [
         {
           "label": "試験地・試験室",
-          "value": "要確認。札幌市内の北海道大学構内を予定。試験場・試験室等は2027年度正式募集要項公表後の案内・受験票等で確認。",
+          "value": "要確認。札幌市内の北海道大学構内を予定。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-application-index"
           ],
@@ -339,12 +353,12 @@
         },
         {
           "label": "受験票・集合時刻の詳細",
-          "value": "受験票の発行日と会場ごとの集合案内は未公表。2027年度正式募集要項・受験票等で確認。",
+          "value": "受験票の発行日と会場ごとの集合案内は大学公式の2027年度募集要項・受験案内で確認してください。2027年度正式募集要項・受験票等で確認。",
           "sourceIds": [
             "selection-2027",
-            "general-application-index"
-          ],
-          "status": "unpublished"
+            "general-application-index",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [
@@ -904,7 +918,7 @@
     "2027年度医学部医学科の初年次入学に関する直接募集として、一般選抜前期日程（学部別）、フロンティアTypeⅠ、帰国生徒、私費外国人留学生の4方式を掲載。医学科の後期日程・フロンティアTypeⅡの直接募集はありません。保健学科と第2年次学士編入は対象外です。",
     "医学科定員100人は学部別85人、フロンティア5人、総合入試からの移行10人。帰国生徒・私費外国人の若干名は85人の内数で、別枠として足しません。",
     "総合入試（国際総合入試を含む）の入学者は第1年次終了時に学部・学科等を決定します。理系は選抜群を問わず医学部等への移行が可能で、医学科の移行人数は10人です。国際総合入試の理系10人は医学科の直接募集10人ではなく、入学時に医学科への移行が保証される枠ではありません。",
-    "一般選抜の2027年度正式募集要項は2026年10月23日公表予定です。Web出願・検定料の締切、受験票、試験会場など、未公表または確認が必要な詳細は正式募集要項の公表後に確認してください。特別選抜の出願・大学での試験は2026年秋に行われ、入学年度は2027年度です。フロンティア入試TypeⅠでは、2027年1月16日・17日の大学入学共通テストも必要です。",
+    "一般選抜の2027年度学生募集要項は2026年10月23日に公開されました。出願書類は2月3日17時必着です。特別選抜の出願・試験は2026年秋に行われ、入学年度は2027年度です。フロンティア入試TypeⅠでは2027年1月16日・17日の大学入学共通テストも必要です。",
     "2027年度一般選抜の個別試験では外国語を英語に統一し、数学Bに統計的な推測を含む。2028年度の変更予告や、他学科の募集人数・日本留学試験基準点とは区別して確認してください。"
   ]
 }

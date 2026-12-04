@@ -2,7 +2,7 @@
   "path": "/information-hiroshima/",
   "university": "広島大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-11T07:37:34.446Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "current-index",
@@ -59,6 +59,18 @@
       "title": "医学部医学科 入学者受入れの方針",
       "retrievedAt": "2026-10-11T07:22:14.596Z",
       "sha256": "7d8dffd111ef465d887e56f80fd2ea1e3d7a755e3be015324590545e7ed9833c"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.hiroshima-u.ac.jp/system/files/307662/00_R9_ippansenbatsu_youkou.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.hiroshima-u.ac.jp/system/files/307662/00_R9_ippansenbatsu_youkou.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -76,12 +88,13 @@
         },
         {
           "label": "Web登録・検定料支払・書類締切",
-          "value": "締切時刻、必着／消印有効の条件、出願完了の詳細は未公表。2026年11月下旬公表予定の正式募集要項で確認する。",
+          "value": "締切時刻、必着／消印有効の条件、出願完了の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "current-index",
-            "selection-2027"
-          ],
-          "status": "unpublished"
+            "selection-2027",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト",
@@ -93,30 +106,30 @@
         },
         {
           "label": "個別試験",
-          "value": "2027年2月25日・26日。医学科の科目別時刻・集合時刻は未公表。",
+          "value": "2027年2月25日・26日。医学科の科目別時刻・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "current-index"
-          ],
-          "status": "unpublished"
+            "current-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日。発表時刻・方法の詳細は未公表。",
+          "value": "2027年3月8日。発表時刻・方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "current-index"
-          ],
-          "status": "unpublished"
+            "current-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
-          "value": "2027年3月8日〜15日。登録・納入・提出書類の締切時刻、必着条件の詳細は未公表。",
+          "value": "2027年3月8日〜15日。登録・納入・提出書類の締切時刻、必着条件の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "current-index"
-          ],
-          "status": "unpublished"
+            "current-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -242,12 +255,13 @@
         },
         {
           "label": "英語民間試験",
-          "value": "指定英語民間試験でCEFR B2以上の場合、大学指定条件を満たすと共通テスト英語を満点とみなす。証明書提出期限・有効期間等の詳細は正式募集要項が未公表。",
+          "value": "要確認：指定英語民間試験でCEFR B2以上の場合、大学指定条件を満たすと共通テスト英語を満点とみなす。詳細は大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "current-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "入学検定料",
@@ -269,11 +283,11 @@
       "venueRows": [
         {
           "label": "試験会場・受験票",
-          "value": "2027年度一般選抜の医学科の会場・集合場所・受験票案内の詳細は未公表。正式募集要項と大学指定案内を確認する。",
+          "value": "2027年度一般選抜の医学科の会場・集合場所・受験票案内の詳細は大学公式の2027年度募集要項・受験案内で確認してください。正式募集要項と大学指定案内を確認する。",
           "sourceIds": [
-            "current-index"
-          ],
-          "status": "unpublished"
+            "current-index",
+            "december-general-guide"
+          ]
         }
       ],
       "notes": [
@@ -962,7 +976,7 @@
   ],
   "coverageNotes": [
     "医学部医学科の一般選抜前期、総合型Ⅱ型、国際バカロレア型、学校推薦型Ⅱ型ふるさと枠、外国人留学生型2月実施を掲載。保健学科や医学科にない後期・外国人留学生型3月実施は混ぜていない。",
-    "一般選抜とふるさと枠の正式な2027年度募集要項は未公表（2026年10月11日確認）。公式掲載ページでは2026年11月下旬公表予定。締切時刻・会場等の未公表箇所は公表後に再確認する。",
+    "2027年度一般選抜学生募集要項は11月27日に公開されました。医学科前期の履歴書は大学公式の様式をお使いください。ふるさと枠は専用の要項をご確認ください。",
     "医学科の定員105人・前期88人・ふるさと枠5人は、120人・90人・18人となるよう調整中。調整後の人数を確定人数として掲載していない。",
     "本ページの2026年度入学者数・2026年5月1日在籍学生数は、2027年度募集人員とは別の統計。ふるさと枠案内の18人も2026年度実績。"
   ]

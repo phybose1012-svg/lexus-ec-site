@@ -2,7 +2,7 @@
   "path": "/information-kagawa/",
   "university": "香川大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-11T00:50:49.901Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -252,6 +252,18 @@
       "url": "https://www.kagawa-u.ac.jp/files/8917/8771/0715/0826.pdf",
       "retrievedAt": "2026-10-11T00:45:22.130Z",
       "sha256": "460f1060c98e514db8cf11fb68324df4727c64abb352406c5a1fe5c90bb7a1aa"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.kagawa-u.ac.jp/files/5017/9386/5078/HP2027.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.kagawa-u.ac.jp/files/5017/9386/5078/HP2027.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -261,12 +273,14 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "70人（調整予定・要確認）。IB・私費外国人留学生選抜の若干人を含みます。2027年度の確定人数は未公表。",
+          "value": "前期日程は76人。このうち地域枠（一般）は8人です。私費外国人留学生選抜・国際バカロレア選抜の募集人員（若干人）も含みます。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
-            "quota-notice-2027"
+            "quota-notice-2027",
+            "selection-index"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "出願資格",
@@ -286,12 +300,13 @@
         },
         {
           "label": "Web登録・検定料・書類締切の詳細",
-          "value": "未公表。Web登録・検定料支払い・郵送書類の締切時刻、必着／消印条件は、2026年11月上旬公開予定の一般選抜募集要項で確認してください。",
+          "value": "要確認：Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -311,29 +326,30 @@
         },
         {
           "label": "第一段階選抜の発表・試験時刻",
-          "value": "未公表。第一段階選抜の発表日、教科別の試験時刻・集合時刻は2027年度一般選抜学生募集要項で確認。",
+          "value": "要確認：第一段階選抜の発表日、教科別の試験時刻・集合時刻は2027年度一般選抜学生募集要項で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "合格発表",
-          "value": "2027年3月6日。発表時刻は未公表。",
+          "value": "2027年3月6日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日。締切時刻・書類到着条件は未公表。",
+          "value": "2027年3月15日。締切時刻・書類到着条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "個別出願資格審査",
@@ -437,11 +453,12 @@
         },
         {
           "label": "試験室・集合場所",
-          "value": "未公表。試験室・集合場所・科目別試験時刻は一般選抜募集要項と受験票で確認してください。",
+          "value": "要確認：試験室・集合場所・科目別試験時刻は一般選抜募集要項と受験票で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -455,16 +472,18 @@
     },
     {
       "id": "general-regional",
-      "name": "一般選抜（前期・地域枠／募集調整中）",
+      "name": "一般選抜（前期・地域枠）",
       "scheduleRows": [
         {
-          "label": "募集の確定状況",
-          "value": "調整中・要確認。2027年度の地域枠（一般）の確定人数は未公表。",
+          "label": "募集人員",
+          "value": "地域枠（一般）は8人。前期日程の募集人員76人に含まれます。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
-            "quota-notice-2027"
+            "quota-notice-2027",
+            "selection-index"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "地域枠の追加資格",
@@ -484,12 +503,13 @@
         },
         {
           "label": "Web登録・検定料・書類締切の詳細",
-          "value": "未公表。Web登録・検定料支払い・郵送書類の締切時刻、必着／消印条件は、2026年11月上旬公開予定の一般選抜募集要項で確認してください。",
+          "value": "要確認：Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -509,29 +529,30 @@
         },
         {
           "label": "第一段階選抜の発表・試験時刻",
-          "value": "未公表。第一段階選抜の発表日、教科別の試験時刻・集合時刻は2027年度一般選抜学生募集要項で確認。",
+          "value": "要確認：第一段階選抜の発表日、教科別の試験時刻・集合時刻は2027年度一般選抜学生募集要項で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "合格発表",
-          "value": "2027年3月6日。発表時刻は未公表。",
+          "value": "2027年3月6日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日。締切時刻・書類到着条件は未公表。",
+          "value": "2027年3月15日。締切時刻・書類到着条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "general-index"
-          ],
-          "status": "needs-confirmation"
+            "general-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -635,11 +656,12 @@
         },
         {
           "label": "試験室・集合場所",
-          "value": "未公表。試験室・集合場所・科目別試験時刻は一般選抜募集要項と受験票で確認してください。",
+          "value": "要確認：試験室・集合場所・科目別試験時刻は一般選抜募集要項と受験票で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "general-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -658,12 +680,13 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "要確認。2027年度募集要項は25人（調整予定）、公式Web概要は30人（地域枠6人を含む）と異なる。確定人数は大学の確定告知待ち。",
+          "value": "30人（地域枠〔学校推薦〕10人を含みます）。",
           "sourceIds": [
             "recommendation-2027",
-            "recommendation-outline"
+            "recommendation-outline",
+            "selection-index"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "出願資格・専願",
@@ -850,17 +873,18 @@
     },
     {
       "id": "recommendation-regional",
-      "name": "学校推薦型選抜Ⅱ（地域枠／募集調整中）",
+      "name": "学校推薦型選抜Ⅱ（地域枠）",
       "scheduleRows": [
         {
-          "label": "募集の確定状況",
-          "value": "調整予定・要確認。2027年度の推薦地域枠は人数を調整中ですが、公式Webでは6人と掲載されています。",
+          "label": "募集人員",
+          "value": "10人（学校推薦型選抜Ⅱ30人の内数）。",
           "sourceIds": [
             "recommendation-2027",
             "recommendation-outline",
-            "quota-notice-2027"
+            "quota-notice-2027",
+            "selection-index"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "地域枠の追加資格",
@@ -1424,9 +1448,9 @@
   ],
   "coverageNotes": [
     "2027年度医学部医学科の入試情報です。一般前期、一般地域枠、学校推薦型Ⅱ、推薦地域枠、国際バカロレア（IB）、私費外国人留学生の6方式を紹介します。",
-    "推薦募集人数は要確認。2027年度募集要項では25人（調整予定）、公式Webでは30人（地域枠6人を含む）と掲載され、記載が一致していません。確定告知を確認してください。",
+    "学校推薦型選抜Ⅱの募集人員は30人（地域枠〔学校推薦〕10人を含む）です。",
     "香川県内高校出身者枠10人程度は推薦の内数、IB・私費外国人留学生の若干人は一般前期の内数です。",
-    "一般選抜の正式募集要項は2026年11月上旬に公開予定です。詳細は公開後に更新します。",
+    "2027年度の一般選抜学生募集要項は公開済みです。出願登録・検定料・書類提出の締切はそれぞれ公式要項でご確認ください。試験当日の会場と集合時刻は大学の受験案内と受験票でご確認ください。",
     "2027年度は一般前期で情報Ⅰを20点に配点化し、推薦では基礎学力の参考資料として利用します。推薦の小論文は「総合問題」へ名称変更されます。",
     "被災者の検定料全額免除：災害救助法適用地域で、主な学資負担者が所有する自宅が全壊・大規模半壊・半壊・流失した場合、又はその学資負担者が当該災害で死亡・行方不明になった場合が対象です。出願締切が法適用日以降で、試験実施が法適用日の属する年度末までであることも必要です。",
     "検定料免除を希望する場合は、出願前に必ず入試課（087-832-1182）へ連絡し、申請書と罹災証明書又は死亡・行方不明の証明を出願書類と一緒に提出します。この申請時には検定料を振り込まないでください。証明書を取得できないやむを得ない事情がある場合は被災状況の申立書を提出し、証明書発行後に追加提出します。",

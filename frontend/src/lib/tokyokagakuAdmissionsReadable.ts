@@ -55,7 +55,7 @@ export function renderTokyokagakuAdmissionsReadable(data:UniversityAdmissions){
   {fact:merge([e(9),l(7)],'個別試験計','前期360点、後期200点'),cells:['個別試験計','360','200']},
   {fact:merge([e(9),l(7)],'総合計','前期540点、後期700点'),cells:['総合計','540','700']}
  ]);
- const generalUnknown=merge(take(['general-early/schedule/2','general-early/schedule/3','general-late/schedule/2','general-late/schedule/3','general-early/schedule/9','general-late/schedule/9','coverage/1']),'正式募集要項とWeb手続','医歯学系の2027年度一般選抜学生募集要項は2026年11月下旬公表予定で、10月19日現在は未掲載です。方式別のWeb登録期間・支払日程、入学手続の締切時刻・方法は公表後に確認してください。現在のWeb出願共通案内では、登録と支払は出願締切日の15時までです。');
+ const generalUnknown=merge(take(['general-early/schedule/2','general-early/schedule/3','general-late/schedule/2','general-late/schedule/3','general-early/schedule/9','general-late/schedule/9','coverage/1']),'正式募集要項とWeb手続','医歯学系の2027年度一般選抜学生募集要項は11月27日公表です。登録・検定料・書類提出の締切と、前期・後期ごとの入学手続を公式要項で確認してください。');
  const generalEligibility=merge([e(1),l(1),get('general-late/note/0')],'一般選抜の出願資格',e(1).value);
  const commonDate=merge(take(['general-early/schedule/0','general-late/schedule/0','school-recommendation/schedule/8']),'大学入学共通テスト（本試験）','2027年1月16日（土）・17日（日）');
  const schedule=(scheme:string,name:string)=>table(name+'の出願・試験・入学手続',take([1,4,5,6,7,8].map(i=>`${scheme}/schedule/${i}`)));

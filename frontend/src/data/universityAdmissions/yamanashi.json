@@ -2,7 +2,7 @@
   "path": "/information-yamanashi/",
   "university": "山梨大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-10T10:23:43.382Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -39,6 +39,18 @@
         1
       ],
       "sha256": "6d8ee3282ed4b2e24fb5a61ce49ee34b70bb8c1b416f0f56ecbe78e83d31e327"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2026/07/R09_senbatsu.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.yamanashi.ac.jp/wp-content/uploads/2016/01/R09_ippan.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -48,35 +60,39 @@
       "scheduleRows": [
         {
           "label": "出願期間",
-          "value": "2027年1月25日（月）〜2月3日（水）",
+          "value": "2027年1月25日～2月3日16時30分。期間内にWeb登録、検定料の支払い、出願書類の提出をすべて済ませてください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027"
           ],
           "status": "confirmed"
         },
         {
           "label": "Web出願登録の締切",
-          "value": "締切時刻は未公表。",
+          "value": "2027年2月3日16時30分までに出願手続を完了してください。",
           "sourceIds": [
-            "guidelines-index"
-          ],
-          "status": "unpublished"
+            "national-general-guide-2027",
+            "guidelines-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学検定料の支払締切",
-          "value": "締切時刻は未公表。出願期間内に登録・必要な検定料手続き・書類提出を完了してください。",
+          "value": "入学検定料は17,000円。2027年2月3日16時30分までに支払いを済ませてください。",
           "sourceIds": [
-            "guidelines-index"
-          ],
-          "status": "unpublished"
+            "national-general-guide-2027",
+            "guidelines-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "出願書類の提出締切",
-          "value": "締切時刻・必着／消印有効の扱いは未公表。",
+          "value": "2027年2月3日16時30分必着。原則として簡易書留速達で郵送してください。持参する場合は、募集要項で受付日と持参先をご確認ください。",
           "sourceIds": [
-            "guidelines-index"
-          ],
-          "status": "unpublished"
+            "national-general-guide-2027",
+            "guidelines-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "大学入学共通テスト",
@@ -120,11 +136,12 @@
         },
         {
           "label": "入学手続の締切時刻・提出方法",
-          "value": "未公表。",
+          "value": "要確認：入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -250,11 +267,12 @@
         },
         {
           "label": "科目別の試験時間・当日の時間割",
-          "value": "未公表。",
+          "value": "要確認：科目別の試験時刻と面接の集合時刻は、大学の2027年度募集要項と受験案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
@@ -268,11 +286,12 @@
         },
         {
           "label": "集合時刻・試験室",
-          "value": "未公表。受験票の指定もご確認ください。",
+          "value": "要確認：受験票の指定もご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [

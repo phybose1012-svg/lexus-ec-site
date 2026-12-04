@@ -2,7 +2,7 @@
   "path": "/information-tottori/",
   "university": "鳥取大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-10T17:31:52.282Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "capacity",
@@ -94,6 +94,18 @@
         32,
         33
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.admissions.adm.tottori-u.ac.jp/wp-content/uploads/2026/11/r9_ippan_bosyuyoko_1110.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.admissions.adm.tottori-u.ac.jp/wp-content/uploads/2026/11/r9_ippan_bosyuyoko_1110.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -119,8 +131,9 @@
         },
         {
           "label": "Web出願登録・検定料の締切",
-          "value": "Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録開始日・検定料額は未公表のため、11月上旬公表予定の正式募集要項で確認してください。",
+          "value": "要確認：Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -152,39 +165,40 @@
         },
         {
           "label": "第一段階選抜の発表日",
-          "value": "未公表：第一段階選抜の発表日・時刻は2027年度一般選抜の正式募集要項で確認。",
+          "value": "要確認：第1段階選抜の結果発表日と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日（月）。発表時刻・方法の詳細は未公表。",
+          "value": "2027年3月8日（月）。発表時刻・方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -329,12 +343,13 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "未公表：2027年度一般選抜の試験場、試験室・集合場所と指定方法は正式募集要項・受験案内で確認。",
+          "value": "要確認：試験会場と集合時刻は、大学の2027年度募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -351,10 +366,9 @@
           ]
         },
         {
-          "text": "地域枠の人数は申請後の予定です。8月の増員通知は鳥取県11人・島根県5人（計16人）ですが、選抜要項本文には兵庫県2人を含む旧計18人の記述が残っています。確定枠・資格は新しい募集要項と認可告知を確認してください。",
+          "text": "2027年度一般選抜学生募集要項の地域枠は、鳥取県11人、島根県5人です。一般枠とは別枠で選抜します。",
           "sourceIds": [
-            "capacity",
-            "selection"
+            "national-general-guide-2027"
           ]
         },
         {
@@ -371,11 +385,11 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "要確認：8月の臨時定員増通知では、申請後の予定人数11人。確定した募集人員は最新の認可告知・一般選抜募集要項を確認。",
+          "value": "11人。鳥取県枠。2027年度一般選抜学生募集要項の募集人員表に掲載されています。",
           "sourceIds": [
-            "capacity"
+            "national-general-guide-2027"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "出願資格の共通条件",
@@ -387,8 +401,9 @@
         },
         {
           "label": "当該枠の個別出願資格・修学資金・卒後条件",
-          "value": "要確認：2027年度一般選抜の正式募集要項は未公表です。当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
+          "value": "要確認：当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -396,8 +411,9 @@
         },
         {
           "label": "Web出願登録・検定料の締切",
-          "value": "Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録開始日・検定料額は未公表のため、11月上旬公表予定の正式募集要項で確認してください。",
+          "value": "要確認：Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -429,39 +445,40 @@
         },
         {
           "label": "第一段階選抜の発表日",
-          "value": "未公表：第一段階選抜の発表日・時刻は2027年度一般選抜の正式募集要項で確認。",
+          "value": "要確認：第1段階選抜の結果発表日と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日（月）。発表時刻・方法の詳細は未公表。",
+          "value": "2027年3月8日（月）。発表時刻・方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -606,12 +623,13 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "未公表：2027年度一般選抜の試験場、試験室・集合場所と指定方法は正式募集要項・受験案内で確認。",
+          "value": "要確認：試験会場と集合時刻は、大学の2027年度募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -628,10 +646,9 @@
           ]
         },
         {
-          "text": "地域枠の人数は申請後の予定です。8月の増員通知は鳥取県11人・島根県5人（計16人）ですが、選抜要項本文には兵庫県2人を含む旧計18人の記述が残っています。確定枠・資格は新しい募集要項と認可告知を確認してください。",
+          "text": "2027年度一般選抜学生募集要項の地域枠は、鳥取県11人、島根県5人です。一般枠とは別枠で選抜します。",
           "sourceIds": [
-            "capacity",
-            "selection"
+            "national-general-guide-2027"
           ]
         },
         {
@@ -648,11 +665,11 @@
       "scheduleRows": [
         {
           "label": "募集人員",
-          "value": "要確認：8月の臨時定員増通知では、申請後の予定人数5人。確定した募集人員は最新の認可告知・一般選抜募集要項を確認。",
+          "value": "5人。島根県枠。2027年度一般選抜学生募集要項の募集人員表に掲載されています。",
           "sourceIds": [
-            "capacity"
+            "national-general-guide-2027"
           ],
-          "status": "needs-confirmation"
+          "status": "confirmed"
         },
         {
           "label": "出願資格の共通条件",
@@ -664,8 +681,9 @@
         },
         {
           "label": "当該枠の個別出願資格・修学資金・卒後条件",
-          "value": "要確認：2027年度一般選抜の正式募集要項は未公表です。当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
+          "value": "要確認：当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -673,8 +691,9 @@
         },
         {
           "label": "Web出願登録・検定料の締切",
-          "value": "Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録開始日・検定料額は未公表のため、11月上旬公表予定の正式募集要項で確認してください。",
+          "value": "要確認：Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -706,39 +725,40 @@
         },
         {
           "label": "第一段階選抜の発表日",
-          "value": "未公表：第一段階選抜の発表日・時刻は2027年度一般選抜の正式募集要項で確認。",
+          "value": "要確認：第1段階選抜の結果発表日と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日（月）。発表時刻・方法の詳細は未公表。",
+          "value": "2027年3月8日（月）。発表時刻・方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -883,12 +903,13 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "未公表：2027年度一般選抜の試験場、試験室・集合場所と指定方法は正式募集要項・受験案内で確認。",
+          "value": "要確認：試験会場と集合時刻は、大学の2027年度募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -905,10 +926,9 @@
           ]
         },
         {
-          "text": "地域枠の人数は申請後の予定です。8月の増員通知は鳥取県11人・島根県5人（計16人）ですが、選抜要項本文には兵庫県2人を含む旧計18人の記述が残っています。確定枠・資格は新しい募集要項と認可告知を確認してください。",
+          "text": "2027年度一般選抜学生募集要項の地域枠は、鳥取県11人、島根県5人です。一般枠とは別枠で選抜します。",
           "sourceIds": [
-            "capacity",
-            "selection"
+            "national-general-guide-2027"
           ]
         },
         {
@@ -941,8 +961,9 @@
         },
         {
           "label": "当該枠の個別出願資格・修学資金・卒後条件",
-          "value": "要確認：2027年度一般選抜の正式募集要項は未公表です。当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
+          "value": "要確認：当該枠の資格・確約内容・修学資金と卒後勤務条件は新しい募集要項で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -950,8 +971,9 @@
         },
         {
           "label": "Web出願登録・検定料の締切",
-          "value": "Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録開始日・検定料額は未公表のため、11月上旬公表予定の正式募集要項で確認してください。",
+          "value": "要確認：Web出願登録・検定料支払は2027年2月3日（水）16:00まで。Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
@@ -983,39 +1005,40 @@
         },
         {
           "label": "第一段階選抜の発表日",
-          "value": "未公表：第一段階選抜の発表日・時刻は2027年度一般選抜の正式募集要項で確認。",
+          "value": "要確認：第1段階選抜の結果発表日と確認方法は、大学の2027年度募集要項をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "個別学力検査等",
-          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は未公表。",
+          "value": "2027年2月25日（木）・26日（金）。26日の試験は医学科のみ。試験科目別の時間割・集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "合格発表",
-          "value": "2027年3月8日（月）。発表時刻・方法の詳細は未公表。",
+          "value": "2027年3月8日（月）。発表時刻・方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続期限",
-          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は未公表。",
+          "value": "2027年3月15日（月）。締切時刻・提出方法の詳細は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -1160,12 +1183,13 @@
       "venueRows": [
         {
           "label": "個別試験会場・集合場所",
-          "value": "未公表：2027年度一般選抜の試験場、試験室・集合場所と指定方法は正式募集要項・受験案内で確認。",
+          "value": "要確認：試験会場と集合時刻は、大学の2027年度募集要項と受験票をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "selection"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -1182,10 +1206,9 @@
           ]
         },
         {
-          "text": "地域枠の人数は申請後の予定です。8月の増員通知は鳥取県11人・島根県5人（計16人）ですが、選抜要項本文には兵庫県2人を含む旧計18人の記述が残っています。確定枠・資格は新しい募集要項と認可告知を確認してください。",
+          "text": "2027年度一般選抜学生募集要項の地域枠は、鳥取県11人、島根県5人です。一般枠とは別枠で選抜します。",
           "sourceIds": [
-            "capacity",
-            "selection"
+            "national-general-guide-2027"
           ]
         },
         {
@@ -1998,8 +2021,8 @@
   "coverageNotes": [
     "医学科の1年次入学を対象に、一般前期4区分、推薦Ⅱの一般枠・地域枠、特別養成枠の公表予告、私費外国人留学生選抜を掲載しています。生命科学科・保健学科及び編入学はこの表の対象外です。",
     "医学科の一般選抜は前期日程です。後期日程の医学部募集は生命科学科・保健学科で、医学科の募集はありません。",
-    "一般選抜の正式募集要項は11月上旬の公表予定です。Web出願登録と検定料支払の最終締切は2027年2月3日（水）16:00です。Web登録開始日、検定料額、試験会場、時間割、各枠の個別資格などの詳細は、正式募集要項の公表後に確認してください。",
-    "臨時定員増の8月通知は入学定員102人、地域枠16人（鳥取県11・島根県5）、推薦特別養成枠6人を申請後の予定としています。選抜要項本文の旧地域枠18人（兵庫県2人を含む）とは差異があるため、兵庫県枠を確定した募集区分として掲載していません。人数・資格は認可告知と新しい一般選抜募集要項で再確認が必要です。",
+    "一般選抜の2027年度学生募集要項は公開済みです。Web登録・検定料支払の最終締切は2027年2月3日（水）16:00です。その他の締切、医学科各枠の資格、会場は公式要項でご確認ください。",
+    "2027年度一般選抜学生募集要項では、一般枠53人、とっとり医療人養成枠7人、地域枠の鳥取県11人・島根県5人を募集します。",
     "推薦特別養成枠6人は認可後の募集要項公表予定（10月中予定）です。特別養成枠の資格・日程・配点は、同枠の正式募集要項を確認してください。"
   ]
 }

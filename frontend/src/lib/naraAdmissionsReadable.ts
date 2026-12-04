@@ -4,7 +4,7 @@ import {admissionFactAttributes as attrs, renderAdmissionReaderTable as sharedTa
 import type {AdmissionReaderRow} from './admissionsReaderPrimitives.ts';
 
 export function naraAdmissionsMetadata(data:UniversityAdmissions) {
- return {title:'奈良県立医科大学医学部｜2027年度入試情報',displayTitle:'奈良県立医科大学 医学部2027年度入試情報',displayTitleLines:['奈良県立医科大学 医学部','2027年度入試情報'],modified:data.verifiedAt.slice(0,10),description:'奈良県立医科大学医学科の2027年度入試。一般前期22人・後期53人、推薦2方式の予定人数、日程、科目・配点、出願条件、地域医療の要件と2026年度医学科入学者統計を掲載します。',lead:'奈良県立医科大学医学部医学科の2027年度入試について、方式別の日程、科目・配点、出題範囲と出願条件をまとめています。会場などの未公表事項は正式募集要項・受験案内の公開後に更新します。出願前には大学の正式資料と変更通知をご確認ください。',keyPoints:['一般前期は22人、個別試験は2027年2月25日・26日の小論文と面接。共通テスト900点＋小論文100点で判定します。','一般後期は53人、個別試験は2027年3月12日・13日の数学・英語・理科2科目と面接。共通テストを300点に換算し、個別学科900点と合わせます。','推薦は緊急医師確保15人・地域枠20人の予定。学校長推薦と入学確約が必要で、学科試験・面接は2027年1月30日・31日です。']};
+ return {title:'奈良県立医科大学医学部｜2027年度入試情報',displayTitle:'奈良県立医科大学 医学部2027年度入試情報',displayTitleLines:['奈良県立医科大学 医学部','2027年度入試情報'],modified:data.verifiedAt.slice(0,10),description:'奈良県立医科大学医学科の2027年度入試。一般前期22人・後期53人、推薦2方式の予定人数、日程、科目・配点、出願条件、地域医療の要件と2026年度医学科入学者統計を掲載します。',lead:'奈良県立医科大学医学部医学科の2027年度入試について、方式別の日程、科目・配点、出題範囲と出願条件をまとめています。出願条件は、大学の2027年度募集要項をご確認ください。出願前には大学の正式資料と変更通知をご確認ください。',keyPoints:['一般前期は22人、個別試験は2027年2月25日・26日の小論文と面接。共通テスト900点＋小論文100点で判定します。','一般後期は53人、個別試験は2027年3月12日・13日の数学・英語・理科2科目と面接。共通テストを300点に換算し、個別学科900点と合わせます。','推薦は緊急医師確保15人・地域枠20人の予定。学校長推薦と入学確約が必要で、学科試験・面接は2027年1月30日・31日です。']};
 }
 
 const ids=['recommendation-emergency','recommendation-region','general-early','general-late'];
@@ -54,7 +54,7 @@ export function renderNaraAdmissionsReadable(data:UniversityAdmissions):string {
  c('一般後期','共通テストの科目別換算計900点をさらに1/3倍して300点＋個別学科900点＝計1,200点。面接と調査書も含めて総合判定。')
  ],'scores')}${panel(['selection-2027'])}`);
  const unknownOrigins=[...all('schedule',1),...all('schedule',2),...all('schedule',4),...rec('schedule',8),...gen('schedule',9),...all('venue',0),...all('venue',1),...gen('schedule',5),...rec('exam',3),r(emergency,'exam',6),r(region,'exam',7),...gen('exam',2),...all('note',0),'coverage/2'];
- const unknown=group(unknownOrigins,`<h3 id="admission-pending">出願の共通条件・募集要項の公開予定</h3><p>正式学生募集要項は推薦が2026年11月中旬、一般が12月上旬の公表予定です。次の細目は未公表のため、公開後に更新します。</p>${conditions([
+ const unknown=group(unknownOrigins,`<h3 id="admission-pending">出願の共通条件・募集要項の公開予定</h3><p>正式学生募集要項は推薦が2026年11月中旬、一般が12月上旬の公表予定です。次の細目は未公表のため、大学の2027年度募集要項で出願条件をご確認ください。</p>${conditions([
  c('Web登録','全方式でインターネット出願サイトへの事前登録が必要です。登録開始日と締切日時は未公表。'),
  c('検定料と出願書類','検定料の金額・支払方法・期限、出願書類の具体的な郵送先・封筒指定は未公表。'),
  c('書類提出の細目','全方式の書類は郵送のみ・必着（持参不可）です。到着締切時刻と消印有効の例外条件は未公表。'),
@@ -95,7 +95,7 @@ export function renderNaraAdmissionsReadable(data:UniversityAdmissions):string {
  const consultation=group([...rec('schedule',9),...gen('schedule',10),...rec('schedule',10),...gen('schedule',11)],`<h3 id="admission-consultation">障がい等による配慮の事前相談</h3>${table('医学科の配慮申請期限',[
  c('学校推薦型選抜','2026年11月16日（月）必着。'),c('一般選抜','2026年12月14日（月）必着。')
  ])}${paragraph('申請方法・書類','所定の配慮申請書と障がい等の内容が分かる診断書（コピー可）を、簡易書留で医学科入学試験担当へ送付してください。必要に応じて本人または本人の立場を代弁し得る方との面談があります。')}${paragraph('共通テストの配慮通知書','別掲の事前相談案内は「令和9年度」の受験上の配慮事項審査結果通知書（コピー可）を提出書類に挙げています。一方、選抜要項の別紙は「令和8年度」と記載しています。必要な通知書の年度と提出書類は、申請前に医学科入学試験担当へ確認してください。')}${panel(['selection-2027','pre-consultation-2027'])}`);
- const institution=group([r(emergency,'exam',5),r(region,'exam',6)],`<h3 id="admission-regional-system">緊急医師確保の修学資金制度</h3><p>緊急医師確保の修学資金制度について、県の現行制度資料・条例・規則は公表されています。2027年度入学者に適用される個別の貸与額・勤務期間・返還起算日・免除条件は、今後の大学の正式募集要項と県の制度資料を合わせて確認してください。</p><p>地域枠に適用される制度の詳細は、地域枠の正式募集要項の公開後に更新します。</p>${panel(['selection-2027','guide-index','county-emergency-current','county-ordinance-current','county-rules-current','county-work-guidelines-current'])}`);
+ const institution=group([r(emergency,'exam',5),r(region,'exam',6)],`<h3 id="admission-regional-system">緊急医師確保の修学資金制度</h3><p>緊急医師確保の修学資金制度について、県の現行制度資料・条例・規則は公表されています。2027年度入学者に適用される個別の貸与額・勤務期間・返還起算日・免除条件は、今後の大学の正式募集要項と県の制度資料を合わせて確認してください。</p><p>地域枠に適用される制度の詳細は、大学の2027年度募集要項と県の制度資料をご確認ください。</p>${panel(['selection-2027','guide-index','county-emergency-current','county-ordinance-current','county-rules-current','county-work-guidelines-current'])}`);
  const basicRows=[0,1,2,3].map(i=>{const b=row(`basic/${i}`);return {...b,origins:[],value:b.value};});
  const location=group([...all('venue',2),...[0,1,2,3].map(i=>`basic/${i}`)],`<h3 id="admission-campus">所在地・アクセス・問い合わせ</h3>${conditions(basicRows)}${panel(['access-index','new-campus','selection-2027'])}`);
  const statsTable=(caption:string,rows:[string,number,string?][])=>`<table class="admission-score-table"><caption>${caption}・総人数111人</caption><thead><tr><th scope="col">区分</th><th scope="col">人数</th><th scope="col">割合</th></tr></thead><tbody>${rows.map(([label,n,origin])=>`<tr${origin?' '+claim([origin]):''}><th scope="row">${label}</th><td>${n}人</td><td>${(n/111*100).toFixed(1)}％</td></tr>`).join('')}<tr><th scope="row">合計</th><td>111人</td><td>100％</td></tr></tbody></table>`;

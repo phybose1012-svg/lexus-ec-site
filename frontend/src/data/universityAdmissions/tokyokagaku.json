@@ -2,7 +2,7 @@
   "path": "/information-tokyokagaku/",
   "university": "東京科学大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-19T08:32:06.201Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "guideline-index",
@@ -15,15 +15,13 @@
       "id": "selection-2027",
       "title": "東京科学大学公式の入学者選抜要項・募集要項（医歯学系）",
       "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/guideline",
-      "retrievedAt": "2026-10-19T08:27:43.259Z",
-      "sha256": "75031d35dc9a7e6e5cbea789f5a487ff45c6de66dbd2ea7269cf801b0c2c68e5"
+      "retrievedAt": "2026-10-19T08:27:43.259Z"
     },
     {
       "id": "recommendation-2027",
       "title": "2027年度 特別選抜Ⅰ（学校推薦型選抜）募集要項（医歯学系）",
       "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/entrance-examination/md-recommendation",
-      "retrievedAt": "2026-10-19T08:27:43.245Z",
-      "sha256": "92a3ce08c7011f2f84305c85a180b9b2e9a78013a5b3931fab8a5a54d1b01e35"
+      "retrievedAt": "2026-10-19T08:27:43.245Z"
     },
     {
       "id": "schedule-2027",
@@ -85,8 +83,7 @@
       "id": "changes-2027",
       "title": "東京科学大学公式の入試の変更点（医歯学系）",
       "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/changes",
-      "retrievedAt": "2026-10-19T08:27:43.362Z",
-      "sha256": "41121e0f58af4b63bd03b0d85a46a162dc92ca65379a2ea9a9cfe0e2dcb0e13f"
+      "retrievedAt": "2026-10-19T08:27:43.362Z"
     },
     {
       "id": "web-application",
@@ -101,6 +98,18 @@
       "url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=shutsugan_tmdu&key=e6030ddd6d950f5dbcec47efbeb0b3cb.pdf&pageId=6184&prevId=&type=1",
       "retrievedAt": "2026-10-19T08:27:43.488Z",
       "sha256": "5c8c30c536173047394a3f0a0ae85029066fea15a5c7d970317989946764b73a"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=3088&contentsId=&contentsDataId=&prevId=&key=fad9cdb001df1dc3bc482f28d5b01106.pdf&fileName=%E4%BB%A4%E5%92%8C9(2027)%E5%B9%B4%E5%BA%A6%E4%B8%80%E8%88%AC%E9%81%B8%E6%8A%9C%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=3088&contentsId=&contentsDataId=&prevId=&key=fad9cdb001df1dc3bc482f28d5b01106.pdf&fileName=%E4%BB%A4%E5%92%8C9(2027)%E5%B9%B4%E5%BA%A6%E4%B8%80%E8%88%AC%E9%81%B8%E6%8A%9C%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -126,8 +135,9 @@
         },
         {
           "label": "Web登録の期間・締切",
-          "value": "要確認。2027年度の方式別登録期間は正式募集要項の公表待ち。Web出願の共通案内では、登録は出願締切日の15時まで。",
+          "value": "要確認。Web出願の共通案内では、登録は出願締切日の15時まで。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guideline-index",
             "web-flow"
           ],
@@ -176,8 +186,9 @@
         },
         {
           "label": "入学手続期間",
-          "value": "2027年3月9日（火）～3月12日（金）。締切時刻・提出方法の詳細は正式要項公表後に要確認。",
+          "value": "要確認：2027年3月9日（火）～3月12日（金）。入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "schedule-2027",
             "guideline-index"
           ],
@@ -185,11 +196,12 @@
         },
         {
           "label": "正式募集要項の公表予定",
-          "value": "2026年11月下旬公表予定。2026年10月19日現在、医歯学系の2027年度一般選抜学生募集要項は未掲載。",
+          "value": "2027年度の医歯学系一般選抜学生募集要項は2026年11月27日公表。",
           "sourceIds": [
             "recommendation-2027",
             "schedule-2027",
-            "guideline-index"
+            "guideline-index",
+            "december-general-guide"
           ],
           "status": "confirmed"
         }
@@ -348,8 +360,9 @@
         },
         {
           "label": "Web登録の期間・締切",
-          "value": "要確認。2027年度の方式別登録期間は正式募集要項の公表待ち。Web出願の共通案内では、登録は出願締切日の15時まで。",
+          "value": "要確認。Web出願の共通案内では、登録は出願締切日の15時まで。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guideline-index",
             "web-flow"
           ],
@@ -398,8 +411,9 @@
         },
         {
           "label": "入学手続期間",
-          "value": "2027年3月23日（火）～3月27日（土）。締切時刻・提出方法の詳細は正式要項公表後に要確認。",
+          "value": "要確認：2027年3月23日（火）～3月27日（土）。入学手続の締切と提出方法は、大学の2027年度募集要項と合格者への案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "schedule-2027",
             "guideline-index"
           ],
@@ -407,11 +421,12 @@
         },
         {
           "label": "正式募集要項の公表予定",
-          "value": "2026年11月下旬公表予定。2026年10月19日現在、医歯学系の2027年度一般選抜学生募集要項は未掲載。",
+          "value": "2027年度の医歯学系一般選抜学生募集要項は2026年11月27日公表。",
           "sourceIds": [
             "recommendation-2027",
             "schedule-2027",
-            "guideline-index"
+            "guideline-index",
+            "december-general-guide"
           ],
           "status": "confirmed"
         }
@@ -787,7 +802,7 @@
   ],
   "coverageNotes": [
     "医学部医学科の一般選抜前期・後期と特別選抜Ⅰ（学校推薦型選抜）を掲載。地域特別枠推薦、国際バカロレア、帰国生・私費外国人、編入学、他学科・理工学系の受験条件は各方式の募集要項へ。",
-    "一般選抜は医歯学系の2026年10月6日変更版選抜要項に基づく。方式別のWeb登録・支払日程、入学手続の締切時刻・方法は正式募集要項の公表後に確認。",
+    "医歯学系の2027年度一般選抜学生募集要項は11月27日に公開されました。前期・後期それぞれの出願登録、検定料支払い、書類提出と入学手続の期限をご確認ください。",
     "学校推薦型は、Web登録・支払、出願書類、条件付合格後の成績請求チケット、最終結果後の入学手続にそれぞれ期限がある。",
     "前期筆記は代々木ゼミナール、前期面接と後期・学校推薦型は湯島キャンパス。集合時刻・試験室・追加会場は受験票と大学の通知で確認。",
     "出願前は当該年度の募集要項、最新の入試変更通知、受験票の指定を確認してください。"

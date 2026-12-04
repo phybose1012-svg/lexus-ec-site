@@ -2,7 +2,7 @@
   "path": "/information-kagoshima/",
   "university": "鹿児島大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-11T00:50:08.779072+00:00",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "guide-index",
@@ -201,6 +201,18 @@
       "title": "医学科交通アクセス",
       "retrievedAt": "2026-10-11T00:34:56.303381+00:00",
       "sha256": "7179a717a9eb4895551d24613ad46dddcc99c627fabcbf9cdd38faa9f93bc5f9"
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.kagoshima-u.ac.jp/exam/R09-ip.pdf",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.kagoshima-u.ac.jp/exam/R09-ip.pdf",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -234,11 +246,12 @@
         },
         {
           "label": "Web登録・支払い・書類締切",
-          "value": "未公表。一般選抜の正式募集要項は2026年11月中旬公表予定。Web登録・検定料の金額と支払い・書類提出の期間、締切時刻、必着／消印条件は正式要項の公開後に確認してください。",
+          "value": "要確認：Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -258,30 +271,31 @@
         },
         {
           "label": "第1段階発表・試験時刻",
-          "value": "未公表。第1段階選抜の発表日、教科別時刻・面接時刻・集合時刻は正式募集要項・受験案内で確認。",
+          "value": "要確認：第1段階選抜の発表日、教科別時刻・面接時刻・集合時刻は正式募集要項・受験案内で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "venue-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "合格発表",
-          "value": "2027年3月9日。発表時刻は未公表。",
+          "value": "2027年3月9日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
-          "value": "2027年3月9日～15日。締切時刻・書類条件は未公表。",
+          "value": "2027年3月9日～15日。締切時刻・書類条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -383,22 +397,24 @@
         },
         {
           "label": "面接の詳細・不合格基準",
-          "value": "未公表。面接の形態・所要時間や具体的な不合格基準は2027年度一般選抜正式募集要項で確認。",
+          "value": "要確認：面接の形態・所要時間や具体的な不合格基準は2027年度一般選抜正式募集要項で確認。",
           "sourceIds": [
-            "guide-index"
+            "guide-index",
+            "national-general-guide-2027"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
         {
           "label": "試験会場・試験室",
-          "value": "未公表。2027年度一般選抜の受験案内は掲載時期未定。正式要項・受験票の指定を確認。",
+          "value": "要確認：2027年度一般選抜の受験案内は掲載時期未定。正式要項・受験票の指定を確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "venue-index",
             "guide-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -440,11 +456,12 @@
         },
         {
           "label": "Web登録・支払い・書類締切",
-          "value": "未公表。一般選抜の正式募集要項は2026年11月中旬公表予定。Web登録・検定料の金額と支払い・書類提出の期間、締切時刻、必着／消印条件は正式要項の公開後に確認してください。",
+          "value": "要確認：Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "大学入学共通テスト（本試験）",
@@ -464,30 +481,31 @@
         },
         {
           "label": "第1段階発表・試験時刻",
-          "value": "未公表。第1段階選抜の発表日、教科別時刻・面接時刻・集合時刻は正式募集要項・受験案内で確認。",
+          "value": "要確認：第1段階選抜の発表日、教科別時刻・面接時刻・集合時刻は正式募集要項・受験案内で確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "guide-index",
             "venue-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "合格発表",
-          "value": "2027年3月23日。発表時刻は未公表。",
+          "value": "2027年3月23日。発表時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         },
         {
           "label": "入学手続",
-          "value": "2027年3月23日～27日。締切時刻・書類条件は未公表。",
+          "value": "2027年3月23日～27日。締切時刻・書類条件は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
             "selection-2027",
-            "guide-index"
-          ],
-          "status": "needs-confirmation"
+            "guide-index",
+            "december-general-guide"
+          ]
         }
       ],
       "examRows": [
@@ -574,22 +592,24 @@
         },
         {
           "label": "小論文・面接の詳細と不合格基準",
-          "value": "未公表。試験時間・面接形態・具体的な不合格基準は2027年度一般選抜正式募集要項で確認。",
+          "value": "要確認：試験時間・面接形態・具体的な不合格基準は2027年度一般選抜正式募集要項で確認。",
           "sourceIds": [
-            "guide-index"
+            "guide-index",
+            "national-general-guide-2027"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
         {
           "label": "試験会場・試験室",
-          "value": "未公表。2027年度一般選抜の受験案内は掲載時期未定。正式要項・受験票の指定を確認。",
+          "value": "要確認：2027年度一般選抜の受験案内は掲載時期未定。正式要項・受験票の指定を確認。",
           "sourceIds": [
+            "national-general-guide-2027",
             "venue-index",
             "guide-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -1190,7 +1210,7 @@
   "coverageNotes": [
     "医学部医学科の一般前期・一般後期・学校推薦型Ⅱ（地域枠）・国際バカロレア・私費外国人学部留学生の5方式です。推薦Ⅱは地域枠20人の方式で、別の通常推薦枠はありません。医学科の総合型・学校推薦型Ⅰは実施されません。",
     "入学定員110人と推薦地域枠20人は臨時定員増の確定前。選抜要項の一般前期69人・後期19人も変更告知を確認する。9月公表の推薦正式要項は20人を申請中と明記。IB欠員は後期へ、留学生の手続状況により一般合格者数が減る場合がある。",
-    "一般選抜の正式募集要項は2026年11月中旬公表予定です。日程・科目・配点は公表されています。Web手続と書類の締切時刻、試験時刻、具体的会場、面接等の不合格基準は正式要項・受験案内の公開後に更新します。",
+    "2027年度の一般選抜学生募集要項は2026年11月13日に公表されました。出願登録・検定料・書類提出の締切はそれぞれ公式要項でご確認ください。試験当日の会場と集合時刻は大学の受験案内と受験票でご確認ください。",
     "推薦・IB・留学生の具体的検査場は2026年12月4日予定の受験案内・受験票で確認してください。2027年度地域枠ガイドブックは後日掲載予定です。卒後の勤務・離脱条件は地域枠の節をご確認ください。",
     "後期の第1段階選抜は約11倍へ変更されています。私費留学生の医学科受験は来学受験で、EJUの2026年度第2回は利用できません。出願前に正式募集要項、募集人数の確定告知、訂正通知を確認してください。"
   ],

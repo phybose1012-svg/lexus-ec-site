@@ -2,7 +2,7 @@
   "path": "/information-yamagata/",
   "university": "山形大学",
   "admissionYear": 2027,
-  "verifiedAt": "2026-10-10T15:55:09.033Z",
+  "verifiedAt": "2026-12-04",
   "sources": [
     {
       "id": "selection-2027",
@@ -58,6 +58,18 @@
         1,
         2
       ]
+    },
+    {
+      "id": "december-general-guide",
+      "url": "https://www.yamagata-u.ac.jp/jp/entrance/faculty/guidelines/r9_6/",
+      "title": "大学公式の2027年度一般選抜学生募集要項・入試案内",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "id": "national-general-guide-2027",
+      "title": "大学公式の2027年度一般選抜募集要項・入試案内",
+      "url": "https://www.yamagata-u.ac.jp/jp/entrance/faculty/guidelines/r9_6/",
+      "retrievedAt": "2026-12-04"
     }
   ],
   "schemes": [
@@ -67,21 +79,23 @@
       "scheduleRows": [
         {
           "label": "インターネット出願登録",
-          "value": "未公表（2027年度一般選抜の登録期間・締切時刻）。一般選抜学生募集要項は2026年11月公表予定です。",
+          "value": "要確認：Web登録、検定料のお支払い、出願書類の提出は、大学の2027年度募集要項でそれぞれの締切をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "検定料の支払い",
-          "value": "未公表（2027年度一般選抜の支払期間・締切時刻）。出願登録と書類提出の期限を区別して、学生募集要項で確認してください。",
+          "value": "要確認：出願登録と書類提出の期限を区別して、学生募集要項で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         },
         {
           "label": "出願書類の受付期間・必着期限",
@@ -117,21 +131,22 @@
         },
         {
           "label": "個別テスト等の試験日",
-          "value": "2027年2月25日（木）・26日（金）。科目別の日割り、開始・終了時刻、集合時刻は未公表（一般選抜学生募集要項の公表待ち）。",
+          "value": "2027年2月25日（木）・26日（金）。科目別の日割り、開始・終了時刻、集合時刻は大学公式の2027年度募集要項・受験案内で確認してください。",
           "sourceIds": [
+            "selection-2027",
+            "guidelines-index",
+            "december-general-guide"
+          ]
+        },
+        {
+          "label": "二段階選抜の判定・発表日",
+          "value": "要確認：実施する場合の条件は下の試験科目・配点表を確認してください。",
+          "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
           "status": "needs-confirmation"
-        },
-        {
-          "label": "二段階選抜の判定・発表日",
-          "value": "未公表（第一段階の判定方法、合格者発表日・時刻）。実施する場合の条件は下の試験科目・配点表を確認してください。",
-          "sourceIds": [
-            "selection-2027",
-            "guidelines-index"
-          ],
-          "status": "unpublished"
         },
         {
           "label": "合格発表",
@@ -143,12 +158,13 @@
         },
         {
           "label": "入学手続",
-          "value": "未公表（2027年度一般選抜の手続期間、書類の必着期限・締切時刻）。学生募集要項と合格者向け案内で確認してください。",
+          "value": "要確認：学生募集要項と合格者向け案内で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "examRows": [
@@ -267,12 +283,13 @@
         },
         {
           "label": "面接の実施方法・試験時間",
-          "value": "未公表（個人・集団の別、面接時間、科目別の試験時間）。一般選抜学生募集要項の公表後に確認してください。",
+          "value": "要確認：科目別の試験時刻と面接の集合時刻は、大学の2027年度募集要項と受験案内をご確認ください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "venueRows": [
@@ -286,12 +303,13 @@
         },
         {
           "label": "試験室・集合場所・会場案内",
-          "value": "未公表（2027年度一般選抜の試験室、集合場所、入場・集合時刻）。学生募集要項と大学からの受験案内で確認してください。",
+          "value": "要確認：学生募集要項と大学からの受験案内で確認してください。",
           "sourceIds": [
+            "national-general-guide-2027",
             "selection-2027",
             "guidelines-index"
           ],
-          "status": "unpublished"
+          "status": "needs-confirmation"
         }
       ],
       "notes": [
@@ -436,6 +454,6 @@
   ],
   "coverageNotes": [
     "医学部医学科の一般選抜（前期日程）を掲載しています。医学科に一般選抜の後期日程はありません。学校推薦型選抜Ⅱの一般枠・地域枠および私費外国人留学生入試は掲載対象外です。総合型選抜Ⅲは看護学科の方式であり、この医学科の表には含めません。",
-    "2027年度の入学者選抜要項（2026年8月6日修正版）に基づく概要です。一般選抜学生募集要項は2026年11月公表予定です。臨時定員増の申請結果、募集人数の変更、未公表の詳細は公表後に確認してください。"
+    "2027年度の一般選抜学生募集要項は公開済みです。出願登録・検定料・書類提出の締切はそれぞれ公式要項でご確認ください。試験当日の会場と集合時刻は大学の受験案内と受験票でご確認ください。"
   ]
 }
