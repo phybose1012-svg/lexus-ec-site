@@ -48,6 +48,10 @@ const courses = [
 
 <SiteLayout title="医学部対策 - コース紹介と学費" description="医学部対策 - 学費を抑えたい方は「選抜SSコース」、初歩から学習したい方は「Introductionコース」がオススメです。あなたに合ったコースがきっと見つかります！ - レクサス教育センター - 医学部予備校 - 創立33年 - 専用寮アリ" canonical="https://lexus-ec.com/top/course/" ogImage={seo.ogImage}>
   <main class="course-page">
+    <section class="course-top-ribbon" aria-hidden="true">
+      <img src={logoStrip} alt="" width="1024" height="74" decoding="async" />
+    </section>
+
     <section class="course-overview" aria-labelledby="course-overview-title">
       <div class="course-overview__panel">
         <header class="overview-header">
@@ -348,7 +352,7 @@ const courses = [
   }
   @container (width < 530px) {
     .card-body {
-      padding-block: 17px 18px;
+      padding-block: 25px 26px;
     }
   }
   @container (min-width:530px) {
